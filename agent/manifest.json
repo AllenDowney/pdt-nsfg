@@ -1,7 +1,7 @@
 {
  "pdt_version": "0.2.2",
- "inputs_sha256": "43592b7af6969bfac0172305bcb4f826c0ff009750efaff78da52f69030d9c2a",
- "generator_sha256": "0fb66e14acbdf0686c7c909a0e394959f1d10b1c32b8db7b960ac55bd5275224",
+ "inputs_sha256": "deab82ed50cb463217eb28b22116321cc3e23a36f3065eb87aa6e6ee5ebe1d15",
+ "generator_sha256": "d3cae4e98816cf2ee45a27e2291c005ecb3fb5007e0fcf910e2cfca195ac09bc",
  "dataset": "nsfg",
  "max_tokens": 20000,
  "shards": [
@@ -731,8 +731,8 @@
  "across_releases": [
   {
    "path": "variables.txt",
-   "variables": 291,
-   "tokens": 8444
+   "variables": 260,
+   "tokens": 7817
   }
  ]
 }

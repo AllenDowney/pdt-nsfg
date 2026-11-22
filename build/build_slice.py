@@ -65,7 +65,7 @@ RAW = ROOT / "data" / "raw"
 META = ROOT / "metadata"
 
 RULE_VERSION = "0.1"
-LINK_RULE, LINK_RULE_VERSION = "nsfg_identical_documentation", "0.5"
+LINK_RULE, LINK_RULE_VERSION = "nsfg_identical_documentation", "0.6"
 CHANGES_SOURCE = "nsfg-2022-2023-quex-changes"
 
 
@@ -614,8 +614,8 @@ def is_count_label(code, label):
     return isinstance(code, int) and re.match(COUNT_LABEL.format(code=code), norm(label), re.IGNORECASE) is not None
 
 
-def identical_documentation(a, b, omits=(True, True)):
-    """Rule nsfg_identical_documentation 0.5: (differences, allowances, reworded count labels, label change,
+def identical_documentation(a, b, omits=(True, True), provides=None):
+    """Rule nsfg_identical_documentation 0.6: (differences, allowances, reworded count labels, label change,
     codes changed).
 
     No differences means a link: same_item, labels_changed when the variable's label
@@ -638,6 +638,12 @@ def identical_documentation(a, b, omits=(True, True)):
     after), instead of no link. 0.4 allowed one-sided codes when one release's codes were a
     subset of the other's, which would have called a recoding "no cases".
 
+    Fields a release's documentation never gives (0.6): NCHS's setup programs for 1982 to
+    2015-2017 have no universe and no question text. A field that one release's documentation
+    doesn't give for any variable isn't compared, and the link's note says so; under 0.5 its
+    absence counted as a difference, so nothing linked 2015-2017 to 2017-2019. `provides`
+    maps each release to the fields its documentation gives ({"universe", "questions"}).
+
     0.4 compares the variable label and the universe, which 0.3 left out. Under 0.3,
     EVRMARRY ("Whether R was ever married" / "Ever married to an opposite-sex spouse")
     linked as same_item. NCHS doesn't assert any of this, and its 2022-2023 FAQ cautions
@@ -655,8 +661,17 @@ def identical_documentation(a, b, omits=(True, True)):
             allowed.append(f"{what} {verb} only in " + ("case, spacing or dashes" if how == "text_only"
                                                          else "item references or type markers"))
 
+    provides = provides or {}
+    lacking = {f: [r["release"] for r in (a, b) if f not in provides.get(r["release"], {f})]
+               for f in ("universe", "questions")}
+    for f, rels in lacking.items():
+        if rels:
+            what = "question text" if f == "questions" else f
+            allowed.append(f"{what} isn't in {' or '.join(rels)}'s documentation, so it isn't compared")
     hows = [compare_text(x, y) for x, y in zip(da["questions"], db["questions"])]
-    if len(da["questions"]) != len(db["questions"]):
+    if lacking["questions"]:
+        pass
+    elif len(da["questions"]) != len(db["questions"]):
         diffs.append("question text in only one release" if not da["questions"] or not db["questions"]
                      else "number of question texts differs")
     elif "changed" in hows:
@@ -664,7 +679,7 @@ def identical_documentation(a, b, omits=(True, True)):
     else:
         for how in set(hows):
             note_allowed("question text", how)
-    how = compare_text(da["universe"], db["universe"])
+    how = None if lacking["universe"] else compare_text(da["universe"], db["universe"])
     if how == "changed":
         diffs.append("universe differs")
     note_allowed("universe", how)
@@ -755,6 +770,8 @@ def build_pair_links(spec, by_key, old, new):
     caveat = ("NCHS doesn't assert this, and its 2022-2023 FAQ cautions against comparing 2022-2023 with earlier "
               "cycles because of the multimode design." if new == "2022-2023" else "NCHS doesn't assert this.")
     shared = sorted((t, n) for (rel, t, n) in by_key if rel == new and (old, t, n) in by_key)
+    provides = {rel: {f for f in ("universe", "questions")
+                      if any(r.get(f) for (rr, _, _), r in by_key.items() if rr == rel)} for rel in (old, new)}
     linked, reworded, unlinked = [], [], []
     for table, name in shared:
         if (table, name) in done:
@@ -762,7 +779,7 @@ def build_pair_links(spec, by_key, old, new):
         a, b = by_key[(old, table, name)], by_key[(new, table, name)]
         omits = (bool(occurring.get(a["source_location"]["source"])),
                  bool(occurring.get(b["source_location"]["source"])))
-        diffs, allowed, counts, label_change, codes_changed = identical_documentation(a, b, omits)
+        diffs, allowed, counts, label_change, codes_changed = identical_documentation(a, b, omits, provides)
         codes_note = (f" Codes changed: {'; '.join(codes_changed)}." if codes_changed else "")
         sources = f"({a['source_location']['source']} and {b['source_location']['source']})"
         label_note = (f" The variable's label changed: {label_change[0]!r} in {old}, {label_change[1]!r} in {new}."
@@ -774,8 +791,8 @@ def build_pair_links(spec, by_key, old, new):
             link = {"from": ref(a), "to": ref(b), "relations": relations,
                     "origin": {"origin": "rule", "rule": LINK_RULE, "rule_version": LINK_RULE_VERSION,
                                "source": b["source_location"]["source"],
-                               "note": "Same name (ignoring case), universe, question text and value labels in both "
-                                       f"cycles' NCHS documentation {sources}. {caveat}"}}
+                               "note": "Same name (ignoring case), and the same universe, question text and value labels "
+                                       f"where both cycles' NCHS documentation {sources} gives them. {caveat}"}}
             if allowed or label_change or codes_changed:
                 link["note"] = (codes_note + label_note + allowed_note).strip()
             links.append(link)

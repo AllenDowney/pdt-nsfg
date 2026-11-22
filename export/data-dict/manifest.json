@@ -1,7 +1,7 @@
 {
  "pdt_version": "0.2.2",
- "inputs_sha256": "43592b7af6969bfac0172305bcb4f826c0ff009750efaff78da52f69030d9c2a",
- "generator_sha256": "0fb66e14acbdf0686c7c909a0e394959f1d10b1c32b8db7b960ac55bd5275224",
+ "inputs_sha256": "deab82ed50cb463217eb28b22116321cc3e23a36f3065eb87aa6e6ee5ebe1d15",
+ "generator_sha256": "d3cae4e98816cf2ee45a27e2291c005ecb3fb5007e0fcf910e2cfca195ac09bc",
  "dataset": "nsfg",
  "spec": "0.1.0",
  "files": [
@@ -27,7 +27,7 @@
    "wordings": 4,
    "missing_codes": 69,
    "corrections": 1,
-   "links": 183,
+   "links": 219,
    "derived": 43
   },
   "2017-2019": {
@@ -37,7 +37,7 @@
    "provenance_fields": 541,
    "numeric_code_labels": 59,
    "missing_codes": 47,
-   "links": 183,
+   "links": 219,
    "derived": 43
   },
   "2015-2017": {
@@ -48,7 +48,7 @@
    "missing_codes": 28,
    "numeric_code_labels": 28,
    "corrections": 7,
-   "links": 183,
+   "links": 219,
    "derived": 43
   },
   "2013-2015": {
@@ -59,7 +59,7 @@
    "corrections": 11,
    "missing_codes": 47,
    "numeric_code_labels": 25,
-   "links": 183,
+   "links": 219,
    "derived": 43
   },
   "2011-2013": {
@@ -70,7 +70,7 @@
    "corrections": 11,
    "missing_codes": 23,
    "numeric_code_labels": 25,
-   "links": 183,
+   "links": 219,
    "derived": 43
   },
   "2006-2010": {
@@ -81,7 +81,7 @@
    "missing_codes": 53,
    "numeric_code_labels": 28,
    "corrections": 2,
-   "links": 183,
+   "links": 219,
    "derived": 43
   },
   "2002": {
@@ -92,7 +92,7 @@
    "missing_codes": 37,
    "numeric_code_labels": 27,
    "corrections": 1,
-   "links": 183,
+   "links": 219,
    "derived": 43
   },
   "1995": {
@@ -103,7 +103,7 @@
    "numeric_code_labels": 12,
    "corrections": 6,
    "missing_codes": 18,
-   "links": 183,
+   "links": 219,
    "derived": 43
   },
   "1988": {
@@ -114,7 +114,7 @@
    "numeric_code_labels": 16,
    "missing_codes": 16,
    "corrections": 2,
-   "links": 183,
+   "links": 219,
    "derived": 43
   },
   "1982": {
@@ -125,7 +125,7 @@
    "numeric_code_labels": 14,
    "corrections": 7,
    "missing_codes": 24,
-   "links": 183,
+   "links": 219,
    "derived": 43
   }
  }
