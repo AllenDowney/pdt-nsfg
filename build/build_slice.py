@@ -606,6 +606,36 @@ def documentation(record):
 
 
 COUNT_RULE, COUNT_RULE_VERSION = "nsfg_count_labels_reworded", "0.1"
+SAME_NAME_RULE, SAME_NAME_RULE_VERSION = "nsfg_same_name", "0.1"
+
+
+def same_name_relations(a, b, diffs, label_change, codes_changed):
+    """Rule nsfg_same_name 0.1: the relations for a pair with the same name whose documentation
+    differs (nsfg_identical_documentation's differences), and the quotes for the link's note:
+    both versions of each text that differs. Never same_item."""
+    da, db = documentation(a), documentation(b)
+    ra, rb = a["release"], b["release"]
+    relations, quotes = [], []
+    if any(d.startswith(("question text", "number of question texts")) for d in diffs):
+        relations.append("wording_changed")
+        qa, qb = " / ".join(da["questions"]) or "(none)", " / ".join(db["questions"]) or "(none)"
+        quotes.append(f"Question in {ra}: {qa!r}; in {rb}: {qb!r}.")
+    if "universe differs" in diffs:
+        relations.append("universe_changed")
+        quotes.append(f"Universe in {ra}: {norm(da['universe'])!r}; in {rb}: {norm(db['universe'])!r}.")
+    if codes_changed:
+        relations.append("codes_changed")
+    value_diffs = [d for d in diffs if d.startswith("value labels differ")]
+    if value_diffs or label_change:
+        relations.append("labels_changed")
+    if label_change:
+        quotes.append(f"Label in {ra}: {label_change[0]!r}; in {rb}: {label_change[1]!r}.")
+    if value_diffs:
+        ca, cb = dict(da["values"]), dict(db["values"])
+        changed = sorted((c for c in set(ca) & set(cb) if compare_text(ca[c], cb[c]) == "changed"), key=str)
+        quotes.append("Value labels that differ: " + "; ".join(f"{c}: {ca[c]!r} in {ra}, {cb[c]!r} in {rb}"
+                                                               for c in changed) + ".")
+    return relations or ["labels_changed"], quotes
 # A count label: the code itself, maybe with an ordinal suffix and a unit ("15 years", "2 PARTNERS", "1ST BIRTH").
 COUNT_LABEL = r"^{code}(?:st|nd|rd|th)?(?:\s+(?:years?|partners?|births?|pregnanc(?:y|ies)))?$"
 
@@ -814,14 +844,25 @@ def build_pair_links(spec, by_key, old, new):
                                    + allowed_note).strip()})
             reworded.append(f"`{table}/{name}`" + (f" ({'; '.join(allowed)})" if allowed else ""))
             continue
-        unlinked.append(f"- `{table}/{name}`: {'; '.join(diffs + (['codes changed: ' + '; '.join(codes_changed)] if codes_changed else []))}"
-                        + (f" (allowed: {'; '.join(allowed)})" if allowed else ""))
+        # Rule nsfg_same_name (STANDARD.md §5.2, links from a shared name): NCHS kept the name, but the
+        # documentation differs. Link the pair anyway, listing every difference found and quoting both
+        # versions; never same_item.
+        relations, quotes = same_name_relations(a, b, diffs, label_change, codes_changed)
+        links.append({"from": ref(a), "to": ref(b), "relations": relations,
+                      "origin": {"origin": "rule", "rule": SAME_NAME_RULE, "rule_version": SAME_NAME_RULE_VERSION,
+                                 "source": b["source_location"]["source"],
+                                 "note": f"NCHS uses the same name (ignoring case) in both cycles {sources}, but the "
+                                         f"documentation differs as listed. This says what changed, not that the two "
+                                         f"can be combined. {caveat}"},
+                      "note": (" ".join(quotes) + codes_note + allowed_note).strip()})
+        unlinked.append(f"- `{table}/{name}` ({', '.join(relations)}): {'; '.join(diffs)}")
     lines = [f"- From NCHS's summary of questionnaire changes: {len(done) - len(hand)}",
              f"- Entered by hand (slice.yaml hand_links): {len(hand)}: {', '.join(hand) or 'none'}",
              f"- By rule `{LINK_RULE}` {LINK_RULE_VERSION}: {len(linked)}: {', '.join(linked) or 'none'}",
              f"- By rule `{COUNT_RULE}` {COUNT_RULE_VERSION} (labels_changed): {len(reworded)}: "
              f"{', '.join(reworded) or 'none'}",
-             f"- Shared names left unlinked: {len(unlinked)}", "", *unlinked] + (lines and ["", *lines])
+             f"- By rule `{SAME_NAME_RULE}` {SAME_NAME_RULE_VERSION} (documentation differs): {len(unlinked)}",
+             "", *unlinked] + (lines and ["", *lines])
     return links, lines
 
 
