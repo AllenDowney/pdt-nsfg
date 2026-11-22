@@ -1,15 +1,20 @@
 standard_version: "0.1"
 id: nsfg
 title: National Survey of Family Growth
+short_title: NSFG
 kind: survey   # STANDARD.md §2.1: survey, administrative or portal
 publisher:
   name: National Center for Health Statistics (NCHS), CDC
+  short_name: NCHS
   url: https://www.cdc.gov/nchs/
 url: https://www.cdc.gov/nchs/nsfg/
 description: >
-  A survey of US men and women aged 15-49 about family life, marriage and
-  divorce, pregnancy, infertility, contraception, and health. Released in
-  cycles; cycle 12 is 2022-2023.
+  The National Survey of Family Growth (NSFG) is a survey of US women and men
+  about marriage, divorce, pregnancy, contraception and family life, conducted
+  by the National Center for Health Statistics (NCHS).
+scope: >
+  mostly about marriage, divorce and childbearing, selected for one research
+  project
 citation: >
   National Center for Health Statistics, National Survey of Family Growth,
   2022-2023 and 2017-2019.
@@ -20,9 +25,7 @@ terms:
     User's Guide, pp. 4-5) restricts use to statistical reporting and analysis
     and forbids identifying anyone, linking to identifiable data, and research
     on re-identification; none of its terms concerns redistribution. NCHS
-    documentation is a US government work in the public domain. Allen Downey
-    reviewed this in MarriageNSFG Task 20 (2026-11-10); confirmed for this repo
-    on 2026-11-20.
+    documentation is a US government work in the public domain.
   data: ship
   documentation: ship
   metadata: ship
@@ -38,11 +41,14 @@ naming:
     convention is, and the records keep that spelling; its data file writes every name in lowercase.
 dimensions:
   wave:
-    label: cycle
-    note: Cycle 12 is 2022-2023. Earlier cycles are 3 (1982) to 11 (2017-2019).
+    label: release
+    note: >
+      This repository has Cycles 3 to 6 (1982, 1988, 1995 and 2002) and the releases of the continuous
+      survey: 2006-2010, the two-year releases 2011-2013 to 2017-2019, and 2022-2023. NCHS doesn't number
+      the releases after 2002.
 releases:
   - id: "2022-2023"
-    label: NSFG 2022-2023 (cycle 12) public-use files
+    label: NSFG 2022-2023 public-use files
     status: current
     design:
       weights: [WGT2022_2023]
@@ -73,7 +79,7 @@ releases:
           - columns: [CaseID]
             table: female
   - id: "2017-2019"
-    label: NSFG 2017-2019 (cycle 11) public-use files
+    label: NSFG 2017-2019 public-use files
     status: current
     design:
       weights: [WGT2017_2019]
@@ -248,6 +254,7 @@ releases:
           yet.
   - id: '2002'
     label: NSFG Cycle 6 (2002) public-use respondent files
+    short_label: Cycle 6
     status: current
     sources:
     - nsfg-2002-female-sas-input
@@ -293,6 +300,7 @@ releases:
           yet.
   - id: '1995'
     label: NSFG Cycle 5 (1995) public-use respondent files
+    short_label: Cycle 5
     status: current
     sources:
     - nsfg-1995-female-sas
@@ -311,6 +319,7 @@ releases:
         note: POST_WT, the weight MarriageNSFG reads. This cycle's variance strata and PSUs aren't in this slice yet.
   - id: '1988'
     label: NSFG Cycle 4 (1988) public-use respondent files
+    short_label: Cycle 4
     status: current
     sources:
     - nsfg-1988-female-sas
@@ -329,6 +338,7 @@ releases:
         note: W5, the weight MarriageNSFG reads. This cycle's variance strata and PSUs aren't in this slice yet.
   - id: '1982'
     label: NSFG Cycle 3 (1982) public-use respondent files
+    short_label: Cycle 3
     status: current
     sources:
     - nsfg-1982-female-sas
