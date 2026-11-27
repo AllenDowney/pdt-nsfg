@@ -1,7 +1,7 @@
 {
  "pdt_version": "0.2.2",
- "inputs_sha256": "295a489e7899063c65c7cd2ff6d50ed6d8570cf20d53fd5f0286e88560b36d63",
- "generator_sha256": "feb38c986db0b1c444a08c6c8ef76dd7e6d93d591f8c2ffd1e565796f088c4eb",
+ "inputs_sha256": "4a21ed0279a60d2251c9c855f584eb691f1aa9852ca3ae1d4b6ca523a0b55bd2",
+ "generator_sha256": "26779fb1985c6b7b5a2079dd2cef39c7f860dcfac3ee5a3eb2937d20826f2648",
  "dataset": "nsfg",
  "max_tokens": 20000,
  "shards": [
@@ -20,22 +20,22 @@
    "releases": [
     "2022-2023"
    ],
-   "n_in_scope": 39,
+   "n_in_scope": 40,
    "rule_versions": {},
    "notes": [],
-   "count": 39,
+   "count": 40,
    "files": [
     {
      "path": "shards/table/2022-2023-female.jsonl",
      "form": "jsonl",
-     "variables": 39,
-     "tokens": 13560
+     "variables": 40,
+     "tokens": 13857
     },
     {
      "path": "shards/table/2022-2023-female.txt",
      "form": "txt",
-     "variables": 39,
-     "tokens": 1584
+     "variables": 40,
+     "tokens": 1603
     }
    ]
   },
@@ -705,7 +705,7 @@
     "2017-2019",
     "2022-2023"
    ],
-   "n_in_scope": 427,
+   "n_in_scope": 428,
    "rule_versions": {
     "scale_signature_from_valid_labels": "0.2"
    },
@@ -732,7 +732,7 @@
   {
    "path": "variables.txt",
    "variables": 230,
-   "tokens": 7516
+   "tokens": 7520
   }
  ]
 }

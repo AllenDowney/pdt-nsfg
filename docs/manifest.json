@@ -1,7 +1,7 @@
 {
  "pdt_version": "0.2.2",
- "inputs_sha256": "295a489e7899063c65c7cd2ff6d50ed6d8570cf20d53fd5f0286e88560b36d63",
- "generator_sha256": "feb38c986db0b1c444a08c6c8ef76dd7e6d93d591f8c2ffd1e565796f088c4eb",
+ "inputs_sha256": "4a21ed0279a60d2251c9c855f584eb691f1aa9852ca3ae1d4b6ca523a0b55bd2",
+ "generator_sha256": "26779fb1985c6b7b5a2079dd2cef39c7f860dcfac3ee5a3eb2937d20826f2648",
  "dataset": "nsfg",
  "files": [
   ".nojekyll",
@@ -40,7 +40,6 @@
   "using.html",
   "variables/female/ADDEXP.html",
   "variables/female/AGE.html",
-  "variables/female/AGEBABY1.html",
   "variables/female/AGER.html",
   "variables/female/AGE_R.html",
   "variables/female/ATTND14.html",
@@ -123,6 +122,7 @@
   "variables/female/WGT2022_2023.html",
   "variables/female/WGTQ1Q16.html",
   "variables/female/WNSTPH1.html",
+  "variables/female/agebaby1.html",
   "variables/male/ADDEXP.html",
   "variables/male/AGER.html",
   "variables/male/AGE_R.html",
