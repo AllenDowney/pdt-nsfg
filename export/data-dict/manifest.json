@@ -1,7 +1,7 @@
 {
  "pdt_version": "0.2.2",
- "inputs_sha256": "4a21ed0279a60d2251c9c855f584eb691f1aa9852ca3ae1d4b6ca523a0b55bd2",
- "generator_sha256": "26779fb1985c6b7b5a2079dd2cef39c7f860dcfac3ee5a3eb2937d20826f2648",
+ "inputs_sha256": "42d13b7b00ecfaec002b23ad3b56f80ebe7c8f9ad478eef54a33a0d09635c8a9",
+ "generator_sha256": "b3970c6d8d78d6b79c2f5d9f2e88d1293b1c8af07c8397c400855d92fb8b4bf8",
  "dataset": "nsfg",
  "spec": "0.1.0",
  "files": [
@@ -34,7 +34,7 @@
    "release_version": 1,
    "variables": 75,
    "availability": 75,
-   "provenance_fields": 541,
+   "provenance_fields": 616,
    "numeric_code_labels": 59,
    "missing_codes": 47,
    "links": 281,
@@ -121,7 +121,7 @@
    "release_version": 1,
    "variables": 20,
    "availability": 20,
-   "provenance_fields": 131,
+   "provenance_fields": 132,
    "numeric_code_labels": 14,
    "corrections": 7,
    "missing_codes": 24,

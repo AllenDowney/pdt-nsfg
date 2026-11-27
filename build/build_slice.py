@@ -546,6 +546,38 @@ def codebook_entries(rspec, t, names):
     return entries
 
 
+def add_data_location(record, rspec, t, name, setup_src):
+    """The variable's columns in a fixed-width file (STANDARD.md §4.1 data_location), from the layout the
+    data build reads: the SAS setup program (1982 to 2015-2017, with build/slice.yaml's layout_fixes) or
+    the Stata dictionary (2017-2019). 2022-2023's SAS files have no columns."""
+    fields = record["provenance"]["fields"]
+    if t.get("_setup"):
+        e = t["_setup"][name.upper()]
+        fix = {k.upper(): v for k, v in (t.get("layout_fixes") or {}).items()}.get(name.upper())
+        loc = {"source": setup_src, "start": fix["start"] if fix else e["start"], "end": fix["end"] if fix else e["end"]}
+        if fix:
+            fields["data_location"] = {"origin": "hand", "author": rspec["author"], "date": rspec["date"],
+                                       "source": setup_src,
+                                       "note": f"The setup program gives columns {fix['was']}; the data hold the "
+                                               f"variable in {fix['start']}-{fix['end']} (build/slice.yaml layout_fixes)."}
+    elif "dictionary" in t["data"]:
+        dct = t["data"]["dictionary"]
+        found = [(s, w) for n, s, w, _ in read_dct(RAW / dct["path"]) if n.upper() == name.upper()]
+        if not found:
+            return
+        loc = {"source": dct["source"], "start": found[0][0], "end": found[0][0] + found[0][1] - 1}
+        fields["data_location"] = {"origin": "publisher", "source": dct["source"]}
+    else:
+        return
+    out = {}
+    for k, v in record.items():
+        if k == "provenance":
+            out["data_location"] = loc
+        out[k] = v
+    record.clear()
+    record.update(out)
+
+
 def build_table(spec, rel, table, names, measure):
     """Build one table's records; return (records, notes, summary line)."""
     rspec = spec["releases"][rel]
@@ -575,6 +607,7 @@ def build_table(spec, rel, table, names, measure):
                                         label=dict_labels.get(name.upper()), label_src=dct.get("source"),
                                         block=blocks.get(name.upper()), questionnaire_src=q_src,
                                         table_names=table_names)
+        add_data_location(record, rspec, t, name, entry["source"])
         records.append(record)
         notes.extend(f"`{table}/{n[1:]}" if n.startswith("`") else n for n in report)
     if rspec["codebook_format"] == "nchs":

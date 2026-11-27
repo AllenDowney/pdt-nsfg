@@ -1,7 +1,7 @@
 {
  "pdt_version": "0.2.2",
- "inputs_sha256": "4a21ed0279a60d2251c9c855f584eb691f1aa9852ca3ae1d4b6ca523a0b55bd2",
- "generator_sha256": "26779fb1985c6b7b5a2079dd2cef39c7f860dcfac3ee5a3eb2937d20826f2648",
+ "inputs_sha256": "42d13b7b00ecfaec002b23ad3b56f80ebe7c8f9ad478eef54a33a0d09635c8a9",
+ "generator_sha256": "b3970c6d8d78d6b79c2f5d9f2e88d1293b1c8af07c8397c400855d92fb8b4bf8",
  "dataset": "nsfg",
  "max_tokens": 20000,
  "shards": [
@@ -131,7 +131,7 @@
      "path": "shards/table/2017-2019-female.jsonl",
      "form": "jsonl",
      "variables": 36,
-     "tokens": 13308
+     "tokens": 14578
     },
     {
      "path": "shards/table/2017-2019-female.txt",
@@ -165,7 +165,7 @@
      "path": "shards/table/2017-2019-male.jsonl",
      "form": "jsonl",
      "variables": 28,
-     "tokens": 10418
+     "tokens": 11379
     },
     {
      "path": "shards/table/2017-2019-male.txt",
@@ -199,7 +199,7 @@
      "path": "shards/table/2017-2019-pregnancy.jsonl",
      "form": "jsonl",
      "variables": 11,
-     "tokens": 3363
+     "tokens": 3763
     },
     {
      "path": "shards/table/2017-2019-pregnancy.txt",
@@ -233,7 +233,7 @@
      "path": "shards/table/2015-2017-female.jsonl",
      "form": "jsonl",
      "variables": 21,
-     "tokens": 6861
+     "tokens": 7310
     },
     {
      "path": "shards/table/2015-2017-female.txt",
@@ -267,7 +267,7 @@
      "path": "shards/table/2015-2017-male.jsonl",
      "form": "jsonl",
      "variables": 17,
-     "tokens": 5578
+     "tokens": 5932
     },
     {
      "path": "shards/table/2015-2017-male.txt",
@@ -301,7 +301,7 @@
      "path": "shards/table/2013-2015-female.jsonl",
      "form": "jsonl",
      "variables": 24,
-     "tokens": 7987
+     "tokens": 8499
     },
     {
      "path": "shards/table/2013-2015-female.txt",
@@ -335,7 +335,7 @@
      "path": "shards/table/2013-2015-male.jsonl",
      "form": "jsonl",
      "variables": 18,
-     "tokens": 5742
+     "tokens": 6116
     },
     {
      "path": "shards/table/2013-2015-male.txt",
@@ -369,7 +369,7 @@
      "path": "shards/table/2011-2013-female.jsonl",
      "form": "jsonl",
      "variables": 24,
-     "tokens": 7279
+     "tokens": 7791
     },
     {
      "path": "shards/table/2011-2013-female.txt",
@@ -403,7 +403,7 @@
      "path": "shards/table/2011-2013-male.jsonl",
      "form": "jsonl",
      "variables": 18,
-     "tokens": 5281
+     "tokens": 5655
     },
     {
      "path": "shards/table/2011-2013-male.txt",
@@ -437,7 +437,7 @@
      "path": "shards/table/2006-2010-female.jsonl",
      "form": "jsonl",
      "variables": 25,
-     "tokens": 7136
+     "tokens": 7668
     },
     {
      "path": "shards/table/2006-2010-female.txt",
@@ -471,7 +471,7 @@
      "path": "shards/table/2006-2010-male.jsonl",
      "form": "jsonl",
      "variables": 19,
-     "tokens": 5562
+     "tokens": 5956
     },
     {
      "path": "shards/table/2006-2010-male.txt",
@@ -505,7 +505,7 @@
      "path": "shards/table/2002-female.jsonl",
      "form": "jsonl",
      "variables": 25,
-     "tokens": 6529
+     "tokens": 7066
     },
     {
      "path": "shards/table/2002-female.txt",
@@ -539,7 +539,7 @@
      "path": "shards/table/2002-male.jsonl",
      "form": "jsonl",
      "variables": 18,
-     "tokens": 4763
+     "tokens": 5139
     },
     {
      "path": "shards/table/2002-male.txt",
@@ -573,7 +573,7 @@
      "path": "shards/table/1995-female.jsonl",
      "form": "jsonl",
      "variables": 20,
-     "tokens": 6386
+     "tokens": 6794
     },
     {
      "path": "shards/table/1995-female.txt",
@@ -607,7 +607,7 @@
      "path": "shards/table/1988-female.jsonl",
      "form": "jsonl",
      "variables": 20,
-     "tokens": 6235
+     "tokens": 6635
     },
     {
      "path": "shards/table/1988-female.txt",
@@ -641,7 +641,7 @@
      "path": "shards/table/1982-female.jsonl",
      "form": "jsonl",
      "variables": 20,
-     "tokens": 7724
+     "tokens": 8141
     },
     {
      "path": "shards/table/1982-female.txt",
@@ -716,7 +716,7 @@
      "path": "shards/scale/yes-no.jsonl",
      "form": "jsonl",
      "variables": 43,
-     "tokens": 11801
+     "tokens": 12644
     },
     {
      "path": "shards/scale/yes-no.txt",
