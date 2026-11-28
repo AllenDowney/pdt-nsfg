@@ -256,7 +256,7 @@ hand_links:
     date: "2026-11-19"
     note: >-
       Who counts as ever married changed: the 2022-2023 label counts only marriages to an opposite-sex
-      spouse, while NCHS's universe text is the same in both releases. Decided in PublicDataToolkit Task 35.
+      spouse, while NCHS's universe text is the same in both releases.
   - tables: [female, male]
     name: FMARITAL
     relations: [labels_changed, universe_changed]
@@ -264,7 +264,7 @@ hand_links:
     date: "2026-11-19"
     note: >-
       Who counts as married changed: the 2022-2023 label counts only opposite-sex spouses, while NCHS's
-      universe text is the same in both releases. Decided in PublicDataToolkit Task 35.
+      universe text is the same in both releases.
   - tables: [female]
     name: FMARIT
     relations: [labels_changed, universe_changed]
