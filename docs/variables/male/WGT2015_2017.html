@@ -14,7 +14,7 @@
 <p class="label">Final weight for the 2015-2017 NSFG</p>
 <p>This page documents <code>WGT2015_2017</code> in the 2015-2017 male respondents file: its codes, and how to load it. It also shows where each fact came from.</p>
 <dl><dt>Release</dt><dd><a href="../../releases/2015-2017-male.html">2015-2017 / male</a></dd><dt>Valid answers</dt><dd>4,540</dd><dt>Kind of value</dt><dd>A weight; stored as numbers</dd><dt>Columns</dt><dd>4126–4141 in 2015-2017’s fixed-width data file</dd><dt>Other releases</dt><dd>pdt-nsfg has WGT2015_2017 only in 2015-2017. It covers selected variables (mostly about marriage, divorce and childbearing, selected for one research project), so NCHS may have this variable, or one like it, in other releases.</dd><dt>NCHS’s documentation</dt><dd><a href="https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/2015_2017_MaleSetup.sas">NSFG 2015-2017 male respondent file, SAS setup program (2015_2017_MaleSetup.sas)</a>, under WGT2015_2017</dd></dl>
-<dl><dt>Valid range</dt><dd>1924.916–106774.4</dd><dt>Range note</dt><dd>From the distribution in the codebook, which rounds it.</dd></dl>
+<dl><dt>Valid range</dt><dd>1,924.916–106,774.4</dd><dt>Range note</dt><dd>From the distribution in the codebook, which rounds it.</dd></dl>
 <h2>Get the data</h2><pre>python scripts/extract.py --release 2015-2017 --table male \
     --vars CASEID,WGT2015_2017 --out wgt2015_2017.csv</pre><p>See <a href="../../using.html">Using pdt-nsfg</a> to set up, get the data, and load it from Python.</p>
 

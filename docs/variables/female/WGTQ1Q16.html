@@ -14,7 +14,7 @@
 <p class="label">Final weight for 4 years of data collection (quarters 1 to 16)</p>
 <p>This page documents <code>WGTQ1Q16</code> in the 2006-2010 female respondents file: its codes, and how to load it. It also shows where each fact came from.</p>
 <dl><dt>Release</dt><dd><a href="../../releases/2006-2010-female.html">2006-2010 / female</a></dd><dt>Valid answers</dt><dd>12,279</dd><dt>Kind of value</dt><dd>A weight; stored as numbers</dd><dt>Columns</dt><dd>6150–6167 in 2006-2010’s fixed-width data file</dd><dt>Other releases</dt><dd>pdt-nsfg has WGTQ1Q16 only in 2006-2010. It covers selected variables (mostly about marriage, divorce and childbearing, selected for one research project), so NCHS may have this variable, or one like it, in other releases.</dd><dt>NCHS’s documentation</dt><dd><a href="https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/2006_2010_FemRespSetup.sas">NSFG 2006-2010 female respondent file, SAS setup program (2006_2010_FemRespSetup.sas)</a>, under WGTQ1Q16</dd></dl>
-<dl><dt>Valid range</dt><dd>41.08443639669186–30226.354508090524</dd><dt>Range note</dt><dd>The setup program labels only the special codes; min and max of the other values in the data.</dd></dl>
+<dl><dt>Valid range</dt><dd>41.0844–30,226.3545</dd><dt>Range note</dt><dd>The setup program labels only the special codes; min and max of the other values in the data.</dd></dl>
 <h2>Get the data</h2><pre>python scripts/extract.py --release 2006-2010 --table female \
     --vars CASEID,WGTQ1Q16 --out wgtq1q16.csv</pre><p>See <a href="../../using.html">Using pdt-nsfg</a> to set up, get the data, and load it from Python.</p>
 

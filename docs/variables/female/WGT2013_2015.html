@@ -14,7 +14,7 @@
 <p class="label">Final weight for the 2013-2015 NSFG</p>
 <p>This page documents <code>WGT2013_2015</code> in the 2013-2015 female respondents file: its codes, and how to load it. It also shows where each fact came from.</p>
 <dl><dt>Release</dt><dd><a href="../../releases/2013-2015-female.html">2013-2015 / female</a></dd><dt>Valid answers</dt><dd>5,699</dd><dt>Kind of value</dt><dd>A weight; stored as numbers</dd><dt>Columns</dt><dd>5032–5047 in 2013-2015’s fixed-width data file</dd><dt>Other releases</dt><dd>pdt-nsfg has WGT2013_2015 only in 2013-2015. It covers selected variables (mostly about marriage, divorce and childbearing, selected for one research project), so NCHS may have this variable, or one like it, in other releases.</dd><dt>NCHS’s documentation</dt><dd><a href="https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/2013_2015_FemRespSetup.sas">NSFG 2013-2015 female respondent file, SAS setup program (2013_2015_FemRespSetup.sas)</a>, under WGT2013_2015</dd></dl>
-<dl><dt>Valid range</dt><dd>1859.105–75399.41</dd><dt>Range note</dt><dd>The setup program labels only the special codes; min and max of the other values in the data.</dd></dl>
+<dl><dt>Valid range</dt><dd>1,859.105–75,399.41</dd><dt>Range note</dt><dd>The setup program labels only the special codes; min and max of the other values in the data.</dd></dl>
 <h2>Get the data</h2><pre>python scripts/extract.py --release 2013-2015 --table female \
     --vars CASEID,WGT2013_2015 --out wgt2013_2015.csv</pre><p>See <a href="../../using.html">Using pdt-nsfg</a> to set up, get the data, and load it from Python.</p>
 

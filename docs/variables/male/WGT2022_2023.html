@@ -15,7 +15,7 @@
 <p>This page documents <code>WGT2022_2023</code> in the 2022-2023 male respondents file: who was asked, the response codes, and how to load it. It also shows where each fact came from.</p>
 <dl><dt>Release</dt><dd><a href="../../releases/2022-2023-male.html">2022-2023 / male</a></dd><dt>Valid answers</dt><dd>4,371</dd><dt>Kind of answer</dt><dd>A weight; a survey weight; stored as numbers</dd><dt>Other releases</dt><dd>pdt-nsfg has WGT2022_2023 only in 2022-2023. It covers selected variables (mostly about marriage, divorce and childbearing, selected for one research project), so NCHS may have this variable, or one like it, in other releases.</dd><dt>NCHS’s documentation</dt><dd><a href="https://www.cdc.gov/nchs/data/nsfg/codebooks/2022-2023-NSFG-MalePUFCodebook.pdf">2022-2023 NSFG Male Respondent public-use codebook (PDF)</a>, under WGT2022_2023</dd></dl>
 <h2>Who was asked</h2><p>As NCHS states it:</p><div class="text">Applicable for all respondents</div>
-<dl><dt>Valid range</dt><dd>1514.72–95539.72</dd><dt>Range note</dt><dd>From the distribution in the codebook, which rounds it.</dd></dl>
+<dl><dt>Valid range</dt><dd>1,514.72–95,539.72</dd><dt>Range note</dt><dd>From the distribution in the codebook, which rounds it.</dd></dl>
 <h2>Notes</h2><div class="text">The range of weight values is shown here with 2 decimal places, but individual weight values in the data file have more decimal place</div>
 <h2>Get the data</h2><pre>python scripts/extract.py --release 2022-2023 --table male \
     --vars CaseID,WGT2022_2023 --out wgt2022_2023.csv</pre><p>See <a href="../../using.html">Using pdt-nsfg</a> to set up, get the data, and load it from Python.</p>

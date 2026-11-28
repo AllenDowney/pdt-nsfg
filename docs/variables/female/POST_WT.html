@@ -14,7 +14,7 @@
 <p class="label">Post adjusted weight</p>
 <p>This page documents <code>POST_WT</code> in the 1995 female respondents file: its codes, and how to load it. It also shows where each fact came from.</p>
 <dl><dt>Release</dt><dd><a href="../../releases/1995-female.html">1995 / female</a></dd><dt>Valid answers</dt><dd>10,847</dd><dt>Kind of value</dt><dd>A weight; stored as numbers</dd><dt>Columns</dt><dd>12350–12359 in 1995’s fixed-width data file</dd><dt>Other releases</dt><dd>pdt-nsfg has POST_WT only in 1995. It covers selected variables (mostly about marriage, divorce and childbearing, selected for one research project), so NCHS may have this variable, or one like it, in other releases.</dd><dt>NCHS’s documentation</dt><dd><a href="https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/1995FemRespSetup.sas">NSFG Cycle 5 female respondent file, SAS setup program (1995FemRespSetup.sas)</a>, under POST_WT</dd></dl>
-<dl><dt>Valid range</dt><dd>349.8761–33549.8227</dd><dt>Range note</dt><dd>The setup program labels only the special codes; min and max of the other values in the data.</dd></dl>
+<dl><dt>Valid range</dt><dd>349.8761–33,549.8227</dd><dt>Range note</dt><dd>The setup program labels only the special codes; min and max of the other values in the data.</dd></dl>
 <h2>Get the data</h2><pre>python scripts/extract.py --release 1995 --table female \
     --vars CASEID,POST_WT --out post_wt.csv</pre><p>See <a href="../../using.html">Using pdt-nsfg</a> to set up, get the data, and load it from Python.</p>
 

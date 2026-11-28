@@ -14,7 +14,7 @@
 <p class="label">FINAL POST-STRATIFIED AND ADJUSTED WEIGHT</p>
 <p>This page documents <code>FINALWGT</code> in the 2002 female respondents file: its codes, and how to load it. It also shows where each fact came from.</p>
 <dl><dt>Release</dt><dd><a href="../../releases/2002-female.html">2002 / female</a></dd><dt>Valid answers</dt><dd>7,643</dd><dt>Kind of value</dt><dd>A weight; stored as numbers</dd><dt>Columns</dt><dd>4873–4890 in 2002’s fixed-width data file</dd><dt>Other releases</dt><dd>pdt-nsfg has FINALWGT only in 2002. It covers selected variables (mostly about marriage, divorce and childbearing, selected for one research project), so NCHS may have this variable, or one like it, in other releases.</dd><dt>NCHS’s documentation</dt><dd><a href="https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/2002FemRespInput.sas">NSFG Cycle 6 female respondent file, SAS setup program (2002FemRespInput.sas)</a>, under FINALWGT</dd></dl>
-<dl><dt>Valid range</dt><dd>118.65678970584244–261879.9538641063</dd><dt>Range note</dt><dd>The setup program labels only the special codes; min and max of the other values in the data.</dd></dl>
+<dl><dt>Valid range</dt><dd>118.6568–261,879.9539</dd><dt>Range note</dt><dd>The setup program labels only the special codes; min and max of the other values in the data.</dd></dl>
 <h2>Get the data</h2><pre>python scripts/extract.py --release 2002 --table female \
     --vars CASEID,FINALWGT --out finalwgt.csv</pre><p>See <a href="../../using.html">Using pdt-nsfg</a> to set up, get the data, and load it from Python.</p>
 
