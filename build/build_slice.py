@@ -771,7 +771,8 @@ def identical_documentation(a, b, omits=(True, True), provides=None):
             allowed.append(f"code {code} isn't in the {other['release']} codebook ({n} case(s) in "
                            f"{(a, b)[side]['release']}, so none there is plausible)")
         else:
-            codes_changed.append(f"{code} only in {(a, b)[side]['release']} ({n} case(s))")
+            codes_changed.append(f"{code} only in {(a, b)[side]['release']}"
+                                 + (f" ({n} case(s))" if n is not None else ""))
     if da["item"] != db["item"]:
         allowed.append(f"item reference {da['item']} in {a['release']}, {db['item']} in {b['release']}")
     return diffs, allowed, (counts if changed and counts == changed else []), label_change, codes_changed
