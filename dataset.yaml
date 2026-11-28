@@ -24,14 +24,26 @@ terms:
     The NCHS Data User Agreement for public-use files (also in the 2022-2023
     User's Guide, pp. 4-5) restricts use to statistical reporting and analysis
     and forbids identifying anyone, linking to identifiable data, and research
-    on re-identification; none of its terms concerns redistribution. NCHS
-    documentation is a US government work in the public domain.
+    on re-identification. By using the data, a user agrees to it, wherever
+    they got the data.
+  basis: >
+    NCHS's public-use data files and documentation are US government works.
+    CDC's policy on the use of its materials
+    (https://www.cdc.gov/other/agencymaterials.html) says most material on
+    CDC's websites is in the public domain and may be reproduced if the agency
+    is credited, no endorsement is implied, the substantive content isn't
+    changed, and readers are told the material is available free from the
+    agency. The policy names CDC's websites, not data files; pdt-nsfg reads it
+    as covering NCHS's public-use files, which CDC publishes there. pdt-nsfg
+    credits NCHS and says NCHS hasn't endorsed it; its converted data keep
+    NCHS's values, and its corrections are kept apart from NCHS's text; and its
+    pages link to NCHS's free copies of every file.
   data: ship
   documentation: ship
   metadata: ship
   llm_processing: allowed
   reviewed_by: Allen Downey
-  reviewed_on: "2026-11-20"
+  reviewed_on: "2026-11-28"
   notice: "Source: National Center for Health Statistics, National Survey of Family Growth, public-use data files. Use is subject to the NCHS Data User Agreement (https://www.cdc.gov/nchs/policy/data-user-agreement.html): the data may be used only for statistical reporting and analysis, and users must not attempt to identify any person or link the data to identifiable data."
 naming:
   case: upper
