@@ -139,8 +139,7 @@ releases:
       design:
         weights:
         - WGT2015_2017
-        note: WGT2015_2017, the weight MarriageNSFG reads. This cycle's variance strata and PSUs aren't in this slice
-          yet.
+        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
     - id: male
       label: Male respondents
       sources:
@@ -151,8 +150,7 @@ releases:
       design:
         weights:
         - WGT2015_2017
-        note: WGT2015_2017, the weight MarriageNSFG reads. This cycle's variance strata and PSUs aren't in this slice
-          yet.
+        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
   - id: 2013-2015
     label: NSFG 2013-2015 public-use respondent files
     status: current
@@ -172,8 +170,7 @@ releases:
       design:
         weights:
         - WGT2013_2015
-        note: WGT2013_2015, the weight MarriageNSFG reads. This cycle's variance strata and PSUs aren't in this slice
-          yet.
+        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
     - id: male
       label: Male respondents
       sources:
@@ -184,8 +181,7 @@ releases:
       design:
         weights:
         - WGT2013_2015
-        note: WGT2013_2015, the weight MarriageNSFG reads. This cycle's variance strata and PSUs aren't in this slice
-          yet.
+        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
   - id: 2011-2013
     label: NSFG 2011-2013 public-use respondent files
     status: current
@@ -205,8 +201,7 @@ releases:
       design:
         weights:
         - WGT2011_2013
-        note: WGT2011_2013, the weight MarriageNSFG reads. This cycle's variance strata and PSUs aren't in this slice
-          yet.
+        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
     - id: male
       label: Male respondents
       sources:
@@ -217,8 +212,7 @@ releases:
       design:
         weights:
         - WGT2011_2013
-        note: WGT2011_2013, the weight MarriageNSFG reads. This cycle's variance strata and PSUs aren't in this slice
-          yet.
+        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
   - id: 2006-2010
     label: NSFG 2006-2010 public-use respondent files
     status: current
@@ -238,8 +232,7 @@ releases:
       design:
         weights:
         - WGTQ1Q16
-        note: WGTQ1Q16, the weight MarriageNSFG reads. This cycle's variance strata and PSUs aren't in this slice
-          yet.
+        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
     - id: male
       label: Male respondents
       sources:
@@ -250,8 +243,7 @@ releases:
       design:
         weights:
         - WGTQ1Q16
-        note: WGTQ1Q16, the weight MarriageNSFG reads. This cycle's variance strata and PSUs aren't in this slice
-          yet.
+        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
   - id: '2002'
     label: NSFG Cycle 6 (2002) public-use respondent files
     short_label: Cycle 6
@@ -281,8 +273,7 @@ releases:
       design:
         weights:
         - FINALWGT
-        note: FINALWGT, the weight MarriageNSFG reads. This cycle's variance strata and PSUs aren't in this slice
-          yet.
+        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
     - id: male
       label: Male respondents
       sources:
@@ -296,8 +287,7 @@ releases:
       design:
         weights:
         - FINALWGT
-        note: FINALWGT, the weight MarriageNSFG reads. This cycle's variance strata and PSUs aren't in this slice
-          yet.
+        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
   - id: '1995'
     label: NSFG Cycle 5 (1995) public-use respondent files
     short_label: Cycle 5
@@ -316,7 +306,7 @@ releases:
       design:
         weights:
         - POST_WT
-        note: POST_WT, the weight MarriageNSFG reads. This cycle's variance strata and PSUs aren't in this slice yet.
+        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
   - id: '1988'
     label: NSFG Cycle 4 (1988) public-use respondent files
     short_label: Cycle 4
@@ -335,7 +325,7 @@ releases:
       design:
         weights:
         - W5
-        note: W5, the weight MarriageNSFG reads. This cycle's variance strata and PSUs aren't in this slice yet.
+        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
   - id: '1982'
     label: NSFG Cycle 3 (1982) public-use respondent files
     short_label: Cycle 3
@@ -354,4 +344,4 @@ releases:
       design:
         weights:
         - FINALWT
-        note: FINALWT, the weight MarriageNSFG reads. This cycle's variance strata and PSUs aren't in this slice yet.
+        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
