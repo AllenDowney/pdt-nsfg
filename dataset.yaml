@@ -46,11 +46,13 @@ terms:
   reviewed_on: "2026-11-28"
   notice: "Source: National Center for Health Statistics, National Survey of Family Growth, public-use data files. Use is subject to the NCHS Data User Agreement (https://www.cdc.gov/nchs/policy/data-user-agreement.html): the data may be used only for statistical reporting and analysis, and users must not attempt to identify any person or link the data to identifiable data."
 naming:
-  case: upper
+  case: mixed
+  standard_case: upper
   note: >
-    The codebook writes names in uppercase; the 2022-2023 SAS data file uses mixed case for a few
-    (CaseID). The 2017-2019 codebooks write computed variables in lowercase (age_r), as NCHS's
-    convention is, and the records keep that spelling; its data file writes every name in lowercase.
+    NCHS's codebooks write names in uppercase, but not always: the 2022-2023 SAS data files use mixed
+    case for a few (CaseID), and the 2017-2019 codebooks write computed variables in lowercase (age_r),
+    as NCHS's convention is. The records write every name in uppercase, so a variable has one name in
+    every release, and keep NCHS's spelling, where it differs, in published_name.
 dimensions:
   wave:
     label: release
@@ -78,17 +80,17 @@ releases:
       - id: female
         label: Female respondents
         sources: [nsfg-female-codebook, nsfg-female-sas, nsfg-2022-2023-female-capilite]
-        key: [CaseID]
+        key: [CASEID]
       - id: male
         label: Male respondents
         sources: [nsfg-male-codebook, nsfg-male-sas, nsfg-2022-2023-male-capilite]
-        key: [CaseID]
+        key: [CASEID]
       - id: pregnancy
         label: Pregnancies reported by female respondents
         sources: [nsfg-pregnancy-codebook, nsfg-pregnancy-sas, nsfg-2022-2023-female-capilite]
-        key: [CaseID, PREGORDR]
+        key: [CASEID, PREGORDR]
         references:
-          - columns: [CaseID]
+          - columns: [CASEID]
             table: female
   - id: "2017-2019"
     label: NSFG 2017-2019 public-use files
@@ -128,7 +130,7 @@ releases:
       - id: pregnancy
         label: Pregnancies reported by female respondents
         sources: [nsfg-2017-2019-pregnancy-codebook, nsfg-2017-2019-pregnancy-dat, nsfg-2017-2019-pregnancy-dct]
-        key: [CASEID, pregordr]
+        key: [CASEID, PREGORDR]
         references:
           - columns: [CASEID]
             table: female

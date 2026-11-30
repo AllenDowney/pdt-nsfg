@@ -31,7 +31,7 @@ The files are on the CDC FTP site; [`sources.yaml`](sources.yaml) lists them wit
 - `metadata/releases/<release>/<table>/variables.jsonl`: one record per variable, with label, codes, counts (where the codebook prints them), and where each fact came from. Refused, don't know and inapplicable are typed by a rule, since NCHS doesn't mark them.
 - `metadata/links.jsonl`: how each variable continues from one release to the next: NCHS's statements, and a rule where the documentation is the same.
 - `metadata/corrections.jsonl`: where this repo departs from NCHS's documentation, with evidence. A blank field the setup programs don't label is classified Inapplicable (inferred from 2002's value labels and the 2017-2019 codebooks). In 1982, F22_1CM is read from columns 625-628, not the setup program's 622-628 (build/slice.yaml).
-- [`dataset.yaml`](dataset.yaml) declares the tables, their keys (`CaseID`; `CaseID` and `PREGORDR`), and that each pregnancy's `CaseID` refers to a female respondent.
+- [`dataset.yaml`](dataset.yaml) declares the tables, their keys (`CASEID`; `CASEID` and `PREGORDR`), and that each pregnancy's `CASEID` refers to a female respondent.
 
 ## How to cite
 

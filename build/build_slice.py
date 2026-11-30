@@ -608,7 +608,7 @@ def build_table(spec, rel, table, names, measure):
                                         block=blocks.get(name.upper()), questionnaire_src=q_src,
                                         table_names=table_names)
         add_data_location(record, rspec, t, name, entry["source"])
-        records.append(record)
+        records.append(standard_name(record))
         notes.extend(f"`{table}/{n[1:]}" if n.startswith("`") else n for n in report)
     if rspec["codebook_format"] == "nchs":
         # Coverage (C3) for the whole file: codebook entries vs data columns.
@@ -620,6 +620,21 @@ def build_table(spec, rel, table, names, measure):
         summary = (f"- `{table}`: {len(records)} variables in the slice, from {len(t['codebook'])} section codebook(s). "
                    f"Coverage isn't checked: only the sections that hold slice variables are sources.")
     return records, notes, summary
+
+
+def standard_name(record):
+    """The record under its uppercase name, NCHS's spelling kept in published_name where it differs
+    (dataset.yaml naming.standard_case; STANDARD.md §3, rule 2): 2022-2023's CaseID is CASEID,
+    2017-2019's age_r is AGE_R, so a variable has one name in every release."""
+    name = record["name"]
+    if name.upper() == name:
+        return record
+    out = {}
+    for k, v in record.items():
+        out[k] = name.upper() if k == "name" else v
+        if k == "name":
+            out["published_name"] = name
+    return out
 
 
 # ---------------------------------------------------------------- links
