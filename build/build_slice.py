@@ -65,6 +65,9 @@ RAW = ROOT / "data" / "raw"
 META = ROOT / "metadata"
 
 RULE_VERSION = "0.1"
+# The two missing-code rules: 0.2 adds "Missing" (unspecified), "Don't know/refused" (dk, refused) and
+# "Don't know, don't remember" (dk), which 0.1 left valid (PublicDataToolkit Task 84).
+MISSING_RULE_VERSION = "0.2"
 LINK_RULE, LINK_RULE_VERSION = "nsfg_identical_documentation", "0.6"
 CHANGES_SOURCE = "nsfg-2022-2023-quex-changes"
 
@@ -167,6 +170,8 @@ MISSING_LABELS = {
     "don't know": ["dk"],
     "inapplicable": ["inap"],
     "not ascertained": ["no_answer"],
+    "don't know/refused": ["dk", "refused"],
+    "missing": ["unspecified"],
 }
 
 ITEM = re.compile(r"^([A-Z]{1,3}-\d+[a-z]?)\s+")
@@ -197,7 +202,8 @@ def missing_types(label):
 SETUP_MISSING = {
     "refused": ["refused"], "date refused": ["refused"], "data refused": ["refused"], "rf": ["refused"],
     "don't know": ["dk"], "dont know": ["dk"], "dk": ["dk"], "dk, don't remember": ["dk"], "dk/dr": ["dk"],
-    "date unknown": ["dk"], "don't know/don't remember": ["dk"],
+    "date unknown": ["dk"], "don't know/don't remember": ["dk"], "don't know, don't remember": ["dk"],
+    "don't know/refused": ["dk", "refused"], "missing": ["unspecified"],
     "not ascertained": ["no_answer"], "date not ascertained": ["no_answer"], "na": ["no_answer"],
     "inapplicable": ["inap"], "not applicable": ["inap"], "inap": ["inap"],
 }
@@ -338,7 +344,7 @@ def build_variable(name, rel, rspec, measure, entry, col, table, codebook_src, d
         if types:
             values.append({"code": code, "label": row_label, "kind": "missing", "missing_types": types,
                            **({"n": n} if n is not None else {}),
-                           "origin": {"origin": "rule", "rule": rule, "rule_version": RULE_VERSION,
+                           "origin": {"origin": "rule", "rule": rule, "rule_version": MISSING_RULE_VERSION,
                                       "source": entry.get("value_source", codebook_src) if setup else codebook_src,
                                       "note": ("The setup program" if setup else "The codebook")
                                               + " doesn't mark missing codes; kind and type from the label."}})
@@ -381,7 +387,7 @@ def build_variable(name, rel, rspec, measure, entry, col, table, codebook_src, d
         values.append({"code": ".", "label": label, "kind": "missing" if types else "unresolved", "n": n,
                        **({"missing_types": types} if types else {}),
                        "origin": {"origin": "rule" if types else "publisher", **({"rule": "nsfg_missing_from_setup_labels",
-                                  "rule_version": RULE_VERSION} if types else {}), "source": entry["supplement_source"],
+                                  "rule_version": MISSING_RULE_VERSION} if types else {}), "source": entry["supplement_source"],
                                   "note": "'.' (a blank) and its label from NCHS's codebook for the release; the setup "
                                           "program doesn't label it."}})
         if n != n_null:
@@ -417,7 +423,7 @@ def build_variable(name, rel, rspec, measure, entry, col, table, codebook_src, d
                             "note": "The setup program doesn't label this code; NCHS's codebook for the release does."}}
             if types:
                 v["missing_types"] = types
-                v["origin"] = {"origin": "rule", "rule": "nsfg_missing_from_setup_labels", "rule_version": RULE_VERSION,
+                v["origin"] = {"origin": "rule", "rule": "nsfg_missing_from_setup_labels", "rule_version": MISSING_RULE_VERSION,
                                "source": entry["supplement_source"],
                                "note": "Code and label from NCHS's codebook for the release (the setup program doesn't "
                                        "label it); kind and type from the label."}

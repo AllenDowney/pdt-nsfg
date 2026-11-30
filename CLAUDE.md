@@ -8,4 +8,5 @@ NSFG metadata built to the PublicDataToolkit standard (`../PublicDataToolkit/STA
 - The NSFG codebook doesn't mark missing codes; the build types them by a rule over labels (`nsfg_missing_from_labels`).
 - The codebooks are PDFs converted with `pdftotext -layout`. 2022-2023 uses NCHS's layout (`parse_codebook` in `build/build_slice.py`: page-break headers, margin boxes); 2017-2019 uses ICPSR's (`build/icpsr_codebook.py`), and its female section A is OCR text with misread names and column numbers. The build checks every code's count against the data and reports a mismatch.
 - 2022-2023 question text comes from the CAPI-lite questionnaires (`build/capilite.py`, rule `nsfg_capilite_text`); 2017-2019's is in its codebooks.
+- `tests/`: checks on the records (`python -m pytest tests`); `test_missing_codes.py` fails on any valid code labeled like a missing value.
 - `metadata/links.jsonl`: links NCHS's summary of questionnaire changes asserts (`publisher_links` in `build/slice.yaml`), and `same_item` links by rule `nsfg_identical_documentation`. Shared names the rule doesn't link are listed in `build/report.md` with what differs. Never link by inference.

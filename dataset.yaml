@@ -153,7 +153,10 @@ releases:
       design:
         weights:
         - WGT2015_2017
-        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
+        strata: SEST
+        psu: SECU
+        note: >-
+          The labels in NCHS's SAS setup program: "Randomized version of the stratum" (SEST), "Randomized version of the sampling error computational unit" (SECU).
     - id: male
       label: Male respondents
       sources:
@@ -164,7 +167,10 @@ releases:
       design:
         weights:
         - WGT2015_2017
-        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
+        strata: SEST
+        psu: SECU
+        note: >-
+          The labels in NCHS's SAS setup program: "Randomized version of the stratum" (SEST), "Randomized version of the sampling error computational unit" (SECU).
   - id: 2013-2015
     label: NSFG 2013-2015 public-use respondent files
     status: current
@@ -184,7 +190,10 @@ releases:
       design:
         weights:
         - WGT2013_2015
-        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
+        strata: SEST
+        psu: SECU
+        note: >-
+          The labels in NCHS's SAS setup program: "Randomized version of the stratum" (SEST), "Randomized version of the sampling error computational unit" (SECU).
     - id: male
       label: Male respondents
       sources:
@@ -195,7 +204,10 @@ releases:
       design:
         weights:
         - WGT2013_2015
-        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
+        strata: SEST
+        psu: SECU
+        note: >-
+          The labels in NCHS's SAS setup program: "Randomized version of the stratum" (SEST), "Randomized version of the sampling error computational unit" (SECU).
   - id: 2011-2013
     label: NSFG 2011-2013 public-use respondent files
     status: current
@@ -215,7 +227,10 @@ releases:
       design:
         weights:
         - WGT2011_2013
-        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
+        strata: SEST
+        psu: SECU
+        note: >-
+          The labels in NCHS's SAS setup program: "SAMPLING ERROR ESTIMATION PSEUDO-STRATUM" (SEST), "SAMPLING ERROR ESTIMATION PSEUDO-CLUSTER" (SECU).
     - id: male
       label: Male respondents
       sources:
@@ -226,7 +241,10 @@ releases:
       design:
         weights:
         - WGT2011_2013
-        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
+        strata: SEST
+        psu: SECU
+        note: >-
+          The labels in NCHS's SAS setup program: "SAMPLING ERROR ESTIMATION PSEUDO-STRATUM" (SEST), "SAMPLING ERROR ESTIMATION PSEUDO-CLUSTER" (SECU).
   - id: 2006-2010
     label: NSFG 2006-2010 public-use respondent files
     status: current
@@ -246,7 +264,10 @@ releases:
       design:
         weights:
         - WGTQ1Q16
-        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
+        strata: SEST
+        psu: SECU
+        note: >-
+          The labels in NCHS's SAS setup program: "Randomized version of the stratum" (SEST), "Randomized version of the sampling error computational unit" (SECU).
     - id: male
       label: Male respondents
       sources:
@@ -257,7 +278,10 @@ releases:
       design:
         weights:
         - WGTQ1Q16
-        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
+        strata: SEST
+        psu: SECU
+        note: >-
+          The labels in NCHS's SAS setup program: "Randomized version of the stratum" (SEST), "Randomized version of the sampling error computational unit" (SECU).
   - id: '2002'
     label: NSFG Cycle 6 (2002) public-use respondent files
     short_label: Cycle 6
@@ -287,7 +311,10 @@ releases:
       design:
         weights:
         - FINALWGT
-        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
+        strata: SEST
+        psu: SECU_R
+        note: >-
+          The labels in NCHS's 2002 SAS label program: "SCRAMBLED VERSION OF THE STRATUM" (SEST), "SCRAMBLED VERSION OF THE SAMPLING ERROR COMPUTATIONAL UNIT" (SECU_R). The female file names the cluster SECU_R, the male file SECU.
     - id: male
       label: Male respondents
       sources:
@@ -301,7 +328,10 @@ releases:
       design:
         weights:
         - FINALWGT
-        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
+        strata: SEST
+        psu: SECU
+        note: >-
+          The labels in NCHS's 2002 SAS label program: "SCRAMBLED VERSION OF THE STRATUM" (SEST), "SCRAMBLED VERSION OF THE SAMPLING ERROR COMPUTATIONAL UNIT" (SECU). The female file names the cluster SECU_R, the male file SECU.
   - id: '1995'
     label: NSFG Cycle 5 (1995) public-use respondent files
     short_label: Cycle 5
@@ -320,7 +350,7 @@ releases:
       design:
         weights:
         - POST_WT
-        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
+        note: The weight is labeled "Post adjusted weight" in NCHS's SAS setup program. No variance stratum or cluster variable was found in the setup program (searched 2026-11-30); its PANEL is the NHIS panel identifier, not a design variable.
   - id: '1988'
     label: NSFG Cycle 4 (1988) public-use respondent files
     short_label: Cycle 4
@@ -339,7 +369,7 @@ releases:
       design:
         weights:
         - W5
-        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
+        note: The weight is labeled "Final weight, post-stratified" in NCHS's SAS setup program. No variance stratum or cluster variable was found in the setup program (searched 2026-11-30).
   - id: '1982'
     label: NSFG Cycle 3 (1982) public-use respondent files
     short_label: Cycle 3
@@ -358,4 +388,4 @@ releases:
       design:
         weights:
         - FINALWT
-        note: pdt-nsfg doesn't have this release's variance strata and clusters yet.
+        note: The weight is labeled "Final post-stratification weight" in NCHS's SAS setup program. The setup program has a primary sampling unit code (PSUCODE) but no stratum (searched 2026-11-30); pdt-nsfg holds neither.

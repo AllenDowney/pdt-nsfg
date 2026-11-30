@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.2.10",
- "inputs_sha256": "ee4917b467a34f620c4fdc527388e4d595ce92185b9a76f14871850a521fa4dd",
+ "inputs_sha256": "5bcbafc6ea046e8e8987c14467d7fa2c636273410353ddd42508419dca2d7617",
  "generator_sha256": "d2b1458ab07664626452d1ecf0302c577b1c6e4f9048b08ffdc57cde4820551e",
  "dataset": "nsfg",
  "files": [
@@ -105,6 +105,7 @@
   "variables/female/RWANT.html",
   "variables/female/SAMLIFENUM.html",
   "variables/female/SECU.html",
+  "variables/female/SECU_R.html",
   "variables/female/SEST.html",
   "variables/female/SSMARCOH.html",
   "variables/female/STEROPEV.html",

@@ -110,11 +110,13 @@ releases:
         data: {source: nsfg-2015-2017-female-dat, path: 2015_2017_FemRespData.dat}
         variables:
           marriagensfg: [CASEID, CMINTVW, AGER, EVRMARRY, PARITY, WGT2015_2017, MARDAT01, MAREND01, MARDIS01, RMARITAL, FMARITAL, FMARNO, NCHILDHH, INTENT, ADDEXP, AGEBABY1, STRLOPER, TUBS, HYST, RWANT, HIEDUC]
+          design: [SECU, SEST]   # variance strata and clusters (Task 84)
       male:
         codebook: [{source: nsfg-2015-2017-male-sas, path: sas/2015_2017_MaleSetup.sas}]
         data: {source: nsfg-2015-2017-male-dat, path: 2015_2017_MaleData.dat}
         variables:
           marriagensfg: [CASEID, MARDAT01, CMINTVW, AGER, EVRMARRY, WGT2015_2017, MAREND01, RMARITAL, FMARITAL, FMARNO, MAR1DISS, ADDEXP, INTENT, BIOKIDS, EVEROPER, RWANT, HIEDUC]
+          design: [SECU, SEST]   # variance strata and clusters (Task 84)
   "2013-2015":
     author: Claude (PublicDataToolkit Task 75)
     date: "2026-11-20"
@@ -125,11 +127,13 @@ releases:
         data: {source: nsfg-2013-2015-female-dat, path: 2013_2015_FemRespData.dat}
         variables:
           marriagensfg: [CASEID, CMMARRHX, CMDIVORCX, CMBIRTH, CMINTVW, EVRMARRY, PARITY, WGT2013_2015, MARDAT01, MAREND01, MARDIS01, RMARITAL, FMARITAL, FMARNO, MAR1DISS, NCHILDHH, INTENT, ADDEXP, AGEBABY1, STRLOPER, TUBS, HYST, RWANT, HIEDUC]
+          design: [SECU, SEST]   # variance strata and clusters (Task 84)
       male:
         codebook: [{source: nsfg-2013-2015-male-sas, path: sas/2013_2015_MaleSetup.sas}]
         data: {source: nsfg-2013-2015-male-dat, path: 2013_2015_MaleData.dat}
         variables:
           marriagensfg: [CASEID, MARDAT01, CMDIVW, CMBIRTH, CMINTVW, EVRMARRY, WGT2013_2015, MAREND01, RMARITAL, FMARITAL, FMARNO, MAR1DISS, ADDEXP, INTENT, BIOKIDS, EVEROPER, RWANT, HIEDUC]
+          design: [SECU, SEST]   # variance strata and clusters (Task 84)
   "2011-2013":
     author: Claude (PublicDataToolkit Task 75)
     date: "2026-11-20"
@@ -140,11 +144,13 @@ releases:
         data: {source: nsfg-2011-2013-female-dat, path: 2011_2013_FemRespData.dat}
         variables:
           marriagensfg: [CASEID, CMMARRHX, CMDIVORCX, CMBIRTH, CMINTVW, EVRMARRY, PARITY, WGT2011_2013, MARDAT01, MAREND01, MARDIS01, RMARITAL, FMARITAL, FMARNO, MAR1DISS, NCHILDHH, INTENT, ADDEXP, AGEBABY1, STRLOPER, TUBS, HYST, RWANT, HIEDUC]
+          design: [SECU, SEST]   # variance strata and clusters (Task 84)
       male:
         codebook: [{source: nsfg-2011-2013-male-sas, path: sas/2011_2013_MaleSetup.sas}]
         data: {source: nsfg-2011-2013-male-dat, path: 2011_2013_MaleData.dat}
         variables:
           marriagensfg: [CASEID, MARDAT01, CMDIVW, CMBIRTH, CMINTVW, EVRMARRY, WGT2011_2013, MAREND01, RMARITAL, FMARITAL, FMARNO, MAR1DISS, ADDEXP, INTENT, BIOKIDS, EVEROPER, RWANT, HIEDUC]
+          design: [SECU, SEST]   # variance strata and clusters (Task 84)
   "2006-2010":
     author: Claude (PublicDataToolkit Task 75)
     date: "2026-11-20"
@@ -155,11 +161,13 @@ releases:
         data: {source: nsfg-2006-2010-female-dat, path: 2006_2010_FemResp.dat}
         variables:
           marriagensfg: [CASEID, CMMARRHX, CMDIVORCX, CMBIRTH, CMINTVW, EVRMARRY, PARITY, WGTQ1Q16, MARDAT01, MAREND01, MARDIS01, RMARITAL, FMARITAL, FMARNO, MAR1DISS, NCHILDHH, INTENT, ADDEXP, AGEBABY1, STRLOPER, TUBS, HYST, RWANT, HIEDUC, DEGREES]
+          design: [SECU, SEST]   # variance strata and clusters (Task 84)
       male:
         codebook: [{source: nsfg-2006-2010-male-sas, path: sas/2006_2010_MaleSetup.sas}]
         data: {source: nsfg-2006-2010-male-dat, path: 2006_2010_Male.dat}
         variables:
           marriagensfg: [CASEID, MARDAT01, CMDIVW, CMBIRTH, CMINTVW, EVRMARRY, WGTQ1Q16, MAREND01, RMARITAL, FMARITAL, FMARNO, MAR1DISS, ADDEXP, INTENT, EVRCHIL, EVRCHILN, EVEROPER, RWANT, HIEDUC]
+          design: [SECU, SEST]   # variance strata and clusters (Task 84)
   "2002":
     author: Claude (PublicDataToolkit Task 75)
     date: "2026-11-20"
@@ -172,6 +180,7 @@ releases:
         codebook_supplement: {source: nsfg-2002-female-codebook, path: cdc/Cycle6Codebook-Female.txt}
         variables:
           marriagensfg: [CASEID, CMMARRHX, CMDIVORCX, CMBIRTH, CMINTVW, EVRMARRY, PARITY, FINALWGT, MARDAT01, MAREND01, MARDIS01, RMARITAL, FMARITAL, FMARNO, MAR1DISS, INTENT, ADDEXP, AGEBABY1, STRLOPER, TUBS, HYST, RWANT, HIEDUC, HAVEDEG, DEGREES]
+          design: [SECU_R, SEST]   # variance strata and clusters (Task 84)
       male:
         codebook: [{source: nsfg-2002-male-sas-input, path: sas/2002MaleInput.sas}, {source: nsfg-2002-male-sas-valuelabel, path: sas/2002MaleValueLabel.sas}, {source: nsfg-2002-male-sas-varlabel, path: sas/2002MaleVarLabel.sas}]
         data: {source: nsfg-2002-male-dat, path: 2002Male.dat}
@@ -179,6 +188,7 @@ releases:
         codebook_supplement: {source: nsfg-2002-male-codebook, path: cdc/Cycle6Codebook-Male.txt}
         variables:
           marriagensfg: [CASEID, MARDAT01, CMDIVW, CMBIRTH, CMINTVW, EVRMARRY, FINALWGT, FMARITAL, TIMESMAR, MARREND4, RMARITAL, ADDEXP, INTENT, EVRCHIL, EVRCHILN, EVEROPER, RWANT, HIEDUC]
+          design: [SECU, SEST]   # variance strata and clusters (Task 84)
   "1995":
     author: Claude (PublicDataToolkit Task 75)
     date: "2026-11-20"
@@ -223,7 +233,7 @@ measure:
   continuous: [AGE_R, RSCRAGE, agepreg, BIRTHWGT, AGE, A_5, AGER, MAR2P, AGEBABY1, ADDEXP, FMAR1MO, R7_CM, CMBIRTH, F21_1CM, F22_1CM, F15MO, F19M1MO, QDICMO, A_3, F26M1MO, F27M1MO, A_DOI, MARDAT01, BDAYCENM, DIVDATH1, WNSTPH1, CMMARRHX, CMDIVORCX, CMINTVW, MARDIS01, MAR1DISS, CMDIVW, NUMBIOKID]
   count: [EDUCAT, SAMLIFENUM, CURRPRTS, BIRTHORD, FMARNO, PARITY, TIMESMAR, NCHILDHH, BIOKIDS, EVRCHILN]
   ordinal: [HIEDUC, ATTND14, RELDLIFE, ATTNDNOW, POT12, HIDEGREE, DEGREES]
-  categorical: [MFLASTP, VEST, VECL, SECU, SEST, HISPRACE2, HIEDUC_I, MARSTAT, LMARSTAT, EVRMARRY, FMARITAL, RMARITAL,
+  categorical: [MFLASTP, VEST, VECL, SECU, SECU_R, SEST, HISPRACE2, HIEDUC_I, MARSTAT, LMARSTAT, EVRMARRY, FMARITAL, RMARITAL,
                 FMARIT, RMARIT, SSMARCOH, RELIGION, OUTCOME, OUTCOME_I, BABYSEX, pmarpreg, MARITAL, F18_1, F23M1, MAREND01, MARREND4, INTENT, STRLOPER, STEROPEV, WANTKID2, TUBS, HYST, RWANT, HAVEDEG, EVRCHIL, EVEROPER, FTFMODE, EVBIOKID]
 
 # Links NCHS asserts in its "Summary of NSFG Questionnaire Changes for 2022-2023
