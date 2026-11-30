@@ -942,6 +942,9 @@ def main():
 
     by_key = {(r["release"], r["table"], r["name"].upper()): r for r in all_records}
     links, link_lines = build_links(spec, by_key)
+    for link in links:      # a rule's account of what it compared belongs to its origin, not a note on the data
+        if link["origin"].get("origin") == "rule" and link.get("note"):
+            link["origin"]["note"] = (link["origin"].get("note", "") + " " + link.pop("note")).strip()
     write_jsonl(META / "links.jsonl", links)
 
     lines = [

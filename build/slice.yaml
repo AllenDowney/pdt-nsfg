@@ -272,4 +272,4 @@ hand_links:
     date: "2026-11-19"
     note: >-
       The same change as FMARITAL's: the 2022-2023 label counts only opposite-sex spouses, while NCHS's
-      universe text is the same in both releases. Added in PublicDataToolkit Task 35.
+      universe text is the same in both releases.
