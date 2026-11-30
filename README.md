@@ -24,7 +24,15 @@ The terms as reviewed are in [`dataset.yaml`](dataset.yaml).
 
 ## How to get the data
 
-The files are on the CDC FTP site; [`sources.yaml`](sources.yaml) lists them with checksums.
+Start with [`USING.md`](USING.md). In short: install the shared library and `load` variables by name, from the data release, every release stacked:
+
+```python
+from pdt import load
+result = load("AllenDowney/pdt-nsfg", ["CASEID", "FMARITAL", "AGEBABY1"], table="female",
+              version="data-2026-11-30")
+```
+
+NCHS's own files are on the CDC FTP site; [`sources.yaml`](sources.yaml) lists them with checksums, and the data release includes them unchanged.
 
 ## The metadata
 

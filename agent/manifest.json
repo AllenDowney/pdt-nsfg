@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.2.10",
+ "pdt_version": "0.2.13",
  "inputs_sha256": "5bcbafc6ea046e8e8987c14467d7fa2c636273410353ddd42508419dca2d7617",
- "generator_sha256": "d2b1458ab07664626452d1ecf0302c577b1c6e4f9048b08ffdc57cde4820551e",
+ "generator_sha256": "617d3f0763a78f904b603b3786f9b9312b41d1c2c7ad57f805e669dedf4cde51",
  "dataset": "nsfg",
  "max_tokens": 20000,
  "shards": [
@@ -734,5 +734,12 @@
    "variables": 238,
    "tokens": 7708
   }
+ ],
+ "using": [
+  "USING.md",
+  ".github/ISSUE_TEMPLATE/config.yml",
+  ".github/ISSUE_TEMPLATE/data-problem.yml",
+  ".github/ISSUE_TEMPLATE/link-problem.yml",
+  ".github/ISSUE_TEMPLATE/request.yml"
  ]
 }
