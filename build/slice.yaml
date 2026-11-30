@@ -283,3 +283,60 @@ hand_links:
     note: >-
       The same change as FMARITAL's: the 2022-2023 label counts only opposite-sex spouses, while NCHS's
       universe text is the same in both releases.
+
+# Numbers NCHS stores without their decimal point (Task 85 step 8): the record's implied_decimals,
+# which an extract and load divide out. Where NCHS's own documentation states the scale, the origin
+# is the publisher, with the words quoted; elsewhere it's a judgment, by hand, with its evidence.
+implied_decimals:
+  - name: AGEBABY1
+    table: female
+    places: 2
+    evidence:
+      - releases: ["2002", "2006-2010", "2011-2013"]
+        origin: publisher
+        note: >-
+          The codebook's ranges state the scale: "0-1999: UNDER 20 YEARS; 2000-2499: 20-24 YEARS", so
+          2408 is 24.08 years.
+      - releases: ["1982", "1988", "1995", "2013-2015"]
+        origin: hand
+        author: Claude (PublicDataToolkit Task 85)
+        date: "2026-11-30"
+        note: >-
+          The setup program labels no range. The values run from about 800 to 4500 (1982: 1075-4267;
+          2013-2015: 825-4258), as in the releases whose codebooks state the scale, and the variable is
+          linked to them. From 2015-2017 NCHS stores whole years (0-49), with no decimals.
+  - name: ADDEXP
+    table: female
+    places: 1
+    evidence:
+      - releases: ["1988"]
+        origin: publisher
+        note: >-
+          The setup program's value labels: 0 "No additional births expected", 5 ".5 additional births".
+      - releases: ["2002", "2006-2010", "2011-2013", "2015-2017", "2017-2019", "2022-2023"]
+        origin: publisher
+        note: >-
+          The codebook's range: "100-995: 10 OR MORE ADDITIONAL BIRTHS", so 25 is 2.5 births.
+      - releases: ["1982", "1995", "2013-2015"]
+        origin: hand
+        author: Claude (PublicDataToolkit Task 85)
+        date: "2026-11-30"
+        note: >-
+          The setup program doesn't state the scale (1995's label for 5 reads "additional birth"). The
+          variable is linked to the releases whose documentation states one implied decimal place, and
+          its values fit it.
+  - name: ADDEXP
+    table: male
+    places: 1
+    evidence:
+      - releases: ["2002", "2006-2010", "2011-2013", "2015-2017", "2017-2019", "2022-2023"]
+        origin: publisher
+        note: >-
+          The codebook's range: "100-995: 10 OR MORE ADDITIONAL BIRTHS", so 25 is 2.5 births.
+      - releases: ["2013-2015"]
+        origin: hand
+        author: Claude (PublicDataToolkit Task 85)
+        date: "2026-11-30"
+        note: >-
+          The setup program doesn't state the scale. The variable is linked to the releases whose
+          codebooks state one implied decimal place, and its values fit it.

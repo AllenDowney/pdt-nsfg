@@ -614,6 +614,7 @@ def build_table(spec, rel, table, names, measure):
                                         block=blocks.get(name.upper()), questionnaire_src=q_src,
                                         table_names=table_names)
         add_data_location(record, rspec, t, name, entry["source"])
+        declare_decimals(record, rel, table, spec)
         records.append(standard_name(record))
         notes.extend(f"`{table}/{n[1:]}" if n.startswith("`") else n for n in report)
     if rspec["codebook_format"] == "nchs":
@@ -626,6 +627,26 @@ def build_table(spec, rel, table, names, measure):
         summary = (f"- `{table}`: {len(records)} variables in the slice, from {len(t['codebook'])} section codebook(s). "
                    f"Coverage isn't checked: only the sections that hold slice variables are sources.")
     return records, notes, summary
+
+
+def declare_decimals(record, rel, table, spec):
+    """implied_decimals from build/slice.yaml, with its origin: NCHS's words where they state the scale,
+    else a dated judgment (Task 85 step 8)."""
+    for d in spec.get("implied_decimals") or []:
+        if d["name"].upper() != record["name"].upper() or d.get("table", table) != table:
+            continue
+        for ev in d["evidence"]:
+            if rel not in ev["releases"]:
+                continue
+            record["implied_decimals"] = d["places"]
+            note = " ".join(ev["note"].split())
+            if ev["origin"] == "publisher":
+                src = record["provenance"]["fields"].get("values", {}).get("source") \
+                    or record["provenance"]["record"].get("source")
+                origin = {"origin": "publisher", "source": src, "note": note}
+            else:
+                origin = {"origin": "hand", "author": ev["author"], "date": ev["date"], "note": note}
+            record["provenance"].setdefault("fields", {})["implied_decimals"] = origin
 
 
 def standard_name(record):
