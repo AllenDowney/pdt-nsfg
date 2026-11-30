@@ -68,7 +68,7 @@ RULE_VERSION = "0.1"
 # The two missing-code rules: 0.2 adds "Missing" (unspecified), "Don't know/refused" (dk, refused) and
 # "Don't know, don't remember" (dk), which 0.1 left valid (PublicDataToolkit Task 84).
 MISSING_RULE_VERSION = "0.2"
-LINK_RULE, LINK_RULE_VERSION = "nsfg_identical_documentation", "0.6"
+LINK_RULE, LINK_RULE_VERSION = "nsfg_identical_documentation", "0.7"   # 0.7: also across a gap
 CHANGES_SOURCE = "nsfg-2022-2023-quex-changes"
 
 
@@ -680,8 +680,8 @@ def documentation(record):
             "values": [(v["code"], v["label"]) for v in record.get("values", []) if v["code"] != "."]}
 
 
-COUNT_RULE, COUNT_RULE_VERSION = "nsfg_count_labels_reworded", "0.1"
-SAME_NAME_RULE, SAME_NAME_RULE_VERSION = "nsfg_same_name", "0.1"
+COUNT_RULE, COUNT_RULE_VERSION = "nsfg_count_labels_reworded", "0.2"   # 0.2: also across a gap
+SAME_NAME_RULE, SAME_NAME_RULE_VERSION = "nsfg_same_name", "0.2"         # 0.2: also across a gap
 
 
 def same_name_relations(a, b, diffs, label_change, codes_changed):
@@ -831,10 +831,28 @@ def build_links(spec, by_key):
         pair_links, pair_lines = build_pair_links(spec, by_key, old, new)
         links += pair_links
         lines += ["", f"### {old} -> {new}", "", *pair_lines]
+    # Across a gap (rule versions 0.7 / 0.2, Task 85 step 8): a name missing from the release before is
+    # linked to the most recent earlier release that has it, by the same rules (1982 CMBIRTH -> 2002).
+    for i, new in enumerate(releases[1:], 1):
+        gaps = {}
+        for (rel, t, n) in by_key:
+            if rel != new or (releases[i - 1], t, n) in by_key:
+                continue
+            old = next((r for r in reversed(releases[:i - 1]) if (r, t, n) in by_key), None)
+            if old:
+                gaps.setdefault(old, set()).add((t, n))
+        for old, names in sorted(gaps.items(), key=lambda kv: releases.index(kv[0])):
+            between = releases[releases.index(old) + 1:i]
+            pair_links, pair_lines = build_pair_links(spec, by_key, old, new, only=names)
+            for link in pair_links:
+                gap = f"Not in {', '.join(between)}; linked across {'it' if len(between) == 1 else 'them'}."
+                link["note"] = (gap + " " + link.get("note", "")).strip()
+            links += pair_links
+            lines += ["", f"### {old} -> {new}, across {', '.join(between)}", "", *pair_lines]
     return links, lines
 
 
-def build_pair_links(spec, by_key, old, new):
+def build_pair_links(spec, by_key, old, new, only=None):
     """Return (links, report lines) for two consecutive releases. NCHS's statements and the hand links
     in slice.yaml are about 2017-2019 -> 2022-2023 only."""
     links, lines, done = [], [], set()
@@ -875,7 +893,8 @@ def build_pair_links(spec, by_key, old, new):
                  for s in yaml.safe_load((ROOT / "sources.yaml").read_text())["sources"]}
     caveat = ("NCHS doesn't assert this, and its 2022-2023 FAQ cautions against comparing 2022-2023 with earlier "
               "cycles because of the multimode design." if new == "2022-2023" else "NCHS doesn't assert this.")
-    shared = sorted((t, n) for (rel, t, n) in by_key if rel == new and (old, t, n) in by_key)
+    shared = sorted((t, n) for (rel, t, n) in by_key if rel == new and (old, t, n) in by_key
+                    and (only is None or (t, n) in only))
     provides = {rel: {f for f in ("universe", "questions")
                       if any(r.get(f) for (rr, _, _), r in by_key.items() if rr == rel)} for rel in (old, new)}
     linked, reworded, unlinked = [], [], []

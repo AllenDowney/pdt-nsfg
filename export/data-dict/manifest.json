@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.2.13",
- "inputs_sha256": "e40ba6f510ce3a0f96e756c275df80f280a04ef61a5bd6245761101f636c84d2",
+ "inputs_sha256": "e94eb37e578460c1036d064bee3986090855d1568f857b8c7bf8e02228781cc6",
  "generator_sha256": "617d3f0763a78f904b603b3786f9b9312b41d1c2c7ad57f805e669dedf4cde51",
  "dataset": "nsfg",
  "spec": "0.1.0",
@@ -27,7 +27,7 @@
    "wordings": 4,
    "missing_codes": 72,
    "corrections": 1,
-   "links": 300,
+   "links": 303,
    "derived": 43
   },
   "2017-2019": {
@@ -37,7 +37,7 @@
    "provenance_fields": 618,
    "numeric_code_labels": 59,
    "missing_codes": 48,
-   "links": 300,
+   "links": 303,
    "derived": 43
   },
   "2015-2017": {
@@ -49,7 +49,7 @@
    "numeric_code_labels": 28,
    "corrections": 7,
    "untyped": 4,
-   "links": 300,
+   "links": 303,
    "derived": 43
   },
   "2013-2015": {
@@ -61,7 +61,7 @@
    "missing_codes": 47,
    "numeric_code_labels": 25,
    "untyped": 4,
-   "links": 300,
+   "links": 303,
    "derived": 43
   },
   "2011-2013": {
@@ -73,7 +73,7 @@
    "missing_codes": 23,
    "numeric_code_labels": 27,
    "untyped": 2,
-   "links": 300,
+   "links": 303,
    "derived": 43
   },
   "2006-2010": {
@@ -85,7 +85,7 @@
    "numeric_code_labels": 28,
    "corrections": 2,
    "untyped": 4,
-   "links": 300,
+   "links": 303,
    "derived": 43
   },
   "2002": {
@@ -97,7 +97,7 @@
    "numeric_code_labels": 29,
    "corrections": 1,
    "untyped": 2,
-   "links": 300,
+   "links": 303,
    "derived": 43
   },
   "1995": {
@@ -108,7 +108,7 @@
    "numeric_code_labels": 12,
    "corrections": 6,
    "missing_codes": 18,
-   "links": 300,
+   "links": 303,
    "derived": 43
   },
   "1988": {
@@ -119,7 +119,7 @@
    "numeric_code_labels": 16,
    "missing_codes": 22,
    "corrections": 2,
-   "links": 300,
+   "links": 303,
    "derived": 43
   },
   "1982": {
@@ -130,7 +130,7 @@
    "numeric_code_labels": 13,
    "corrections": 7,
    "missing_codes": 26,
-   "links": 300,
+   "links": 303,
    "derived": 43
   }
  }

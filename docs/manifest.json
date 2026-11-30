@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.2.13",
- "inputs_sha256": "e40ba6f510ce3a0f96e756c275df80f280a04ef61a5bd6245761101f636c84d2",
+ "inputs_sha256": "e94eb37e578460c1036d064bee3986090855d1568f857b8c7bf8e02228781cc6",
  "generator_sha256": "617d3f0763a78f904b603b3786f9b9312b41d1c2c7ad57f805e669dedf4cde51",
  "dataset": "nsfg",
  "files": [
@@ -51,7 +51,6 @@
   "variables/female/BDAYCENM.html",
   "variables/female/CASEID.html",
   "variables/female/CMBIRTH.html",
-  "variables/female/CMBIRTH@1982.html",
   "variables/female/CMDIVORCX.html",
   "variables/female/CMINTVW.html",
   "variables/female/CMMARRHX.html",
@@ -90,7 +89,6 @@
   "variables/female/MAREND01.html",
   "variables/female/MARITAL.html",
   "variables/female/MARSTAT.html",
-  "variables/female/MARSTAT@1995.html",
   "variables/female/NCHILDHH.html",
   "variables/female/PARITY.html",
   "variables/female/POST_WT.html",
@@ -110,7 +108,6 @@
   "variables/female/SSMARCOH.html",
   "variables/female/STEROPEV.html",
   "variables/female/STRLOPER.html",
-  "variables/female/STRLOPER@1988.html",
   "variables/female/TIMESMAR.html",
   "variables/female/TUBS.html",
   "variables/female/VECL.html",
