@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.2.19",
- "inputs_sha256": "f39b8a70776cea1c5a01b2921128462ecf2f1ca530c0594d5cfc3c6d3ec7262d",
+ "inputs_sha256": "29ae0e8a9bd0fa79e4cc158a0cbb081a52d862d503fd2aa30e61a308e2fd9ffc",
  "generator_sha256": "c18b97fb0157ba2a65f467bb1a34d283c336f769becbe054b8086cf8f4ae78cc",
  "dataset": "nsfg",
  "max_tokens": 20000,
@@ -54,22 +54,22 @@
    "releases": [
     "2024-2025"
    ],
-   "n_in_scope": 31,
+   "n_in_scope": 32,
    "rule_versions": {},
    "notes": [],
-   "count": 31,
+   "count": 32,
    "files": [
     {
      "path": "shards/table/2024-2025-male.jsonl",
      "form": "jsonl",
-     "variables": 31,
-     "tokens": 10524
+     "variables": 32,
+     "tokens": 10762
     },
     {
      "path": "shards/table/2024-2025-male.txt",
      "form": "txt",
-     "variables": 31,
-     "tokens": 1289
+     "variables": 32,
+     "tokens": 1309
     }
    ]
   },
@@ -156,22 +156,22 @@
    "releases": [
     "2022-2023"
    ],
-   "n_in_scope": 31,
+   "n_in_scope": 32,
    "rule_versions": {},
    "notes": [],
-   "count": 31,
+   "count": 32,
    "files": [
     {
      "path": "shards/table/2022-2023-male.jsonl",
      "form": "jsonl",
-     "variables": 31,
-     "tokens": 11129
+     "variables": 32,
+     "tokens": 11362
     },
     {
      "path": "shards/table/2022-2023-male.txt",
      "form": "txt",
-     "variables": 31,
-     "tokens": 1310
+     "variables": 32,
+     "tokens": 1330
     }
    ]
   },
@@ -258,22 +258,22 @@
    "releases": [
     "2017-2019"
    ],
-   "n_in_scope": 28,
+   "n_in_scope": 29,
    "rule_versions": {},
    "notes": [],
-   "count": 28,
+   "count": 29,
    "files": [
     {
      "path": "shards/table/2017-2019-male.jsonl",
      "form": "jsonl",
-     "variables": 28,
-     "tokens": 11431
+     "variables": 29,
+     "tokens": 11673
     },
     {
      "path": "shards/table/2017-2019-male.txt",
      "form": "txt",
-     "variables": 28,
-     "tokens": 1218
+     "variables": 29,
+     "tokens": 1238
     }
    ]
   },
@@ -360,22 +360,22 @@
    "releases": [
     "2015-2017"
    ],
-   "n_in_scope": 19,
+   "n_in_scope": 20,
    "rule_versions": {},
    "notes": [],
-   "count": 19,
+   "count": 20,
    "files": [
     {
      "path": "shards/table/2015-2017-male.jsonl",
      "form": "jsonl",
-     "variables": 19,
-     "tokens": 6306
+     "variables": 20,
+     "tokens": 6540
     },
     {
      "path": "shards/table/2015-2017-male.txt",
      "form": "txt",
-     "variables": 19,
-     "tokens": 554
+     "variables": 20,
+     "tokens": 573
     }
    ]
   },
@@ -428,22 +428,22 @@
    "releases": [
     "2013-2015"
    ],
-   "n_in_scope": 20,
+   "n_in_scope": 21,
    "rule_versions": {},
    "notes": [],
-   "count": 20,
+   "count": 21,
    "files": [
     {
      "path": "shards/table/2013-2015-male.jsonl",
      "form": "jsonl",
-     "variables": 20,
-     "tokens": 6492
+     "variables": 21,
+     "tokens": 6726
     },
     {
      "path": "shards/table/2013-2015-male.txt",
      "form": "txt",
-     "variables": 20,
-     "tokens": 575
+     "variables": 21,
+     "tokens": 595
     }
    ]
   },
@@ -496,22 +496,22 @@
    "releases": [
     "2011-2013"
    ],
-   "n_in_scope": 20,
+   "n_in_scope": 21,
    "rule_versions": {},
    "notes": [],
-   "count": 20,
+   "count": 21,
    "files": [
     {
      "path": "shards/table/2011-2013-male.jsonl",
      "form": "jsonl",
-     "variables": 20,
-     "tokens": 6074
+     "variables": 21,
+     "tokens": 6308
     },
     {
      "path": "shards/table/2011-2013-male.txt",
      "form": "txt",
-     "variables": 20,
-     "tokens": 572
+     "variables": 21,
+     "tokens": 592
     }
    ]
   },
@@ -564,22 +564,22 @@
    "releases": [
     "2006-2010"
    ],
-   "n_in_scope": 21,
+   "n_in_scope": 22,
    "rule_versions": {},
    "notes": [],
-   "count": 21,
+   "count": 22,
    "files": [
     {
      "path": "shards/table/2006-2010-male.jsonl",
      "form": "jsonl",
-     "variables": 21,
-     "tokens": 6330
+     "variables": 22,
+     "tokens": 6565
     },
     {
      "path": "shards/table/2006-2010-male.txt",
      "form": "txt",
-     "variables": 21,
-     "tokens": 600
+     "variables": 22,
+     "tokens": 620
     }
    ]
   },
@@ -632,22 +632,22 @@
    "releases": [
     "2002"
    ],
-   "n_in_scope": 20,
+   "n_in_scope": 21,
    "rule_versions": {},
    "notes": [],
-   "count": 20,
+   "count": 21,
    "files": [
     {
      "path": "shards/table/2002-male.jsonl",
      "form": "jsonl",
-     "variables": 20,
-     "tokens": 5555
+     "variables": 21,
+     "tokens": 5868
     },
     {
      "path": "shards/table/2002-male.txt",
      "form": "txt",
-     "variables": 20,
-     "tokens": 488
+     "variables": 21,
+     "tokens": 506
     }
    ]
   },
@@ -812,7 +812,7 @@
     "2022-2023",
     "2024-2025"
    ],
-   "n_in_scope": 571,
+   "n_in_scope": 579,
    "rule_versions": {
     "scale_signature_from_valid_labels": "0.2"
    },
@@ -838,8 +838,8 @@
  "across_releases": [
   {
    "path": "variables.txt",
-   "variables": 264,
-   "tokens": 8723
+   "variables": 265,
+   "tokens": 8743
   }
  ],
  "using": [

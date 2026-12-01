@@ -104,7 +104,40 @@ concepts:
       - {release: "2013-2015", name: MARDAT01}
     note: >-
       From 2015-2017, MARDAT01 is the year of first marriage, a different unit, so those releases are left out.
+      For 2002 to 2013-2015 NCHS publishes two first-marriage dates: MARDAT01, its recode ("CM date of R's 1st
+      marriage (RECODE)" from 2006-2010), and CMMARRHX ("CM for Date of 1st Marriage"), computed from the interview
+      items. The concept uses MARDAT01, NCHS's recode, which has a date for every ever-married woman. The two
+      disagree for 15 women (1 in 2002, 13 in 2006-2010, 1 in 2011-2013; by -105 to +156 months; 11 of the 15 married
+      more than once); 81 women have MARDAT01 only and 2 CMMARRHX only (pdt-nsfg issue #7, counted 2026-12-01). A
+      client comparing with work that used CMMARRHX will see these.
     origin: {origin: hand, author: Claude (PublicDataToolkit Task 85), date: "2026-11-30", note: "From each variable's NCHS label."}
+  - id: first_divorce_date
+    table: female
+    label: Date of divorce or annulment from the first husband
+    unit: century month (months since December 1899)
+    members:
+      - {release: "1982", name: F21_1CM_H, note: "F21_1CM with its month-unknown values decoded (derived)"}
+      - {release: "1988", name: F26M1MO_H, note: "F26M1MO with its month-unknown values decoded (derived); 0 is inapplicable"}
+      - {release: "1995", name: DIVDATH1}
+      - {release: "2002", name: CMDIVORCX}
+      - {release: "2006-2010", name: CMDIVORCX}
+      - {release: "2011-2013", name: CMDIVORCX}
+      - {release: "2013-2015", name: CMDIVORCX}
+    note: >-
+      From 2015-2017 NCHS publishes MARDIS01, the year the first marriage ended by any cause, a different unit and
+      meaning, so those releases are left out (pdt-nsfg issue #4).
+    origin: {origin: hand, author: Claude (PublicDataToolkit Task 83), date: "2026-12-01", note: "From each variable's NCHS label."}
+  - id: first_separation_date
+    table: female
+    label: Date the respondent and her first husband stopped living together
+    unit: century month (months since December 1899)
+    members:
+      - {release: "1982", name: F22_1CM_H, note: "F22_1CM with its month-unknown values decoded (derived)"}
+      - {release: "1988", name: F27M1MO_H, note: "F27M1MO with its month-unknown values decoded (derived); 0 is inapplicable"}
+      - {release: "1995", name: WNSTPH1}
+    note: >-
+      This repository has no such variable for 2002 on (pdt-nsfg issue #4).
+    origin: {origin: hand, author: Claude (PublicDataToolkit Task 83), date: "2026-12-01", note: "From each variable's NCHS label."}
   - id: age_at_interview
     table: female
     label: Respondent's age at interview
@@ -120,6 +153,93 @@ concepts:
       1995 to 2013-2015 have no age variable in this repository; their age follows from interview_date and
       birth_date.
     origin: {origin: hand, author: Claude (PublicDataToolkit Task 85), date: "2026-11-30", note: "From each variable's NCHS label."}
+  - id: interview_date
+    table: male
+    label: Date of interview
+    unit: century month (months since December 1899)
+    members:
+      - {release: "2002", name: CMINTVW}
+      - {release: "2006-2010", name: CMINTVW}
+      - {release: "2011-2013", name: CMINTVW}
+      - {release: "2013-2015", name: CMINTVW}
+      - {release: "2015-2017", name: CMINTVW}
+      - {release: "2017-2019", name: CMINTVW}
+      - {release: "2022-2023", name: CMINTVW}
+      - {release: "2024-2025", name: CMINTVW}
+    note: >-
+      The male file starts in 2002 (pdt-nsfg issue #5).
+    origin: {origin: hand, author: Claude (PublicDataToolkit Task 83), date: "2026-12-01", note: "From each variable's NCHS label."}
+  - id: birth_date
+    table: male
+    label: Respondent's date of birth
+    unit: century month (months since December 1899)
+    members:
+      - {release: "2002", name: CMBIRTH}
+      - {release: "2006-2010", name: CMBIRTH}
+      - {release: "2011-2013", name: CMBIRTH}
+      - {release: "2013-2015", name: CMBIRTH}
+    note: >-
+      From 2015-2017 NCHS publishes no birth date; age_at_interview is the nearest.
+    origin: {origin: hand, author: Claude (PublicDataToolkit Task 83), date: "2026-12-01", note: "From each variable's NCHS label."}
+  - id: age_at_interview
+    table: male
+    label: Respondent's age at interview
+    unit: completed years
+    members:
+      - {release: "2015-2017", name: AGER}
+      - {release: "2017-2019", name: AGER}
+      - {release: "2022-2023", name: AGER}
+      - {release: "2024-2025", name: AGER}
+    note: >-
+      2002 to 2013-2015 have no age variable in this repository; their age follows from interview_date and birth_date.
+    origin: {origin: hand, author: Claude (PublicDataToolkit Task 83), date: "2026-12-01", note: "From each variable's NCHS label."}
+  - id: first_marriage_date
+    table: male
+    label: Date of first marriage
+    unit: century month (months since December 1899)
+    members:
+      - {release: "2002", name: MARDAT01}
+      - {release: "2006-2010", name: MARDAT01}
+      - {release: "2011-2013", name: MARDAT01}
+      - {release: "2013-2015", name: MARDAT01}
+    note: >-
+      From 2015-2017, MARDAT01 is the year of first marriage, a different unit, so those releases are left out.
+    origin: {origin: hand, author: Claude (PublicDataToolkit Task 83), date: "2026-12-01", note: "From each variable's NCHS label."}
+  - id: number_of_marriages
+    table: male
+    label: Number of times the respondent has been married
+    unit: count of marriages
+    members:
+      - {release: "2002", name: TIMESMAR, note: "AG-2, asked of men ever married; a never-married man is inapplicable, not 0"}
+      - {release: "2006-2010", name: FMARNO}
+      - {release: "2011-2013", name: FMARNO}
+      - {release: "2013-2015", name: FMARNO}
+      - {release: "2015-2017", name: FMARNO}
+      - {release: "2017-2019", name: FMARNO}
+      - {release: "2022-2023", name: FMARNO}
+      - {release: "2024-2025", name: FMARNO}
+    note: >-
+      In 2002 a never-married man has TIMESMAR inapplicable; from 2006-2010, FMARNO is 0. For a count across every
+      release, load with missing_by={"number_of_marriages": {"inap": 0}}. From 2022-2023 FMARNO counts marriages
+      to a woman.
+    origin: {origin: hand, author: Claude (PublicDataToolkit Task 83), date: "2026-12-01", note: "From each variable's NCHS label."}
+  - id: number_of_biological_children
+    table: male
+    label: Number of biological children the respondent has ever had
+    unit: count of children
+    members:
+      - {release: "2002", name: EVRCHILN, note: "inapplicable for a man with none"}
+      - {release: "2006-2010", name: EVRCHILN, note: "inapplicable for a man with none"}
+      - {release: "2011-2013", name: BIOKIDS}
+      - {release: "2013-2015", name: BIOKIDS}
+      - {release: "2015-2017", name: BIOKIDS}
+      - {release: "2017-2019", name: BIOKIDS}
+      - {release: "2022-2023", name: NUMBIOKID, note: "asked if EVBIOKID is 1 (yes); inapplicable for a man with none"}
+      - {release: "2024-2025", name: NUMBIOKID, note: "asked if EVBIOKID is 1 (yes); inapplicable for a man with none"}
+    note: >-
+      Where a man with no biological children is inapplicable (2002, 2006-2010, from 2022-2023), his count is 0: load
+      with missing_by={"number_of_biological_children": {"inap": 0}} to get it. Refused and don't know stay missing.
+    origin: {origin: hand, author: Claude (PublicDataToolkit Task 83), date: "2026-12-01", note: "From each variable's NCHS label."}
 dimensions:
   wave:
     label: release

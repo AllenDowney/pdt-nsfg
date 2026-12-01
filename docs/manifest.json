@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.2.19",
- "inputs_sha256": "f39b8a70776cea1c5a01b2921128462ecf2f1ca530c0594d5cfc3c6d3ec7262d",
+ "inputs_sha256": "29ae0e8a9bd0fa79e4cc158a0cbb081a52d862d503fd2aa30e61a308e2fd9ffc",
  "generator_sha256": "c18b97fb0157ba2a65f467bb1a34d283c336f769becbe054b8086cf8f4ae78cc",
  "dataset": "nsfg",
  "files": [
@@ -173,6 +173,7 @@
   "variables/male/MAR1DISS.html",
   "variables/male/MARDAT01.html",
   "variables/male/MAREND01.html",
+  "variables/male/MAREND01_H.html",
   "variables/male/MARREND4.html",
   "variables/male/MARSTAT.html",
   "variables/male/MFLASTP.html",
