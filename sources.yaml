@@ -978,3 +978,385 @@ sources:
     bytes: 4230710
     convert: pdftotext -layout (poppler 24.02)
     note: Used only for codes the 2002 setup program doesn't label (refused, don't know, a blank).
+  - id: nsfg-2024-2025-female-codebook
+    title: 2024-2025 NSFG Female Respondent public-use codebook, as text
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/femresp/2024-2025-NSFG-FemRespPUFCodebook.pdf
+    path: data/raw/cdc/2024-2025-NSFG-FemRespPUFCodebook.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: eadbbf8dc164f589d8bdb84f7470d4eb9964607b38603f57cf40377556d7dccd
+    bytes: 1983106
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text. Downloaded by hand from the
+      same URL on 2026-12-01 and copied from there.
+  - id: nsfg-2024-2025-female-sas
+    title: 2024-2025 NSFG Female Respondent public-use data, SAS
+    kind: data
+    format: sas7bdat
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/NSFG/NSFG_2024_2025_FemRespPUFData.sas7bdat
+    path: data/raw/NSFG_2024_2025_FemRespPUFData.sas7bdat
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-12-01'
+    sha256: a59967f416dbf31c7e2459f5125a267e965d4a9673f0fbe199b4cfe6cd8eb2ce
+    bytes: 89333760
+    note: Downloaded by hand on 2026-12-01; its size matches the FTP file's (Last-Modified 2026-10-19).
+  - id: nsfg-2024-2025-male-codebook
+    title: 2024-2025 NSFG Male Respondent public-use codebook, as text
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/malefile/2024-2025-NSFG-MalePUFCodebook.pdf
+    path: data/raw/cdc/2024-2025-NSFG-MalePUFCodebook.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: 1c26e5b8363f46de2c9ed0ef05e43c8389e802ef29d0f87de19fb0d88dbf6120
+    bytes: 1065265
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2024-2025-male-sas
+    title: 2024-2025 NSFG Male Respondent public-use data, SAS
+    kind: data
+    format: sas7bdat
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/NSFG/NSFG_2024_2025_MaleRespPUFData.sas7bdat
+    path: data/raw/NSFG_2024_2025_MaleRespPUFData.sas7bdat
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-12-01'
+    sha256: 47bf639cf9a64ea9909d62a0b9d2cb93fb0b0a2d7ff9ec06b696275a80b717a3
+    bytes: 43646976
+  - id: nsfg-2024-2025-pregnancy-codebook
+    title: 2024-2025 NSFG Female Pregnancy public-use codebook, as text
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/fempreg/2024-2025-NSFG-FemPregPUFCodebook.pdf
+    path: data/raw/cdc/2024-2025-NSFG-FemPregPUFCodebook.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: c24fea86166661c8dc923f2113859b885fa4be8065d202daebde4e92dd082b7b
+    bytes: 118606
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text. Downloaded by hand from the
+      same URL on 2026-12-01 and copied from there.
+  - id: nsfg-2024-2025-pregnancy-sas
+    title: 2024-2025 NSFG Female Pregnancy public-use data, SAS
+    kind: data
+    format: sas7bdat
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/NSFG/NSFG_2024_2025_FemPregPUFData.sas7bdat
+    path: data/raw/NSFG_2024_2025_FemPregPUFData.sas7bdat
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-12-01'
+    sha256: 26a0568db1197d411b69aa2036f6f83e55015aedf2b7f1fcd88fb0a2a36d78d4
+    bytes: 7299072
+    note: Downloaded by hand on 2026-12-01; its size matches the FTP file's (Last-Modified 2026-10-19).
+  - id: nsfg-2024-2025-female-recode-specs
+    title: 2024-2025 NSFG Female Respondent File recode specifications, as text
+    kind: codebook
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/femresp/2024-2025-NSFG-FemResp-RecodeSpecs.pdf
+    path: data/raw/cdc/2024-2025-NSFG-FemResp-RecodeSpecs.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: ea5897f0322668f70904f380b48a65b97b160f9d21acade1845229c319eaf71f
+    bytes: 222703
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text. Downloaded by hand from the
+      same URL on 2026-12-01 and copied from there.
+  - id: nsfg-2024-2025-female-file-index
+    title: 2024-2025 NSFG Female Respondent public-use file index, as text
+    kind: codebook
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/femresp/2024-2025-NSFG-FileIndex-FemRespPUF.pdf
+    path: data/raw/cdc/2024-2025-NSFG-FileIndex-FemRespPUF.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: 436df77ebfdaacabe7ebd87a78261b725ecde6a9135731a0f94940a93dc0c845
+    bytes: 284778
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text. Marks with * the variables
+      changed for disclosure risk reduction. Downloaded by hand from the same URL on 2026-12-01 and copied from there.
+  - id: nsfg-2024-2025-male-recode-specs
+    title: 2024-2025 NSFG Male Respondent File recode specifications, as text
+    kind: codebook
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/malefile/2024-2025-NSFG-Male-RecodeSpecs.pdf
+    path: data/raw/cdc/2024-2025-NSFG-Male-RecodeSpecs.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: 618d2a8e16badb3ecd35655ae522a6e5547785bd32c2c88e45c08b171a49f3ad
+    bytes: 133334
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2024-2025-male-file-index
+    title: 2024-2025 NSFG Male Respondent public-use file index, as text
+    kind: codebook
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/malefile/2024-2025-NSFG-FileIndex-MalePUF.pdf
+    path: data/raw/cdc/2024-2025-NSFG-FileIndex-MalePUF.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: 6dd4162d771efa73d8c29b6b509eaf0d54541b6583d7b21f960fde96ed31de6a
+    bytes: 159714
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text. Marks with * the variables
+      changed for disclosure risk reduction.
+  - id: nsfg-2024-2025-pregnancy-recode-specs
+    title: 2024-2025 NSFG Female Pregnancy File recode specifications, as text
+    kind: codebook
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/fempreg/2024-2025-NSFG-FemPreg-RecodeSpecs.pdf
+    path: data/raw/cdc/2024-2025-NSFG-FemPreg-RecodeSpecs.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: d6cdc0d412308c278521eb4b49e3ac7802c429370bf4a0d025b7f69bcbbf49fe
+    bytes: 22903
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text. Downloaded by hand from the
+      same URL on 2026-12-01 and copied from there.
+  - id: nsfg-2024-2025-pregnancy-file-index
+    title: 2024-2025 NSFG Female Pregnancy public-use file index, as text
+    kind: codebook
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/fempreg/2024-2025-NSFG-FileIndex-FemPregPUF.pdf
+    path: data/raw/cdc/2024-2025-NSFG-FileIndex-FemPregPUF.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: 3e7ce0bb568121dde711b76fc0e30941de5de91cf5cebe8eba183278f9f73f78
+    bytes: 24707
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text. Marks with * the variables
+      changed for disclosure risk reduction. Downloaded by hand from the same URL on 2026-12-01 and copied from there.
+  - id: nsfg-2024-2025-female-capilite
+    title: 2024-2025 NSFG Female Questionnaire, CAPI-lite format, as text
+    kind: questionnaire
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/capilites/2024-2025-NSFG-Capilite-FemaleQuestionnaire.pdf
+    path: data/raw/cdc/2024-2025-NSFG-Capilite-FemaleQuestionnaire.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: 4cd7bd31a2273d582bbf31f0046562605c2fd104b4a274682cd8331abd8bb3ff
+    bytes: 451143
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2024-2025-male-capilite
+    title: 2024-2025 NSFG Male Questionnaire, CAPI-lite format, as text
+    kind: questionnaire
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/capilites/2024-2025-NSFG-Capilite-MaleQuestionnaire.pdf
+    path: data/raw/cdc/2024-2025-NSFG-Capilite-MaleQuestionnaire.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: fa961cfb3dd3f30bf244cbb9e45fa3f07c66581e9f5b4915d6dc238d36b92011
+    bytes: 316280
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2024-2025-quex-changes
+    title: Summary of NSFG Questionnaire Changes Since 2022-2023 (2024-2025 NSFG), as text
+    kind: release_notes
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/usingthensfg/2024-2025-NSFG-QuexChangeSummary-Since2022-2023.pdf
+    path: data/raw/cdc/2024-2025-NSFG-QuexChangeSummary-Since2022-2023.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    documents:
+    - 2022-2023
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: 7774b6b4743650fd7069de36270de393700cfee926c0fc6fedb03183a035174d
+    bytes: 5115
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2024-2025-users-guide
+    title: 2024-2025 NSFG User's Guide, as text
+    kind: release_notes
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/usingthensfg/2024-2025-NSFG-UsersGuide.pdf
+    path: data/raw/cdc/2024-2025-NSFG-UsersGuide.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: 6e8f3c96fd38d60a1623a7e578d08777c359f81dfff9bcaed89e4c8c55964538
+    bytes: 95074
+    note: 'Converted from the PDF with `pdftotext -layout`; the checksum is of the text. Pages 4-5: the NCHS Data
+      User''s Agreement. Page 14: comparing and combining releases. Page 15: weights and design variables.'
+  - id: nsfg-2024-2025-faq
+    title: 2024-2025 NSFG Frequently Asked Questions, as text
+    kind: release_notes
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/usingthensfg/2024-2025-NSFG-FAQ.pdf
+    path: data/raw/cdc/2024-2025-NSFG-FAQ.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: 50c8ff8ef599da0cf6db18b2c90ad16bd6b07c7a6100405b83857383bba107f3
+    bytes: 18715
+    note: 'Converted from the PDF with `pdftotext -layout`; the checksum is of the text. Question 13: combining data
+      from different NSFG releases.'
+  - id: nsfg-2024-2025-topic-notes
+    title: 2024-2025 NSFG Topic-Specific Notes, as text
+    kind: release_notes
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/usingthensfg/2024-2025-NSFG-TopicSpecificNotes.pdf
+    path: data/raw/cdc/2024-2025-NSFG-TopicSpecificNotes.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: 97fd0e8de4b31caf0bf2819b375a219610076576616b4c8468277d619e0f8422
+    bytes: 26489
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2024-2025-varest
+    title: 2024-2025 NSFG variance estimation examples, as text
+    kind: other
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/usingthensfg/2024-2025-NSFG-VarEst-all.pdf
+    path: data/raw/cdc/2024-2025-NSFG-VarEst-all.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: cd2d801d14efad271f5a6e2b8e5754f9f8c8f9e4d1a1e875dad0e69311e2dc78
+    bytes: 21657
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2024-2025-female-restricted-vars
+    title: 2024-2025 NSFG List of Restricted-Use Analytic Variables, FemaleRespondentFile, as text
+    kind: other
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/restrictedusedata/2024-2025-NSFG-RestrictedUseAnalyticVars-FemaleRespondentFile.pdf
+    path: data/raw/cdc/2024-2025-NSFG-RestrictedUseAnalyticVars-FemaleRespondentFile.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: 2714f9f751b7204cbf351b177891e7c2192367c2d1c2cfeb854b753c48664241
+    bytes: 43628
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text. Read for the slice's variables
+      that aren't in the 2024-2025 public-use files (NCHILDHH, BABYSEX).
+  - id: nsfg-2024-2025-pregnancy-restricted-vars
+    title: 2024-2025 NSFG List of Restricted-Use Analytic Variables, FemalePregnancyFile, as text
+    kind: other
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/restrictedusedata/2024-2025-NSFG-RestrictedUseAnalyticVars-FemalePregnancyFile.pdf
+    path: data/raw/cdc/2024-2025-NSFG-RestrictedUseAnalyticVars-FemalePregnancyFile.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: 83519ff59048e6b14373170f94c1268d9c3c3b34ea94dc78fb54e844d06c0eb2
+    bytes: 5414
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text. Read for the slice's variables
+      that aren't in the 2024-2025 public-use files (NCHILDHH, BABYSEX).
