@@ -615,6 +615,7 @@ def build_table(spec, rel, table, names, measure):
                                         table_names=table_names)
         add_data_location(record, rspec, t, name, entry["source"])
         declare_decimals(record, rel, table, spec)
+        declare_codes(record, rel, table, spec)
         records.append(standard_name(record))
         notes.extend(f"`{table}/{n[1:]}" if n.startswith("`") else n for n in report)
     if rspec["codebook_format"] == "nchs":
@@ -647,6 +648,22 @@ def declare_decimals(record, rel, table, spec):
             else:
                 origin = {"origin": "hand", "author": ev["author"], "date": ev["date"], "note": note}
             record["provenance"].setdefault("fields", {})["implied_decimals"] = origin
+
+
+def declare_codes(record, rel, table, spec):
+    """Codes the documentation doesn't list, from build/slice.yaml declared_codes, as missing codes with a
+    hand origin (issue #1: 1988's date variables use 0 for no such marriage)."""
+    for d in spec.get("declared_codes") or []:
+        if record["name"].upper() not in {n.upper() for n in d["names"]} or d.get("table", table) != table \
+                or rel not in d["releases"]:
+            continue
+        values = record.setdefault("values", [])
+        if any(v.get("code") == d["code"] for v in values):
+            continue
+        values.insert(0, {"code": d["code"], "label": d["label"], "kind": "missing",
+                          "missing_types": d["missing_types"],
+                          "origin": {"origin": "hand", "author": d["author"], "date": d["date"],
+                                     "note": " ".join(d["note"].split())}})
 
 
 def standard_name(record):

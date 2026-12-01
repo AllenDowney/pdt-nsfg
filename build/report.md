@@ -248,6 +248,7 @@ Missing types assigned, by number of codes:
 | Type | Codes |
 |---|---|
 | `dk` | 6 |
+| `inap` | 4 |
 | `no_answer` | 7 |
 | `refused` | 6 |
 | `unspecified` | 1 |

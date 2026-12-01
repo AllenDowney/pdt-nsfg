@@ -1,6 +1,6 @@
 {
- "pdt_version": "0.2.15",
- "inputs_sha256": "3a288f77cda18adf9f4c8190f6bdd3fb9019e5e076f36c82173ec7a81cd44dc1",
+ "pdt_version": "0.2.17",
+ "inputs_sha256": "ae9308c7d340abff57ba7b83ee18538513b9fadd5f4ac886358c33a75d5bec2b",
  "generator_sha256": "ef7c7df8b70c95d45792d6ad99e229093f75c627052a969f8c0c18056666a868",
  "dataset": "nsfg",
  "max_tokens": 20000,
@@ -607,7 +607,7 @@
      "path": "shards/table/1988-female.jsonl",
      "form": "jsonl",
      "variables": 20,
-     "tokens": 6719
+     "tokens": 7707
     },
     {
      "path": "shards/table/1988-female.txt",

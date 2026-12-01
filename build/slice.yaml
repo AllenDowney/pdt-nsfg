@@ -349,3 +349,20 @@ implied_decimals:
         note: >-
           The setup program doesn't state the scale. The variable is linked to the releases whose
           codebooks state one implied decimal place, and its values fit it.
+
+# Codes NCHS's documentation doesn't list but the data use, declared by hand with their evidence
+# (pdt-nsfg issue #1). Each becomes a missing code of the given types in the record.
+declared_codes:
+  - names: [F15MO, F19M1MO, F26M1MO, F27M1MO]
+    table: female
+    releases: ["1988"]
+    code: 0
+    label: "No such marriage, divorce or separation (not in NCHS's labels)"
+    missing_types: [inap]
+    author: Claude (PublicDataToolkit Task 85)
+    date: "2026-11-30"
+    note: >-
+      These are century-month dates, and century month 0 (December 1899) can't be a date in a 1988 interview
+      of women 15-44. NCHS's setup program doesn't label 0, but it's the most common value in each (F15MO
+      4,419, F19M1MO 6,452, F26M1MO 6,897, F27M1MO 8,113 of 8,450), and the counts fit no such event: never
+      married, or married once and never divorced or separated. Reported in pdt-nsfg issue #1.
