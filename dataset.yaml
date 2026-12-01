@@ -22,7 +22,7 @@ terms:
   url: https://www.cdc.gov/nchs/policy/data-user-agreement.html
   summary: >
     The NCHS Data User Agreement for public-use files (also in the 2022-2023
-    User's Guide, pp. 4-5) restricts use to statistical reporting and analysis
+    and 2024-2025 User's Guides, pp. 4-5) restricts use to statistical reporting and analysis
     and forbids identifying anyone, linking to identifiable data, and research
     on re-identification. By using the data, a user agrees to it, wherever
     they got the data.
@@ -37,7 +37,10 @@ terms:
     as covering NCHS's public-use files, which CDC publishes there. pdt-nsfg
     credits NCHS and says NCHS hasn't endorsed it; its converted data keep
     NCHS's values, and its corrections are kept apart from NCHS's text; and its
-    pages link to NCHS's free copies of every file.
+    pages link to NCHS's free copies of every file. On 2026-12-01 the 2024-2025
+    User's Guide (pp. 4-5) and FAQ were read for 2024-2025: the guide prints the
+    same agreement, with the same four conditions, and neither adds a term or
+    restricts redistribution, so the same basis applies (Task 86).
   data: ship
   documentation: ship
   metadata: ship
@@ -69,6 +72,7 @@ concepts:
       - {release: "2015-2017", name: CMINTVW}
       - {release: "2017-2019", name: CMINTVW}
       - {release: "2022-2023", name: CMINTVW}
+      - {release: "2024-2025", name: CMINTVW, note: "NCHS's label adds 'or time of survey' (the web mode); the same unit"}
     origin: {origin: hand, author: Claude (PublicDataToolkit Task 85), date: "2026-11-30", note: "From each variable's NCHS label."}
   - id: birth_date
     table: female
@@ -111,6 +115,7 @@ concepts:
       - {release: "2015-2017", name: AGER}
       - {release: "2017-2019", name: AGER}
       - {release: "2022-2023", name: AGER}
+      - {release: "2024-2025", name: AGER, note: "NCHS's label adds 'or survey' (the web mode); the same unit"}
     note: >-
       1995 to 2013-2015 have no age variable in this repository; their age follows from interview_date and
       birth_date.
@@ -120,9 +125,58 @@ dimensions:
     label: release
     note: >
       This repository has Cycles 3 to 6 (1982, 1988, 1995 and 2002) and the releases of the continuous
-      survey: 2006-2010, the two-year releases 2011-2013 to 2017-2019, and 2022-2023. NCHS doesn't number
+      survey: 2006-2010, the two-year releases 2011-2013 to 2017-2019, 2022-2023 and 2024-2025. NCHS doesn't number
       the releases after 2002.
 releases:
+  - id: "2024-2025"
+    label: NSFG 2024-2025 public-use files
+    status: current
+    note: >
+      NCHS published these files on 2026-12-01. Its 2024-2025 FAQ (question 13): "Given the changes in survey
+      design in 2022, NCHS advises that users should not combine data for 2022-2023 or 2024-2025 with prior NSFG
+      data releases. ... However, data for 2022-2023, 2024-2025, and later releases can be combined to bolster
+      analytic sample sizes and power. If your goal is to estimate population sizes for the combined survey period
+      of 2022-2025, you must divide the sample weights by 2 to scale them down appropriately." The User's Guide
+      (p. 14) gives the reason: from 2022-2023 the releases "were collected using a similar survey and sample
+      design" (web, then face to face). The questionnaires changed little (NCHS's summary of changes since
+      2022-2023); some variables were newly suppressed for disclosure risk, among them two of this repository's
+      2022-2023 variables, NCHILDHH (female) and BABYSEX (pregnancy), which are restricted-use in 2024-2025.
+    design:
+      weights: [WGT2024_2025]
+      strata: VEST
+      psu: VECL
+      note: >
+        The codebook labels: "Final weight for the 2024-2025 NSFG", "Randomized version of Variance
+        Estimation Stratum" (the male and pregnancy codebooks: "of the Variance Estimation Stratum"),
+        "Randomized version of Variance Estimation Cluster". The same names in all three tables, and the same
+        names as 2022-2023's strata and clusters, so pooling the two releases needs the release in the design.
+        The weights were calibrated to the ACS 2024 1-Year PUMS (User's Guide, p. 14). NCHS's variance
+        estimation examples are at https://www.cdc.gov/nchs/data/nsfg/usingthensfg/2024-2025-NSFG-VarEst-all.pdf;
+        its methods reports for 2024-2025 are expected by summer 2027.
+    sources: [nsfg-2024-2025-female-codebook, nsfg-2024-2025-female-sas, nsfg-2024-2025-male-codebook,
+              nsfg-2024-2025-male-sas, nsfg-2024-2025-pregnancy-codebook, nsfg-2024-2025-pregnancy-sas,
+              nsfg-2024-2025-female-capilite, nsfg-2024-2025-male-capilite, nsfg-2024-2025-quex-changes,
+              nsfg-2024-2025-users-guide, nsfg-2024-2025-faq, nsfg-2024-2025-topic-notes, nsfg-2024-2025-varest,
+              nsfg-2024-2025-female-recode-specs, nsfg-2024-2025-male-recode-specs,
+              nsfg-2024-2025-pregnancy-recode-specs, nsfg-2024-2025-female-file-index,
+              nsfg-2024-2025-male-file-index, nsfg-2024-2025-pregnancy-file-index,
+              nsfg-2024-2025-female-restricted-vars, nsfg-2024-2025-pregnancy-restricted-vars]
+    tables:
+      - id: female
+        label: Female respondents
+        sources: [nsfg-2024-2025-female-codebook, nsfg-2024-2025-female-sas, nsfg-2024-2025-female-capilite]
+        key: [CASEID]
+      - id: male
+        label: Male respondents
+        sources: [nsfg-2024-2025-male-codebook, nsfg-2024-2025-male-sas, nsfg-2024-2025-male-capilite]
+        key: [CASEID]
+      - id: pregnancy
+        label: Pregnancies reported by female respondents
+        sources: [nsfg-2024-2025-pregnancy-codebook, nsfg-2024-2025-pregnancy-sas, nsfg-2024-2025-female-capilite]
+        key: [CASEID, PREGORDR]
+        references:
+          - columns: [CASEID]
+            table: female
   - id: "2022-2023"
     label: NSFG 2022-2023 public-use files
     status: current

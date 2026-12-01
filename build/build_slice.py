@@ -30,9 +30,10 @@ Where each field comes from:
 - which codes are missing, and why: a rule over the codebook's labels, because
   the NSFG codebook doesn't mark missing codes (rule nsfg_missing_from_labels; for the setup programs' wording, nsfg_missing_from_setup_labels)
 
-Links between consecutive releases (STANDARD.md §5.2): for 2017-2019 -> 2022-2023,
-the ones NCHS's summary of questionnaire changes asserts (slice.yaml publisher_links)
-and links entered by hand (slice.yaml hand_links); for every pair, the rule
+Links between consecutive releases (STANDARD.md §5.2): where slice.yaml's `changes`
+has an entry for the later release (2022-2023, 2024-2025), the ones NCHS's summary of
+questionnaire changes asserts (publisher_links) and links entered by hand (hand_links);
+for every pair, the rule
 nsfg_identical_documentation (see identical_documentation below).
 """
 
@@ -69,7 +70,6 @@ RULE_VERSION = "0.1"
 # "Don't know, don't remember" (dk), which 0.1 left valid (PublicDataToolkit Task 84).
 MISSING_RULE_VERSION = "0.2"
 LINK_RULE, LINK_RULE_VERSION = "nsfg_identical_documentation", "0.7"   # 0.7: also across a gap
-CHANGES_SOURCE = "nsfg-2022-2023-quex-changes"
 
 
 def text_of(rel_path):
@@ -837,7 +837,8 @@ def identical_documentation(a, b, omits=(True, True), provides=None):
     return diffs, allowed, (counts if changed and counts == changed else []), label_change, codes_changed
 
 
-RELEASE_ORDER = ["1982", "1988", "1995", "2002", "2006-2010", "2011-2013", "2013-2015", "2015-2017", "2017-2019", "2022-2023"]
+RELEASE_ORDER = ["1982", "1988", "1995", "2002", "2006-2010", "2011-2013", "2013-2015", "2015-2017", "2017-2019", "2022-2023",
+                 "2024-2025"]
 
 
 def build_links(spec, by_key):
@@ -870,28 +871,31 @@ def build_links(spec, by_key):
 
 
 def build_pair_links(spec, by_key, old, new, only=None):
-    """Return (links, report lines) for two consecutive releases. NCHS's statements and the hand links
-    in slice.yaml are about 2017-2019 -> 2022-2023 only."""
+    """Return (links, report lines) for two releases. NCHS's statements and the hand links in slice.yaml
+    (`changes`, keyed by the later release) are about that release and the one before it in RELEASE_ORDER, so
+    they apply only when `old` is that release, not across a gap."""
     links, lines, done = [], [], set()
-    latest = (old, new) == ("2017-2019", "2022-2023")
+    releases = [r for r in RELEASE_ORDER if r in spec["releases"]]
+    changes = (spec.get("changes") or {}).get(new) or {}
+    stated = changes if releases.index(new) > 0 and releases[releases.index(new) - 1] == old else {}
 
     def ref(r):
         return {"release": r["release"], "table": r["table"], "name": r["name"]}
 
-    for pl in (spec.get("publisher_links", []) if latest else []):
+    for pl in stated.get("publisher_links") or []:
         for table in pl["tables"]:
             a, b = by_key.get((old, table, pl["from"].upper())), by_key.get((new, table, pl["to"].upper()))
             if not (a and b):
                 lines.append(f"- publisher link {table}/{pl['from']} -> {pl['to']}: a record is missing")
                 continue
             links.append({"from": ref(a), "to": ref(b), "relations": pl["relations"],
-                          "origin": {"origin": "publisher", "source": CHANGES_SOURCE, "location": pl["location"],
+                          "origin": {"origin": "publisher", "source": stated["source"], "location": pl["location"],
                                      "note": f"Quote: {pl['quote']}"},
                           "note": norm(pl["note"])})
             done.add((table, pl["from"].upper()))
 
     hand = []
-    for hl in (spec.get("hand_links", []) if latest else []):
+    for hl in stated.get("hand_links") or []:
         for table in hl["tables"]:
             a, b = by_key.get((old, table, hl["name"].upper())), by_key.get((new, table, hl["name"].upper()))
             if not (a and b):
@@ -908,8 +912,8 @@ def build_pair_links(spec, by_key, old, new, only=None):
 
     occurring = {s["id"]: s.get("lists_only_occurring_codes")
                  for s in yaml.safe_load((ROOT / "sources.yaml").read_text())["sources"]}
-    caveat = ("NCHS doesn't assert this, and its 2022-2023 FAQ cautions against comparing 2022-2023 with earlier "
-              "cycles because of the multimode design." if new == "2022-2023" else "NCHS doesn't assert this.")
+    caveat = changes.get("rule_caveat") if stated else changes.get("rule_caveat_across", changes.get("rule_caveat"))
+    caveat = " ".join((caveat or "NCHS doesn't assert this.").split())
     shared = sorted((t, n) for (rel, t, n) in by_key if rel == new and (old, t, n) in by_key
                     and (only is None or (t, n) in only))
     provides = {rel: {f for f in ("universe", "questions")

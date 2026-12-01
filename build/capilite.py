@@ -28,7 +28,7 @@ RULE_VERSION = "0.2"  # 0.2: the condition goes in `condition`, as printed
 
 NAME = re.compile(r"^([A-Z][A-Z0-9_]*)(\[X\])?\s*$")
 ITEM = re.compile(r"^([A-Z]{1,3}-\d+[a-z]?)\.\s*(.*)$")
-PAGE_NOISE = re.compile(r"^\s*(NSFG-2022-2023-Capilite-\w+|Page \d+ of \d+|NSFG (Fe)?[Mm]ale CAPI-lite for .*|OMB Number .*)\s*$")
+PAGE_NOISE = re.compile(r"^\s*(NSFG-2022-2023-Capilite-\w+|2024-2025-NSFG-Capilite-\w+|Page \d+ of \d+|NSFG (Fe)?[Mm]ale CAPI-lite for .*|OMB Number .*)\s*$")
 OPTION = re.compile(r"\.{3,}\s*\d+\s*$|\.\s*\d+\s*$")
 # "IF ANY RELAR[X]=1 and SEX[X]=1, ASK:", "ELSE IF ..., THEN ASK:", "ELSE ASK:", "ELSE, ASK:"; group 1 is
 # the condition as printed, without the trailing ASK.
