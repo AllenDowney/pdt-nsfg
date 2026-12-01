@@ -53,6 +53,68 @@ naming:
     case for a few (CaseID), and the 2017-2019 codebooks write computed variables in lowercase (age_r),
     as NCHS's convention is. The records write every name in uppercase, so a variable has one name in
     every release, and keep NCHS's spelling, where it differs, in published_name.
+concepts:
+  - id: interview_date
+    table: female
+    label: Date of interview
+    unit: century month (months since December 1899)
+    members:
+      - {release: "1982", name: R7_CM, note: "one value, 9995, isn't a date the setup program explains"}
+      - {release: "1988", name: QDICMO, note: "9xxxx codes give the year with the month unknown (NCHS's label '1988 (Month unknown)'); they're values here"}
+      - {release: "1995", name: A_DOI, note: "NCHS's label is 'Date section A began', the start of the interview"}
+      - {release: "2002", name: CMINTVW}
+      - {release: "2006-2010", name: CMINTVW}
+      - {release: "2011-2013", name: CMINTVW}
+      - {release: "2013-2015", name: CMINTVW}
+      - {release: "2015-2017", name: CMINTVW}
+      - {release: "2017-2019", name: CMINTVW}
+      - {release: "2022-2023", name: CMINTVW}
+    origin: {origin: hand, author: Claude (PublicDataToolkit Task 85), date: "2026-11-30", note: "From each variable's NCHS label."}
+  - id: birth_date
+    table: female
+    label: Respondent's date of birth
+    unit: century month (months since December 1899)
+    members:
+      - {release: "1982", name: CMBIRTH, note: "21 values from 9486 up look like a birth month with the month unknown (9000 plus the century month); the setup program doesn't say, so they're values here"}
+      - {release: "1988", name: A_3}
+      - {release: "1995", name: BDAYCENM}
+      - {release: "2002", name: CMBIRTH}
+      - {release: "2006-2010", name: CMBIRTH}
+      - {release: "2011-2013", name: CMBIRTH}
+      - {release: "2013-2015", name: CMBIRTH}
+    note: >-
+      From 2015-2017 NCHS publishes no birth date; age at interview (age_at_interview) is the nearest.
+    origin: {origin: hand, author: Claude (PublicDataToolkit Task 85), date: "2026-11-30", note: "From each variable's NCHS label."}
+  - id: first_marriage_date
+    table: female
+    label: Date of first marriage
+    unit: century month (months since December 1899)
+    members:
+      - {release: "1982", name: FMAR1MO, note: "code 0, 'Never been married', is inapplicable by a correction"}
+      - {release: "1995", name: MARDAT01}
+      - {release: "2002", name: MARDAT01}
+      - {release: "2006-2010", name: MARDAT01}
+      - {release: "2011-2013", name: MARDAT01}
+      - {release: "2013-2015", name: MARDAT01}
+    note: >-
+      1988 is left out: F19M1MO ('Date of first marriage') is 0 for a woman still in her first marriage, whose date
+      is in F15MO ('Date of current/only marriage'), so the date needs both. From 2015-2017, MARDAT01 is the year
+      of first marriage, a different unit.
+    origin: {origin: hand, author: Claude (PublicDataToolkit Task 85), date: "2026-11-30", note: "From each variable's NCHS label."}
+  - id: age_at_interview
+    table: female
+    label: Respondent's age at interview
+    unit: completed years
+    members:
+      - {release: "1982", name: AGE}
+      - {release: "1988", name: A_5}
+      - {release: "2015-2017", name: AGER}
+      - {release: "2017-2019", name: AGER}
+      - {release: "2022-2023", name: AGER}
+    note: >-
+      1995 to 2013-2015 have no age variable in this repository; their age follows from interview_date and
+      birth_date.
+    origin: {origin: hand, author: Claude (PublicDataToolkit Task 85), date: "2026-11-30", note: "From each variable's NCHS label."}
 dimensions:
   wave:
     label: release
