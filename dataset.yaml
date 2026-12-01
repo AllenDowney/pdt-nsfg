@@ -350,7 +350,8 @@ releases:
       design:
         weights:
         - POST_WT
-        note: The weight is labeled "Post adjusted weight" in NCHS's SAS setup program. No variance stratum or cluster variable was found in the setup program (searched 2026-11-30); its PANEL is the NHIS panel identifier, not a design variable.
+        note: >-
+          The weight is labeled "Post adjusted weight" in NCHS's SAS setup program. The setup program has COL_STR ("NHIS collapsed strata- values 1-62") and PANEL ("NHIS panel identifier"), but no cluster variable, and pdt-nsfg holds neither (searched 2026-11-30).
   - id: '1988'
     label: NSFG Cycle 4 (1988) public-use respondent files
     short_label: Cycle 4
@@ -369,7 +370,8 @@ releases:
       design:
         weights:
         - W5
-        note: The weight is labeled "Final weight, post-stratified" in NCHS's SAS setup program. No variance stratum or cluster variable was found in the setup program (searched 2026-11-30).
+        note: >-
+          The weight is labeled "Final weight, post-stratified" in NCHS's SAS setup program. No variance stratum or cluster variable was found in the setup program (searched 2026-11-30). W5 sums to 5,790 million over the file's 8,450 women, about a hundred times the sums from 1995 on; the setup program gives it no decimal places, so compare or pool weights across releases only after rescaling.
   - id: '1982'
     label: NSFG Cycle 3 (1982) public-use respondent files
     short_label: Cycle 3
@@ -388,4 +390,7 @@ releases:
       design:
         weights:
         - FINALWT
-        note: The weight is labeled "Final post-stratification weight" in NCHS's SAS setup program. The setup program has a primary sampling unit code (PSUCODE) but no stratum (searched 2026-11-30); pdt-nsfg holds neither.
+        strata: PSEUDOST
+        psu: PSUCODE
+        note: >-
+          The labels in NCHS's SAS setup program: "Final post-stratification weight", "Pseudostratum number" (PSEUDOST), "Primary sampling unit (PSU) code" (PSUCODE). FINALWT sums to 541 million over the file's 7,969 women, about ten times the sums from 1995 on (about 60 million); the setup program gives it no decimal places, so compare or pool weights across releases only after rescaling.

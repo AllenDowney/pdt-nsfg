@@ -225,6 +225,7 @@ releases:
           F22_1CM: {start: 625, end: 628, was: "622-628"}
         variables:
           marriagensfg: [CASEID, FINALWT, AGE, MAR2P, FMAR1MO, FMARITAL, R7_CM, CMBIRTH, F18_1, F21_1CM, F22_1CM, FMARNO, MARITAL, PARITY, INTENT, ADDEXP, AGEBABY1, STRLOPER, WANTKID2, EDUCAT]
+          design: [PSEUDOST, PSUCODE]   # variance strata and clusters (Task 85 step 8)
 
 # By name, ignoring case; the same for every release.
 measure:
@@ -233,7 +234,7 @@ measure:
   continuous: [AGE_R, RSCRAGE, agepreg, BIRTHWGT, AGE, A_5, AGER, MAR2P, AGEBABY1, ADDEXP, FMAR1MO, R7_CM, CMBIRTH, F21_1CM, F22_1CM, F15MO, F19M1MO, QDICMO, A_3, F26M1MO, F27M1MO, A_DOI, MARDAT01, BDAYCENM, DIVDATH1, WNSTPH1, CMMARRHX, CMDIVORCX, CMINTVW, MARDIS01, MAR1DISS, CMDIVW, NUMBIOKID]
   count: [EDUCAT, SAMLIFENUM, CURRPRTS, BIRTHORD, FMARNO, PARITY, TIMESMAR, NCHILDHH, BIOKIDS, EVRCHILN]
   ordinal: [HIEDUC, ATTND14, RELDLIFE, ATTNDNOW, POT12, HIDEGREE, DEGREES]
-  categorical: [MFLASTP, VEST, VECL, SECU, SECU_R, SEST, HISPRACE2, HIEDUC_I, MARSTAT, LMARSTAT, EVRMARRY, FMARITAL, RMARITAL,
+  categorical: [MFLASTP, VEST, VECL, SECU, SECU_R, SEST, PSEUDOST, PSUCODE, HISPRACE2, HIEDUC_I, MARSTAT, LMARSTAT, EVRMARRY, FMARITAL, RMARITAL,
                 FMARIT, RMARIT, SSMARCOH, RELIGION, OUTCOME, OUTCOME_I, BABYSEX, pmarpreg, MARITAL, F18_1, F23M1, MAREND01, MARREND4, INTENT, STRLOPER, STEROPEV, WANTKID2, TUBS, HYST, RWANT, HAVEDEG, EVRCHIL, EVEROPER, FTFMODE, EVBIOKID]
 
 # Links NCHS asserts in its "Summary of NSFG Questionnaire Changes for 2022-2023
@@ -305,6 +306,14 @@ implied_decimals:
           The setup program labels no range. The values run from about 800 to 4500 (1982: 1075-4267;
           2013-2015: 825-4258), as in the releases whose codebooks state the scale, and the variable is
           linked to them. From 2015-2017 NCHS stores whole years (0-49), with no decimals.
+  - name: MAR2P
+    table: female
+    places: 2
+    evidence:
+      - releases: ["1982"]
+        origin: publisher
+        note: >-
+          NCHS's variable label: "Age at first marriage (to two decimal places)".
   - name: ADDEXP
     table: female
     places: 1

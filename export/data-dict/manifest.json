@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.2.13",
- "inputs_sha256": "e94eb37e578460c1036d064bee3986090855d1568f857b8c7bf8e02228781cc6",
+ "inputs_sha256": "ea9f7e0eab7c0d56e348bfe9a4447a768982659e4ad8030a0224706e97c180e7",
  "generator_sha256": "617d3f0763a78f904b603b3786f9b9312b41d1c2c7ad57f805e669dedf4cde51",
  "dataset": "nsfg",
  "spec": "0.1.0",
@@ -124,12 +124,13 @@
   },
   "1982": {
    "release_version": 1,
-   "variables": 20,
-   "availability": 20,
-   "provenance_fields": 134,
+   "variables": 22,
+   "availability": 22,
+   "provenance_fields": 147,
    "numeric_code_labels": 13,
    "corrections": 7,
    "missing_codes": 26,
+   "untyped": 2,
    "links": 303,
    "derived": 43
   }
