@@ -877,7 +877,7 @@ sources:
     fetched_on: '2026-11-20'
     sha256: 056be91d9ad52c8cdad7ba5b2b790304c02141c6a351798b8be53983295d1a69
     bytes: 32648974
-    note: Holds several record types; respondents are rec_type 0 (columns 1499-1500), as the setup program reads it.
+    note: Holds several record types; respondents are rec_type 0 (columns 1499-1500), as the setup program reads it; the pregnancy records are every other rec_type (source nsfg-1982-pregnancy-sas).
   - id: nsfg-2017-2019-female-codebook-d
     title: 2017-2019 NSFG female respondent file codebook, Section D
     kind: codebook
@@ -1360,3 +1360,241 @@ sources:
     bytes: 5414
     note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text. Read for the slice's variables
       that aren't in the 2024-2025 public-use files (NCHILDHH, BABYSEX).
+  - id: nsfg-1982-pregnancy-sas
+    title: NSFG Cycle 3 pregnancy file, SAS setup program (1982PregSetup.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/1982PregSetup.sas
+    path: data/raw/sas/1982PregSetup.sas
+    releases:
+    - '1982'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-12-01'
+    sha256: 1edd55ae1ee1f8f9fcaa6ce5e8708a22ac6be8985da31f64eb55f4e999b5ab5c
+    bytes: 121114
+    note: Reads the pregnancy records of 1982NSFGData.dat (source nsfg-1982-female-dat), the records with rec_type (columns 1499-1500) not 0.
+  - id: nsfg-1988-pregnancy-sas
+    title: NSFG Cycle 4 pregnancy file, SAS setup program (1988PregSetup.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/1988PregSetup.sas
+    path: data/raw/sas/1988PregSetup.sas
+    releases:
+    - '1988'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-12-01'
+    sha256: 41fb79de452dd45c279d4772a3e92ff32f8b01e5c06867120f8bffa302e60c6d
+    bytes: 254202
+  - id: nsfg-1988-pregnancy-dat
+    title: NSFG Cycle 4 pregnancy file, data, fixed-width text
+    kind: data
+    format: fixed-width
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/1988PregData.dat
+    path: data/raw/1988PregData.dat
+    releases:
+    - '1988'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-12-01'
+    sha256: e80d003d81561d06bff9224583cc2508748a0313b9d13cb1c7147f9390ff2456
+    bytes: 55991727
+    note: Fixed-length records of 3,553 bytes with no line breaks (the setup program's INFILE statement gives recfm=f, lrecl=3553).
+  - id: nsfg-1995-pregnancy-sas
+    title: NSFG Cycle 5 pregnancy file, SAS setup program (1995FemPregFile.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/1995FemPregFile.sas
+    path: data/raw/sas/1995FemPregFile.sas
+    releases:
+    - '1995'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-12-01'
+    sha256: 63a5fff0cac2050b455651fefdb39b5cfa06fe33a841d0fd567fee78e2b7ccb4
+    bytes: 110642
+  - id: nsfg-1995-pregnancy-dat
+    title: NSFG Cycle 5 pregnancy file, data, fixed-width text
+    kind: data
+    format: fixed-width
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/1995PregData.dat
+    path: data/raw/1995PregData.dat
+    releases:
+    - '1995'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-12-01'
+    sha256: 2c86e649ce7c62c7b9ab3b8a75bed4f07d151dfb7ac1b86bf72cc0e51ccefe34
+    bytes: 8916776
+  - id: nsfg-2002-pregnancy-sas-input
+    title: NSFG Cycle 6 pregnancy file, SAS setup program (2002FemPregInput.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/2002FemPregInput.sas
+    path: data/raw/sas/2002FemPregInput.sas
+    releases:
+    - '2002'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-12-01'
+    sha256: f6d70267b5ca719490ff9ffe3b5b380396b6098e5a5149bfae32f7b2073cb13d
+    bytes: 6665
+  - id: nsfg-2002-pregnancy-sas-valuelabel
+    title: NSFG Cycle 6 pregnancy file, SAS setup program (2002FemPregValueLabel.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/2002FemPregValueLabel.sas
+    path: data/raw/sas/2002FemPregValueLabel.sas
+    releases:
+    - '2002'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-12-01'
+    sha256: 9462a91635d996aca0da456d52271065dd2fc801aa6779ae7c442a8b4a29417b
+    bytes: 20758
+  - id: nsfg-2002-pregnancy-sas-varlabel
+    title: NSFG Cycle 6 pregnancy file, SAS setup program (2002FemPregVarLabel.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/2002FemPregVarLabel.sas
+    path: data/raw/sas/2002FemPregVarLabel.sas
+    releases:
+    - '2002'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-12-01'
+    sha256: c0942692af0c71d514691a865c94a69d2a9f5fef0d3a96d82f5aeea738873efc
+    bytes: 17740
+  - id: nsfg-2002-pregnancy-dat
+    title: NSFG Cycle 6 pregnancy file, data, fixed-width text
+    kind: data
+    format: fixed-width
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/2002FemPreg.dat
+    path: data/raw/2002FemPreg.dat
+    releases:
+    - '2002'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-12-01'
+    sha256: b9a76bd0337c3d1f5572a353020d4308548468110bc42a976d27499ce217deb0
+    bytes: 6089664
+  - id: nsfg-2002-pregnancy-codebook
+    title: NSFG Cycle 6 (2002) pregnancy file codebook
+    kind: codebook
+    format: pdf
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NSFG/Cycle6Codebook-Pregnancy.pdf
+    path: data/raw/cdc/Cycle6Codebook-Pregnancy.pdf
+    releases:
+    - '2002'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-12-01'
+    sha256: 46f58514f86c279a9431dadd3d72a1d7ff6848a7d73e58139ac9a73566d656aa
+    bytes: 875350
+    convert: pdftotext -layout (poppler 24.02)
+    note: Used only for codes the 2002 setup program doesn't label (refused, don't know, a blank).
+  - id: nsfg-2006-2010-pregnancy-sas
+    title: NSFG 2006-2010 pregnancy file, SAS setup program (2006_2010_FemPregSetup.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/2006_2010_FemPregSetup.sas
+    path: data/raw/sas/2006_2010_FemPregSetup.sas
+    releases:
+    - 2006-2010
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-12-01'
+    sha256: 962a3682f5ceb430f684a15275e73f33c5afe14caef9b9ae6c5071392b919f54
+    bytes: 67865
+  - id: nsfg-2006-2010-pregnancy-dat
+    title: NSFG 2006-2010 pregnancy file, data, fixed-width text
+    kind: data
+    format: fixed-width
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/2006_2010_FemPreg.dat
+    path: data/raw/2006_2010_FemPreg.dat
+    releases:
+    - 2006-2010
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-12-01'
+    sha256: cc2cb066a9e73ded8ccf1a9a11fb2498ff78e48afc7bdf87dd776295a8193469
+    bytes: 11557488
+  - id: nsfg-2011-2013-pregnancy-sas
+    title: NSFG 2011-2013 pregnancy file, SAS setup program (2011_2013_FemPregSetup.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/2011_2013_FemPregSetup.sas
+    path: data/raw/sas/2011_2013_FemPregSetup.sas
+    releases:
+    - 2011-2013
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-12-01'
+    sha256: 3d0043fdcfeb25fb4fb1928df2e25acbd13e862a5b7d0c893a252221942834c6
+    bytes: 63497
+  - id: nsfg-2011-2013-pregnancy-dat
+    title: NSFG 2011-2013 pregnancy file, data, fixed-width text
+    kind: data
+    format: fixed-width
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/2011_2013_FemPregData.dat
+    path: data/raw/2011_2013_FemPregData.dat
+    releases:
+    - 2011-2013
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-12-01'
+    sha256: 4dcd528d2ed1bd4bfd90a22d043397d7bd0295b5e67f40672fe1b0e987b544ab
+    bytes: 4580640
+  - id: nsfg-2013-2015-pregnancy-sas
+    title: NSFG 2013-2015 pregnancy file, SAS setup program (2013_2015_FemPregSetup.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/2013_2015_FemPregSetup.sas
+    path: data/raw/sas/2013_2015_FemPregSetup.sas
+    releases:
+    - 2013-2015
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-12-01'
+    sha256: 5274d7b2081bd18ac0d17d004dd7b52af438fb70a9c5b9a6340c100c6d3647b1
+    bytes: 60061
+  - id: nsfg-2013-2015-pregnancy-dat
+    title: NSFG 2013-2015 pregnancy file, data, fixed-width text
+    kind: data
+    format: fixed-width
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/2013_2015_FemPregData.dat
+    path: data/raw/2013_2015_FemPregData.dat
+    releases:
+    - 2013-2015
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-12-01'
+    sha256: 97ed5f5549ff421c918e431ddf20f018ce50db774d1ee2129afd9ab0565a343a
+    bytes: 4473124
+  - id: nsfg-2015-2017-pregnancy-sas
+    title: NSFG 2015-2017 pregnancy file, SAS setup program (2015_2017_FemPregSetup.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/2015_2017_FemPregSetup.sas
+    path: data/raw/sas/2015_2017_FemPregSetup.sas
+    releases:
+    - 2015-2017
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-12-01'
+    sha256: 7ec8f9920b2c8bd23aaf059bd32d0fbec7ff9cfa95dce75da7797b14abd3f5f4
+    bytes: 58169
+  - id: nsfg-2015-2017-pregnancy-dat
+    title: NSFG 2015-2017 pregnancy file, data, fixed-width text
+    kind: data
+    format: fixed-width
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/2015_2017_FemPregData.dat
+    path: data/raw/2015_2017_FemPregData.dat
+    releases:
+    - 2015-2017
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-12-01'
+    sha256: 9995a17e0e1f4235d671a59aa7a586cfc7702569cc765ffaa5ebc9e0f747271f
+    bytes: 3591928

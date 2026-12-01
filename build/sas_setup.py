@@ -10,7 +10,8 @@ Two styles, one parser:
 parse(paths) -> {NAME (upper case): entry}, entry = {name, start, end (1-based, inclusive),
 is_text, label, format, rows: [(value label, code token, None)]}, plus parse(...)["__filter__"]
 when the INPUT reads a record type and deletes the other types (1982):
-{"column": (start, end), "keep": 0}.
+{"column": (start, end), "keep": 0} for the respondents (rec_type 0), {"column": ..., "drop": 0} for the
+pregnancies (every other rec_type).
 
 Code tokens are as written: "1", "9797", "1-5" (a range), "." Value labels keep NCHS's text
 without the ICPSR "(code) " prefix.
@@ -61,10 +62,18 @@ def parse(paths):
         kind, rest = m.group(1).lower(), m.group(2)
         if kind == "input":
             items = INPUT_ITEM.findall(rest)
+            after = body[m.end():m.end() + 200]
             if rest.rstrip().endswith("@") and len(items) == 1 and re.search(r"if\s+\w+\s*>\s*0\s+then\s+delete",
-                                                                               body[m.end():m.end() + 200], re.I):
+                                                                               after, re.I):
                 name, _, s, e, _ = items[0]
                 filter_ = {"column": (int(s), int(e or s)), "keep": 0, "name": name}
+                continue
+            # 1982's pregnancy program reads the same file and keeps the other record types instead:
+            # "input rec_type 1499-1500 @; if rec_type=0 then delete; else input ..."
+            if rest.rstrip().endswith("@") and len(items) == 1 and re.search(r"if\s+\w+\s*=\s*0\s+then\s+delete",
+                                                                               after, re.I):
+                name, _, s, e, _ = items[0]
+                filter_ = {"column": (int(s), int(e or s)), "drop": 0, "name": name}
                 continue
             for name, dollar, s, e, dec in items:
                 if name.lower() in ("input", "if", "then", "else", "delete"):
@@ -116,7 +125,7 @@ def read(dat, paths, names, fixes=None):
 
     Numeric columns hold int or float; a blank field (SAS reads it as missing) is the code "." (pdt's
     Code), as pdt.readers does. Text ($) columns keep their text. Records of another type are dropped
-    where the program does so (1982: rec_type > 0)."""
+    where the program does so (1982: rec_type > 0 for the respondents, 0 for the pregnancies)."""
     import pandas as pd
     from pdt.data import Code
     layout = parse(paths)
@@ -126,7 +135,10 @@ def read(dat, paths, names, fixes=None):
     lines = records(dat, record_length(paths))
     if filt:
         s, e = filt["column"]
-        lines = [l for l in lines if int(l[s - 1:e].strip() or 0) <= filt["keep"]]
+        if "drop" in filt:
+            lines = [l for l in lines if int(l[s - 1:e].strip() or 0) != filt["drop"]]
+        else:
+            lines = [l for l in lines if int(l[s - 1:e].strip() or 0) <= filt["keep"]]
     out = {}
     for name in names:
         x = layout[name.upper()]

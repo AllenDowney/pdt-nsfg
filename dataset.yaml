@@ -240,6 +240,103 @@ concepts:
       Where a man with no biological children is inapplicable (2002, 2006-2010, from 2022-2023), his count is 0: load
       with missing_by={"number_of_biological_children": {"inap": 0}} to get it. Refused and don't know stay missing.
     origin: {origin: hand, author: Claude (PublicDataToolkit Task 83), date: "2026-12-01", note: "From each variable's NCHS label."}
+  - id: case_id
+    table: pregnancy
+    label: Respondent's case ID, which joins a pregnancy to the female table
+    unit: NCHS's case ID
+    members:
+      - {release: "1982", name: CASEID}
+      - {release: "1988", name: SEQNUM, note: "NCHS's label is 'CaseID'; every SEQNUM is a CASEID in the 1988 female table"}
+      - {release: "1995", name: CASEID}
+      - {release: "2002", name: CASEID}
+      - {release: "2006-2010", name: CASEID}
+      - {release: "2011-2013", name: CASEID}
+      - {release: "2013-2015", name: CASEID}
+      - {release: "2015-2017", name: CASEID}
+      - {release: "2017-2019", name: CASEID}
+      - {release: "2022-2023", name: CASEID}
+      - {release: "2024-2025", name: CASEID}
+    origin: {origin: hand, author: Claude (PublicDataToolkit Task 87), date: "2026-12-01", note: "From each variable's NCHS label and value labels."}
+  - id: pregnancy_number
+    table: pregnancy
+    label: The pregnancy's number in the respondent's history (1 = her first)
+    unit: pregnancy number
+    members:
+      - {release: "1982", name: BPREC, note: "NCHS's label is 'Pregnancy number'"}
+      - {release: "1988", name: PREG_NUM, note: "NCHS's label is 'Pregnancy number'"}
+      - {release: "1995", name: PREGORDR}
+      - {release: "2002", name: PREGORDR}
+      - {release: "2006-2010", name: PREGORDR}
+      - {release: "2011-2013", name: PREGORDR}
+      - {release: "2013-2015", name: PREGORDR}
+      - {release: "2015-2017", name: PREGORDR}
+      - {release: "2017-2019", name: PREGORDR}
+      - {release: "2022-2023", name: PREGORDR}
+      - {release: "2024-2025", name: PREGORDR}
+    origin: {origin: hand, author: Claude (PublicDataToolkit Task 87), date: "2026-12-01", note: "From each variable's NCHS label and value labels."}
+  - id: birth_order
+    table: pregnancy
+    label: Birth order of the live birth from this pregnancy (1 = first live birth)
+    unit: birth order
+    members:
+      - {release: "1982", name: ORDER1, note: "NCHS's label is 'Birth order'; ORDER2 and ORDER3 (not in this repository) give a second and third baby's"}
+      - {release: "2002", name: BIRTHORD}
+      - {release: "2006-2010", name: BIRTHORD}
+      - {release: "2011-2013", name: BIRTHORD}
+      - {release: "2013-2015", name: BIRTHORD}
+      - {release: "2015-2017", name: BIRTHORD}
+      - {release: "2017-2019", name: BIRTHORD}
+      - {release: "2022-2023", name: BIRTHORD}
+      - {release: "2024-2025", name: BIRTHORD}
+    note: >-
+      1988 and 1995 have no birth order variable in NCHS's pregnancy files. Inapplicable (blank) for a pregnancy
+      that didn't end in a live birth.
+    origin: {origin: hand, author: Claude (PublicDataToolkit Task 87), date: "2026-12-01", note: "From each variable's NCHS label and value labels."}
+  - id: baby_sex
+    table: pregnancy
+    label: Sex of the (first) baby born alive from this pregnancy
+    unit: 1 male, 2 female
+    members:
+      - {release: "1982", name: B20_1, note: "NCHS's label is 'Sex of child'; codes 1 'Boy', 2 'Girl'"}
+      - {release: "1988", name: B12_1, note: "NCHS's label is 'Sex of child'; codes 1 'Boy', 2 'Girl'"}
+      - {release: "1995", name: KIDSSEX1, note: "NCHS's label is 'BD3 Baby1's sex'"}
+      - {release: "2002", name: BABYSEX, note: "the first liveborn baby"}
+      - {release: "2006-2010", name: BABYSEX1}
+      - {release: "2011-2013", name: BABYSEX1}
+      - {release: "2013-2015", name: BABYSEX1}
+      - {release: "2015-2017", name: BABYSEX1}
+      - {release: "2022-2023", name: BABYSEX, note: "NCHS's label says 'if singleton': not asked for a multiple birth"}
+    note: >-
+      Before 2022-2023 NCHS gives the first baby's sex for every live birth, multiple births included; 2022-2023
+      gives it only for a single birth. 2017-2019's public file has no baby's sex, and in 2024-2025 BABYSEX is
+      restricted-use.
+    origin: {origin: hand, author: Claude (PublicDataToolkit Task 87), date: "2026-12-01", note: "From each variable's NCHS label and value labels."}
+  - id: pregnancy_before_first_marriage
+    table: pregnancy
+    label: Whether the pregnancy ended before the respondent's first marriage
+    unit: 1 yes (never married at the outcome), 2 no (ever married at the outcome)
+    members:
+      - {release: "1982", name: FMAROUT, note: "NCHS's label is 'Formal marital status at pregnancy outcome': 1 'Never formally married', 2 'Ever formally married'"}
+      - {release: "1988", name: FMAROUT, note: "NCHS's label is 'Formal marital status at pregnancy outcome': 1 'Never formally married', 2 'Ever formally married'"}
+      - {release: "1995", name: FMAROUT2, note: "NCHS's label is 'Marital Status at Pregnancy Outcome-2 Categories': 1 'Never Married', 2 'Ever Married'"}
+      - {release: "2002", name: PMARPREG}
+      - {release: "2006-2010", name: PMARPREG}
+      - {release: "2011-2013", name: PMARPREG}
+      - {release: "2013-2015", name: PMARPREG}
+      - {release: "2015-2017", name: PMARPREG}
+      - {release: "2017-2019", name: PMARPREG}
+      - {release: "2022-2023", name: PMARPREG}
+      - {release: "2024-2025", name: PMARPREG}
+    note: >-
+      Before 2002 NCHS gives the formal marital status at the outcome in two categories, never and ever married;
+      a pregnancy that ended while she had never married ended before her first marriage, so code 1 means the
+      same in both, and so does 2. Inapplicable for a current pregnancy.
+    origin: {origin: hand, author: Claude (PublicDataToolkit Task 87), date: "2026-12-01", note: "From each variable's NCHS label and value labels."}
+    # Not concepts (Task 87): OUTCOME and AGEPREG have the same name in every release, so their lineages
+    # give one column. OUTCOME's codes differ (1982 and 1988: 3 miscarriage, 4 stillbirth, 5 current pregnancy;
+    # from 1995: 3 stillbirth, 4 miscarriage, 5 ectopic, 6 current pregnancy), which the links record. Low
+    # birthweight is coded three ways (1988 LOW1: 1 low, 0 not; 1995 to 2017-2019 LBW1: 1 low, 2 not; from
+    # 2022-2023 BIRTHWGT: 1 at least 5 1/2 pounds, 2 less), so it isn't one unit.
 dimensions:
   wave:
     label: release
@@ -371,13 +468,15 @@ releases:
           - columns: [CASEID]
             table: female
   - id: 2015-2017
-    label: NSFG 2015-2017 public-use respondent files
+    label: NSFG 2015-2017 public-use files
     status: current
     sources:
     - nsfg-2015-2017-female-sas
     - nsfg-2015-2017-female-dat
     - nsfg-2015-2017-male-sas
     - nsfg-2015-2017-male-dat
+    - nsfg-2015-2017-pregnancy-sas
+    - nsfg-2015-2017-pregnancy-dat
     tables:
     - id: female
       label: Female respondents
@@ -407,14 +506,34 @@ releases:
         psu: SECU
         note: >-
           The labels in NCHS's SAS setup program: "Randomized version of the stratum" (SEST), "Randomized version of the sampling error computational unit" (SECU).
+    - id: pregnancy
+      label: Pregnancies reported by female respondents
+      sources:
+      - nsfg-2015-2017-pregnancy-sas
+      - nsfg-2015-2017-pregnancy-dat
+      key:
+      - CASEID
+      - PREGORDR
+      references:
+      - columns: [CASEID]
+        table: female
+      design:
+        weights:
+        - WGT2015_2017
+        strata: SEST
+        psu: SECU
+        note: >-
+          The labels in NCHS's SAS setup program for the pregnancy file: "Final weight for the 2015-2017 NSFG", "Randomized version of the stratum" (SEST), "Randomized version of the sampling error computational unit" (SECU). The same names as the respondent files.
   - id: 2013-2015
-    label: NSFG 2013-2015 public-use respondent files
+    label: NSFG 2013-2015 public-use files
     status: current
     sources:
     - nsfg-2013-2015-female-sas
     - nsfg-2013-2015-female-dat
     - nsfg-2013-2015-male-sas
     - nsfg-2013-2015-male-dat
+    - nsfg-2013-2015-pregnancy-sas
+    - nsfg-2013-2015-pregnancy-dat
     tables:
     - id: female
       label: Female respondents
@@ -444,14 +563,34 @@ releases:
         psu: SECU
         note: >-
           The labels in NCHS's SAS setup program: "Randomized version of the stratum" (SEST), "Randomized version of the sampling error computational unit" (SECU).
+    - id: pregnancy
+      label: Pregnancies reported by female respondents
+      sources:
+      - nsfg-2013-2015-pregnancy-sas
+      - nsfg-2013-2015-pregnancy-dat
+      key:
+      - CASEID
+      - PREGORDR
+      references:
+      - columns: [CASEID]
+        table: female
+      design:
+        weights:
+        - WGT2013_2015
+        strata: SEST
+        psu: SECU
+        note: >-
+          The labels in NCHS's SAS setup program for the pregnancy file: "Final weight for the 2013-2015 NSFG", "Randomized version of the stratum" (SEST), "Randomized version of the sampling error computational unit" (SECU).
   - id: 2011-2013
-    label: NSFG 2011-2013 public-use respondent files
+    label: NSFG 2011-2013 public-use files
     status: current
     sources:
     - nsfg-2011-2013-female-sas
     - nsfg-2011-2013-female-dat
     - nsfg-2011-2013-male-sas
     - nsfg-2011-2013-male-dat
+    - nsfg-2011-2013-pregnancy-sas
+    - nsfg-2011-2013-pregnancy-dat
     tables:
     - id: female
       label: Female respondents
@@ -481,14 +620,34 @@ releases:
         psu: SECU
         note: >-
           The labels in NCHS's SAS setup program: "SAMPLING ERROR ESTIMATION PSEUDO-STRATUM" (SEST), "SAMPLING ERROR ESTIMATION PSEUDO-CLUSTER" (SECU).
+    - id: pregnancy
+      label: Pregnancies reported by female respondents
+      sources:
+      - nsfg-2011-2013-pregnancy-sas
+      - nsfg-2011-2013-pregnancy-dat
+      key:
+      - CASEID
+      - PREGORDR
+      references:
+      - columns: [CASEID]
+        table: female
+      design:
+        weights:
+        - WGT2011_2013
+        strata: SEST
+        psu: SECU
+        note: >-
+          The labels in NCHS's SAS setup program for the pregnancy file: "FINAL WEIGHT FOR THE 2011-2013 NSFG", "RANDOMIZED VERSION OF THE STRATUM" (SEST), "RANDOMIZED VERSION OF THE SAMPLING ERROR COMPUTATIONAL UNIT" (SECU). The respondent files' setup programs label the same names "SAMPLING ERROR ESTIMATION PSEUDO-STRATUM" and "PSEUDO-CLUSTER".
   - id: 2006-2010
-    label: NSFG 2006-2010 public-use respondent files
+    label: NSFG 2006-2010 public-use files
     status: current
     sources:
     - nsfg-2006-2010-female-sas
     - nsfg-2006-2010-female-dat
     - nsfg-2006-2010-male-sas
     - nsfg-2006-2010-male-dat
+    - nsfg-2006-2010-pregnancy-sas
+    - nsfg-2006-2010-pregnancy-dat
     tables:
     - id: female
       label: Female respondents
@@ -518,8 +677,26 @@ releases:
         psu: SECU
         note: >-
           The labels in NCHS's SAS setup program: "Randomized version of the stratum" (SEST), "Randomized version of the sampling error computational unit" (SECU).
+    - id: pregnancy
+      label: Pregnancies reported by female respondents
+      sources:
+      - nsfg-2006-2010-pregnancy-sas
+      - nsfg-2006-2010-pregnancy-dat
+      key:
+      - CASEID
+      - PREGORDR
+      references:
+      - columns: [CASEID]
+        table: female
+      design:
+        weights:
+        - WGTQ1Q16
+        strata: SEST
+        psu: SECU
+        note: >-
+          The labels in NCHS's SAS setup program for the pregnancy file: "Final weight for 4 years of data collection (quarters 1 to 16)" (WGTQ1Q16), "Randomized version of the stratum" (SEST), "Randomized version of the sampling error computational unit" (SECU).
   - id: '2002'
-    label: NSFG Cycle 6 (2002) public-use respondent files
+    label: NSFG Cycle 6 (2002) public-use files
     short_label: Cycle 6
     status: current
     sources:
@@ -533,6 +710,11 @@ releases:
     - nsfg-2002-male-sas-varlabel
     - nsfg-2002-male-dat
     - nsfg-2002-male-codebook
+    - nsfg-2002-pregnancy-sas-input
+    - nsfg-2002-pregnancy-sas-valuelabel
+    - nsfg-2002-pregnancy-sas-varlabel
+    - nsfg-2002-pregnancy-dat
+    - nsfg-2002-pregnancy-codebook
     tables:
     - id: female
       label: Female respondents
@@ -568,13 +750,36 @@ releases:
         psu: SECU
         note: >-
           The labels in NCHS's 2002 SAS label program: "SCRAMBLED VERSION OF THE STRATUM" (SEST), "SCRAMBLED VERSION OF THE SAMPLING ERROR COMPUTATIONAL UNIT" (SECU). The female file names the cluster SECU_R, the male file SECU.
+    - id: pregnancy
+      label: Pregnancies reported by female respondents
+      sources:
+      - nsfg-2002-pregnancy-sas-input
+      - nsfg-2002-pregnancy-sas-valuelabel
+      - nsfg-2002-pregnancy-sas-varlabel
+      - nsfg-2002-pregnancy-dat
+      - nsfg-2002-pregnancy-codebook
+      key:
+      - CASEID
+      - PREGORDR
+      references:
+      - columns: [CASEID]
+        table: female
+      design:
+        weights:
+        - FINALWGT
+        strata: SEST
+        psu: SECU_P
+        note: >-
+          The labels in NCHS's 2002 SAS label program for the pregnancy file: "FINAL POST-STRATIFIED AND ADJUSTED WEIGHT", "SCRAMBLED VERSION OF THE STRATUM" (SEST), "SCRAMBLED VERSION OF THE SAMPLING ERROR COMPUTATIONAL UNIT" (SECU_P). The pregnancy file names the cluster SECU_P, the female file SECU_R.
   - id: '1995'
-    label: NSFG Cycle 5 (1995) public-use respondent files
+    label: NSFG Cycle 5 (1995) public-use files
     short_label: Cycle 5
     status: current
     sources:
     - nsfg-1995-female-sas
     - nsfg-1995-female-dat
+    - nsfg-1995-pregnancy-sas
+    - nsfg-1995-pregnancy-dat
     tables:
     - id: female
       label: Female respondents
@@ -588,13 +793,31 @@ releases:
         - POST_WT
         note: >-
           The weight is labeled "Post adjusted weight" in NCHS's SAS setup program. The setup program has COL_STR ("NHIS collapsed strata- values 1-62") and PANEL ("NHIS panel identifier"), but no cluster variable, and pdt-nsfg holds neither (searched 2026-11-30).
+    - id: pregnancy
+      label: Pregnancies reported by female respondents
+      sources:
+      - nsfg-1995-pregnancy-sas
+      - nsfg-1995-pregnancy-dat
+      key:
+      - CASEID
+      - PREGORDR
+      references:
+      - columns: [CASEID]
+        table: female
+      design:
+        weights:
+        - POST_WT
+        note: >-
+          The weight is labeled "Post adjusted weight" in NCHS's SAS setup program for the pregnancy file, as in the female file. No stratum or cluster variable, as in the female file.
   - id: '1988'
-    label: NSFG Cycle 4 (1988) public-use respondent files
+    label: NSFG Cycle 4 (1988) public-use files
     short_label: Cycle 4
     status: current
     sources:
     - nsfg-1988-female-sas
     - nsfg-1988-female-dat
+    - nsfg-1988-pregnancy-sas
+    - nsfg-1988-pregnancy-dat
     tables:
     - id: female
       label: Female respondents
@@ -608,13 +831,31 @@ releases:
         - W5
         note: >-
           The weight is labeled "Final weight, post-stratified" in NCHS's SAS setup program. No variance stratum or cluster variable was found in the setup program (searched 2026-11-30). W5 sums to 5,790 million over the file's 8,450 women, about a hundred times the sums from 1995 on; the setup program gives it no decimal places, so compare or pool weights across releases only after rescaling.
+    - id: pregnancy
+      label: Pregnancies reported by female respondents
+      sources:
+      - nsfg-1988-pregnancy-sas
+      - nsfg-1988-pregnancy-dat
+      key:
+      - SEQNUM
+      - PREG_NUM
+      references:
+      - columns: [SEQNUM]
+        table: female
+        target_columns: [CASEID]
+      design:
+        weights:
+        - W_5
+        note: >-
+          The weight is labeled "FINAL WEIGHT, POST STRATIFIED" in NCHS's SAS setup program for the pregnancy file; the female file names it W5. It has no decimal places, as W5 doesn't. No variance stratum or cluster variable. SEQNUM is labeled "CaseID", and every SEQNUM is a CASEID in the female file (checked 2026-12-01).
   - id: '1982'
-    label: NSFG Cycle 3 (1982) public-use respondent files
+    label: NSFG Cycle 3 (1982) public-use files
     short_label: Cycle 3
     status: current
     sources:
     - nsfg-1982-female-sas
     - nsfg-1982-female-dat
+    - nsfg-1982-pregnancy-sas
     tables:
     - id: female
       label: Female respondents
@@ -630,3 +871,16 @@ releases:
         psu: PSUCODE
         note: >-
           The labels in NCHS's SAS setup program: "Final post-stratification weight", "Pseudostratum number" (PSEUDOST), "Primary sampling unit (PSU) code" (PSUCODE). FINALWT sums to 541 million over the file's 7,969 women, about ten times the sums from 1995 on (about 60 million); the setup program gives it no decimal places, so compare or pool weights across releases only after rescaling.
+    - id: pregnancy
+      label: Pregnancies reported by female respondents
+      sources:
+      - nsfg-1982-pregnancy-sas
+      - nsfg-1982-female-dat
+      key:
+      - CASEID
+      - BPREC
+      references:
+      - columns: [CASEID]
+        table: female
+      description: >-
+        The pregnancy records leave FINALWT, PSUCODE and PSEUDOST blank (checked 2026-12-01), so the design is the respondent's: join the female table on CASEID for FINALWT, PSEUDOST and PSUCODE.

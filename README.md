@@ -2,7 +2,7 @@
 
 Metadata for the [National Survey of Family Growth](https://www.cdc.gov/nchs/nsfg/) (NSFG), built to the [PublicDataToolkit](https://github.com/AllenDowney/PublicDataToolkit) standard.
 
-**Status:** preliminary. 532 variable records across eleven releases, from 1982 (Cycle 3) to 2024-2025: the female respondent file of every release, the male file from 2002, and pregnancies for 2017-2019, 2022-2023 and 2024-2025. Each release has every variable [MarriageNSFG](https://github.com/AllenDowney/MarriageNSFG) reads, so it can read this repo's data instead of its own readers.
+**Status:** preliminary. 623 variable records across eleven releases, from 1982 (Cycle 3) to 2024-2025: the female respondent file and the pregnancy file of every release, and the male file from 2002. Each release has every variable [MarriageNSFG](https://github.com/AllenDowney/MarriageNSFG) reads, so it can read this repo's data instead of its own readers.
 
 ## What the dataset is
 
@@ -39,7 +39,7 @@ NCHS's own files are on the CDC FTP site; [`sources.yaml`](sources.yaml) lists t
 - `metadata/releases/<release>/<table>/variables.jsonl`: one record per variable, with label, codes, counts (where the codebook prints them), and where each fact came from. Refused, don't know and inapplicable are typed by a rule, since NCHS doesn't mark them.
 - `metadata/links.jsonl`: how each variable continues from one release to the next: NCHS's statements, and a rule where the documentation is the same.
 - `metadata/corrections.jsonl`: where this repo departs from NCHS's documentation, with evidence. A blank field the setup programs don't label is classified Inapplicable (inferred from 2002's value labels and the 2017-2019 codebooks). In 1982, F22_1CM is read from columns 625-628, not the setup program's 622-628 (build/slice.yaml).
-- [`dataset.yaml`](dataset.yaml) declares the tables, their keys (`CASEID`; `CASEID` and `PREGORDR`), and that each pregnancy's `CASEID` refers to a female respondent.
+- [`dataset.yaml`](dataset.yaml) declares the tables, their keys (`CASEID`; `CASEID` and `PREGORDR`, in 1982 `CASEID` and `BPREC`, in 1988 `SEQNUM` and `PREG_NUM`), and that each pregnancy's case ID refers to a female respondent.
 
 ## How to cite
 

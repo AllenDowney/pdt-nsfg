@@ -1,5 +1,6 @@
-# The snake_case slice of the NSFG (PublicDataToolkit Tasks 5, 22, 85 and 86).
-# 2024-2025, 2022-2023 and 2017-2019 have three tables each; the earlier releases fewer. Hand-entered facts are recorded with
+# The snake_case slice of the NSFG (PublicDataToolkit Tasks 5, 22, 85, 86 and 87).
+# 2002 to 2024-2025 have three tables each (female, male, pregnancy); 1982, 1988 and 1995 have two (female,
+# pregnancy). Hand-entered facts are recorded with
 # origin: hand, by each release's author. Paths are relative to data/raw/; a
 # .pdf is converted to text with `pdftotext -layout` the first time it's read.
 
@@ -133,12 +134,18 @@ releases:
                dictionary: {source: nsfg-2017-2019-pregnancy-dct, path: 2017_2019_FemPregSetup.dct}}
         variables:
           keys: [CASEID, PREGORDR]
-          outcome: [OUTCOME, OUTCOME_I, BIRTHORD, AGEPREG, PMARPREG]
+          outcome: [OUTCOME, OUTCOME_I, BIRTHORD, AGEPREG, PMARPREG, LBW1]
           design: [WGT2017_2019, SECU, SEST, RELIGION]
 
   # Earlier cycles (PublicDataToolkit Task 75): every variable MarriageNSFG reads, documented by
   # NCHS's SAS setup programs (layout, variable labels, value labels; build/sas_setup.py). No question
   # text. Names as the setup programs write them.
+  # Their pregnancy tables (Task 87, decided 2026-12-01): the variables of the recent pregnancy tables, followed
+  # back as far as each exists, under each cycle's own name: OUTCOME and its imputation flag, BIRTHORD (1982:
+  # ORDER1), AGEPREG, PMARPREG (1982 to 1995: FMAROUT, FMAROUT2, never or ever married at the outcome), the first
+  # baby's sex (BABYSEX1, BABYSEX, KIDSSEX1, B12_1, B20_1), low birthweight (LBW1, 1988 LOW1: NCHS's recode;
+  # 2022-2023's BIRTHWGT asks whether the baby weighed at least 5 1/2 pounds), RELIGION, and the weight, strata
+  # and clusters.
   "2015-2017":
     author: Claude (PublicDataToolkit Task 75)
     date: "2026-11-20"
@@ -156,6 +163,13 @@ releases:
         variables:
           marriagensfg: [CASEID, MARDAT01, CMINTVW, AGER, EVRMARRY, WGT2015_2017, MAREND01, RMARITAL, FMARITAL, FMARNO, MAR1DISS, ADDEXP, INTENT, BIOKIDS, EVEROPER, RWANT, HIEDUC]
           design: [SECU, SEST]   # variance strata and clusters (Task 84)
+      pregnancy:
+        codebook: [{source: nsfg-2015-2017-pregnancy-sas, path: sas/2015_2017_FemPregSetup.sas}]
+        data: {source: nsfg-2015-2017-pregnancy-dat, path: 2015_2017_FemPregData.dat}
+        variables:
+          keys: [CASEID, PREGORDR]
+          outcome: [OUTCOME, OUTCOME_I, BIRTHORD, AGEPREG, PMARPREG, BABYSEX1, LBW1]
+          design: [WGT2015_2017, SECU, SEST, RELIGION]
   "2013-2015":
     author: Claude (PublicDataToolkit Task 75)
     date: "2026-11-20"
@@ -173,6 +187,13 @@ releases:
         variables:
           marriagensfg: [CASEID, MARDAT01, CMDIVW, CMBIRTH, CMINTVW, EVRMARRY, WGT2013_2015, MAREND01, RMARITAL, FMARITAL, FMARNO, MAR1DISS, ADDEXP, INTENT, BIOKIDS, EVEROPER, RWANT, HIEDUC]
           design: [SECU, SEST]   # variance strata and clusters (Task 84)
+      pregnancy:
+        codebook: [{source: nsfg-2013-2015-pregnancy-sas, path: sas/2013_2015_FemPregSetup.sas}]
+        data: {source: nsfg-2013-2015-pregnancy-dat, path: 2013_2015_FemPregData.dat}
+        variables:
+          keys: [CASEID, PREGORDR]
+          outcome: [OUTCOME, OUTCOME_I, BIRTHORD, AGEPREG, PMARPREG, BABYSEX1, LBW1]
+          design: [WGT2013_2015, SECU, SEST, RELIGION]
   "2011-2013":
     author: Claude (PublicDataToolkit Task 75)
     date: "2026-11-20"
@@ -190,6 +211,13 @@ releases:
         variables:
           marriagensfg: [CASEID, MARDAT01, CMDIVW, CMBIRTH, CMINTVW, EVRMARRY, WGT2011_2013, MAREND01, RMARITAL, FMARITAL, FMARNO, MAR1DISS, ADDEXP, INTENT, BIOKIDS, EVEROPER, RWANT, HIEDUC]
           design: [SECU, SEST]   # variance strata and clusters (Task 84)
+      pregnancy:
+        codebook: [{source: nsfg-2011-2013-pregnancy-sas, path: sas/2011_2013_FemPregSetup.sas}]
+        data: {source: nsfg-2011-2013-pregnancy-dat, path: 2011_2013_FemPregData.dat}
+        variables:
+          keys: [CASEID, PREGORDR]
+          outcome: [OUTCOME, OUTCOME_I, BIRTHORD, AGEPREG, PMARPREG, BABYSEX1, LBW1]
+          design: [WGT2011_2013, SECU, SEST, RELIGION]
   "2006-2010":
     author: Claude (PublicDataToolkit Task 75)
     date: "2026-11-20"
@@ -207,6 +235,13 @@ releases:
         variables:
           marriagensfg: [CASEID, MARDAT01, CMDIVW, CMBIRTH, CMINTVW, EVRMARRY, WGTQ1Q16, MAREND01, RMARITAL, FMARITAL, FMARNO, MAR1DISS, ADDEXP, INTENT, EVRCHIL, EVRCHILN, EVEROPER, RWANT, HIEDUC]
           design: [SECU, SEST]   # variance strata and clusters (Task 84)
+      pregnancy:
+        codebook: [{source: nsfg-2006-2010-pregnancy-sas, path: sas/2006_2010_FemPregSetup.sas}]
+        data: {source: nsfg-2006-2010-pregnancy-dat, path: 2006_2010_FemPreg.dat}
+        variables:
+          keys: [CASEID, PREGORDR]
+          outcome: [OUTCOME, OUTCOME_I, BIRTHORD, AGEPREG, PMARPREG, BABYSEX1, LBW1]
+          design: [WGTQ1Q16, SECU, SEST, RELIGION]
   "2002":
     author: Claude (PublicDataToolkit Task 75)
     date: "2026-11-20"
@@ -228,6 +263,15 @@ releases:
         variables:
           marriagensfg: [CASEID, MARDAT01, CMDIVW, CMBIRTH, CMINTVW, EVRMARRY, FINALWGT, FMARITAL, TIMESMAR, MARREND4, RMARITAL, ADDEXP, INTENT, EVRCHIL, EVRCHILN, EVEROPER, RWANT, HIEDUC]
           design: [SECU, SEST]   # variance strata and clusters (Task 84)
+      pregnancy:
+        codebook: [{source: nsfg-2002-pregnancy-sas-input, path: sas/2002FemPregInput.sas}, {source: nsfg-2002-pregnancy-sas-valuelabel, path: sas/2002FemPregValueLabel.sas}, {source: nsfg-2002-pregnancy-sas-varlabel, path: sas/2002FemPregVarLabel.sas}]
+        data: {source: nsfg-2002-pregnancy-dat, path: 2002FemPreg.dat}
+        # NCHS's 2002 codebook, for codes the setup program doesn't label (8/9, 98/99, 9997-9999)
+        codebook_supplement: {source: nsfg-2002-pregnancy-codebook, path: cdc/Cycle6Codebook-Pregnancy.txt}
+        variables:
+          keys: [CASEID, PREGORDR]
+          outcome: [OUTCOME, OUTCOME_I, BIRTHORD, AGEPREG, PMARPREG, BABYSEX, LBW1]
+          design: [FINALWGT, SECU_P, SEST, RELIGION]
   "1995":
     author: Claude (PublicDataToolkit Task 75)
     date: "2026-11-20"
@@ -238,6 +282,13 @@ releases:
         data: {source: nsfg-1995-female-dat, path: 1995FemRespData.dat}
         variables:
           marriagensfg: [CASEID, A_DOI, TIMESMAR, MARDAT01, BDAYCENM, POST_WT, MAREND01, DIVDATH1, WNSTPH1, MARSTAT, FMARNO, RMARITAL, PARITY, INTENT, ADDEXP, AGEBABY1, STEROPEV, HIEDUC, FMARITAL, HIDEGREE]
+      pregnancy:
+        codebook: [{source: nsfg-1995-pregnancy-sas, path: sas/1995FemPregFile.sas}]
+        data: {source: nsfg-1995-pregnancy-dat, path: 1995PregData.dat}
+        variables:
+          keys: [CASEID, PREGORDR]
+          outcome: [OUTCOME, OUTCOMEI, AGEPREG, FMAROUT2, KIDSSEX1, LBW1]
+          design: [POST_WT, RELIGION]
   "1988":
     author: Claude (PublicDataToolkit Task 75)
     date: "2026-11-20"
@@ -248,6 +299,13 @@ releases:
         data: {source: nsfg-1988-female-dat, path: 1988FemRespData.dat}
         variables:
           marriagensfg: [CASEID, W5, A_5, F15MO, F19M1MO, QDICMO, A_3, F23M1, F26M1MO, F27M1MO, FMARNO, RMARITAL, PARITY, INTENT, ADDEXP, AGEBABY1, STRLOPER, WANTKID2, EDUCAT, FMARITAL]
+      pregnancy:
+        codebook: [{source: nsfg-1988-pregnancy-sas, path: sas/1988PregSetup.sas}]
+        data: {source: nsfg-1988-pregnancy-dat, path: 1988PregData.dat}
+        variables:
+          keys: [SEQNUM, PREG_NUM]
+          outcome: [OUTCOME, AGEPREG, FMAROUT, B12_1, LOW1]
+          design: [W_5]
   "1982":
     author: Claude (PublicDataToolkit Task 75)
     date: "2026-11-20"
@@ -267,14 +325,23 @@ releases:
           design: [PSEUDOST, PSUCODE]   # variance strata and clusters (Task 85 step 8)
 
 # By name, ignoring case; the same for every release.
+      pregnancy:
+        codebook: [{source: nsfg-1982-pregnancy-sas, path: sas/1982PregSetup.sas}]
+        data: {source: nsfg-1982-female-dat, path: 1982NSFGData.dat}
+        # The pregnancy records (rec_type not 0) of the file that holds the respondents. Their FINALWT, PSUCODE and
+        # PSEUDOST columns are blank (checked 2026-12-01, Task 87): the design is the respondent's, through CASEID.
+        variables:
+          keys: [CASEID, BPREC]
+          outcome: [OUTCOME, ORDER1, AGEPREG, FMAROUT, B20_1]
 measure:
-  identifier: [CaseID, PREGORDR]
-  weight: [WGT2024_2025, WGT2022_2023, WGT2017_2019, FINALWT, W5, POST_WT, FINALWGT, WGTQ1Q16, WGT2011_2013, WGT2013_2015, WGT2015_2017]
+  identifier: [CaseID, PREGORDR, SEQNUM, PREG_NUM, BPREC]
+  weight: [WGT2024_2025, WGT2022_2023, WGT2017_2019, FINALWT, W5, W_5, POST_WT, FINALWGT, WGTQ1Q16, WGT2011_2013, WGT2013_2015, WGT2015_2017]
   continuous: [AGE_R, RSCRAGE, agepreg, BIRTHWGT, AGE, A_5, AGER, MAR2P, AGEBABY1, ADDEXP, FMAR1MO, R7_CM, CMBIRTH, F21_1CM, F22_1CM, F15MO, F19M1MO, QDICMO, A_3, F26M1MO, F27M1MO, A_DOI, MARDAT01, BDAYCENM, DIVDATH1, WNSTPH1, CMMARRHX, CMDIVORCX, CMINTVW, MARDIS01, MAR1DISS, CMDIVW, NUMBIOKID]
-  count: [EDUCAT, SAMLIFENUM, CURRPRTS, BIRTHORD, FMARNO, PARITY, TIMESMAR, NCHILDHH, BIOKIDS, EVRCHILN]
+  count: [EDUCAT, SAMLIFENUM, CURRPRTS, BIRTHORD, ORDER1, FMARNO, PARITY, TIMESMAR, NCHILDHH, BIOKIDS, EVRCHILN]
   ordinal: [HIEDUC, ATTND14, RELDLIFE, ATTNDNOW, POT12, HIDEGREE, DEGREES]
   categorical: [MFLASTP, VEST, VECL, SECU, SECU_R, SEST, PSEUDOST, PSUCODE, HISPRACE2, HIEDUC_I, MARSTAT, LMARSTAT, EVRMARRY, FMARITAL, RMARITAL,
-                FMARIT, RMARIT, SSMARCOH, RELIGION, OUTCOME, OUTCOME_I, BABYSEX, pmarpreg, MARITAL, F18_1, F23M1, MAREND01, MARREND4, INTENT, STRLOPER, STEROPEV, WANTKID2, TUBS, HYST, RWANT, HAVEDEG, EVRCHIL, EVEROPER, FTFMODE, EVBIOKID]
+                FMARIT, RMARIT, SSMARCOH, RELIGION, OUTCOME, OUTCOME_I, BABYSEX, pmarpreg, MARITAL, F18_1, F23M1, MAREND01, MARREND4, INTENT, STRLOPER, STEROPEV, WANTKID2, TUBS, HYST, RWANT, HAVEDEG, EVRCHIL, EVEROPER, FTFMODE, EVBIOKID,
+                OUTCOMEI, BABYSEX1, KIDSSEX1, B12_1, B20_1, LBW1, LOW1, FMAROUT, FMAROUT2, SECU_P]
 
 # What NCHS says changed between a release and the one before it (RELEASE_ORDER in the build), keyed by
 # the later release:
@@ -371,6 +438,28 @@ implied_decimals:
           The setup program labels no range. The values run from about 800 to 4500 (1982: 1075-4267;
           2013-2015: 825-4258), as in the releases whose codebooks state the scale, and the variable is
           linked to them. From 2015-2017 NCHS stores whole years (0-49), with no decimals.
+  - name: AGEPREG
+    table: pregnancy
+    places: 2
+    evidence:
+      - releases: ["2002", "2006-2010", "2011-2013"]
+        origin: publisher
+        note: >-
+          The setup program's value labels state the scale: "0-1999: UNDER 20 YEARS; 2000-2499: 20-24 YEARS", so
+          2408 is 24.08 years.
+      - releases: ["1988"]
+        origin: publisher
+        note: >-
+          The setup program labels every value with its year: 1100-1199 "11 years old" up to 4400-4499 "44 years
+          old", so 2108 is 21.08 years.
+      - releases: ["1982", "1995", "2013-2015"]
+        origin: hand
+        author: Claude (PublicDataToolkit Task 87)
+        date: "2026-12-01"
+        note: >-
+          The setup program labels no range. The values have four digits and run from about 1000 to 4500, as in
+          the releases whose setup programs state the scale, and the variable is linked to them. From 2015-2017
+          NCHS stores whole years (2 digits), with no decimals.
   - name: MAR2P
     table: female
     places: 2

@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.2.19",
- "inputs_sha256": "29ae0e8a9bd0fa79e4cc158a0cbb081a52d862d503fd2aa30e61a308e2fd9ffc",
- "generator_sha256": "c18b97fb0157ba2a65f467bb1a34d283c336f769becbe054b8086cf8f4ae78cc",
+ "pdt_version": "0.3.0",
+ "inputs_sha256": "9afed646d984a379eeb87770504ddf8b9d6e8a0067c8693f9e3a34569cd6cb14",
+ "generator_sha256": "92681b396abad03e05801297838bef3879e2d0c1555967af72e40a8353309383",
  "dataset": "nsfg",
  "max_tokens": 20000,
  "shards": [
@@ -205,7 +205,7 @@
      "path": "shards/table/2022-2023-pregnancy.txt",
      "form": "txt",
      "variables": 13,
-     "tokens": 528
+     "tokens": 527
     }
    ]
   },
@@ -292,22 +292,22 @@
    "releases": [
     "2017-2019"
    ],
-   "n_in_scope": 11,
+   "n_in_scope": 12,
    "rule_versions": {},
    "notes": [],
-   "count": 11,
+   "count": 12,
    "files": [
     {
      "path": "shards/table/2017-2019-pregnancy.jsonl",
      "form": "jsonl",
-     "variables": 11,
-     "tokens": 3770
+     "variables": 12,
+     "tokens": 4089
     },
     {
      "path": "shards/table/2017-2019-pregnancy.txt",
      "form": "txt",
-     "variables": 11,
-     "tokens": 354
+     "variables": 12,
+     "tokens": 376
     }
    ]
   },
@@ -341,7 +341,7 @@
      "path": "shards/table/2015-2017-female.txt",
      "form": "txt",
      "variables": 25,
-     "tokens": 690
+     "tokens": 689
     }
    ]
   },
@@ -376,6 +376,40 @@
      "form": "txt",
      "variables": 20,
      "tokens": 573
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "Release 2015-2017, table pregnancy",
+   "basis": "every variable in the table",
+   "full_records": [
+    "metadata/releases/2015-2017/pregnancy/variables.jsonl"
+   ],
+   "completeness": "complete",
+   "filter": {
+    "release": "2015-2017",
+    "table": "pregnancy"
+   },
+   "releases": [
+    "2015-2017"
+   ],
+   "n_in_scope": 13,
+   "rule_versions": {},
+   "notes": [],
+   "count": 13,
+   "files": [
+    {
+     "path": "shards/table/2015-2017-pregnancy.jsonl",
+     "form": "jsonl",
+     "variables": 13,
+     "tokens": 4412
+    },
+    {
+     "path": "shards/table/2015-2017-pregnancy.txt",
+     "form": "txt",
+     "variables": 13,
+     "tokens": 402
     }
    ]
   },
@@ -449,6 +483,40 @@
   },
   {
    "kind": "table",
+   "title": "Release 2013-2015, table pregnancy",
+   "basis": "every variable in the table",
+   "full_records": [
+    "metadata/releases/2013-2015/pregnancy/variables.jsonl"
+   ],
+   "completeness": "complete",
+   "filter": {
+    "release": "2013-2015",
+    "table": "pregnancy"
+   },
+   "releases": [
+    "2013-2015"
+   ],
+   "n_in_scope": 13,
+   "rule_versions": {},
+   "notes": [],
+   "count": 13,
+   "files": [
+    {
+     "path": "shards/table/2013-2015-pregnancy.jsonl",
+     "form": "jsonl",
+     "variables": 13,
+     "tokens": 4381
+    },
+    {
+     "path": "shards/table/2013-2015-pregnancy.txt",
+     "form": "txt",
+     "variables": 13,
+     "tokens": 402
+    }
+   ]
+  },
+  {
+   "kind": "table",
    "title": "Release 2011-2013, table female",
    "basis": "every variable in the table",
    "full_records": [
@@ -471,7 +539,7 @@
      "path": "shards/table/2011-2013-female.jsonl",
      "form": "jsonl",
      "variables": 28,
-     "tokens": 8651
+     "tokens": 8650
     },
     {
      "path": "shards/table/2011-2013-female.txt",
@@ -517,6 +585,40 @@
   },
   {
    "kind": "table",
+   "title": "Release 2011-2013, table pregnancy",
+   "basis": "every variable in the table",
+   "full_records": [
+    "metadata/releases/2011-2013/pregnancy/variables.jsonl"
+   ],
+   "completeness": "complete",
+   "filter": {
+    "release": "2011-2013",
+    "table": "pregnancy"
+   },
+   "releases": [
+    "2011-2013"
+   ],
+   "n_in_scope": 13,
+   "rule_versions": {},
+   "notes": [],
+   "count": 13,
+   "files": [
+    {
+     "path": "shards/table/2011-2013-pregnancy.jsonl",
+     "form": "jsonl",
+     "variables": 13,
+     "tokens": 4224
+    },
+    {
+     "path": "shards/table/2011-2013-pregnancy.txt",
+     "form": "txt",
+     "variables": 13,
+     "tokens": 402
+    }
+   ]
+  },
+  {
+   "kind": "table",
    "title": "Release 2006-2010, table female",
    "basis": "every variable in the table",
    "full_records": [
@@ -545,7 +647,7 @@
      "path": "shards/table/2006-2010-female.txt",
      "form": "txt",
      "variables": 29,
-     "tokens": 795
+     "tokens": 794
     }
    ]
   },
@@ -585,6 +687,40 @@
   },
   {
    "kind": "table",
+   "title": "Release 2006-2010, table pregnancy",
+   "basis": "every variable in the table",
+   "full_records": [
+    "metadata/releases/2006-2010/pregnancy/variables.jsonl"
+   ],
+   "completeness": "complete",
+   "filter": {
+    "release": "2006-2010",
+    "table": "pregnancy"
+   },
+   "releases": [
+    "2006-2010"
+   ],
+   "n_in_scope": 13,
+   "rule_versions": {},
+   "notes": [],
+   "count": 13,
+   "files": [
+    {
+     "path": "shards/table/2006-2010-pregnancy.jsonl",
+     "form": "jsonl",
+     "variables": 13,
+     "tokens": 3901
+    },
+    {
+     "path": "shards/table/2006-2010-pregnancy.txt",
+     "form": "txt",
+     "variables": 13,
+     "tokens": 407
+    }
+   ]
+  },
+  {
+   "kind": "table",
    "title": "Release 2002, table female",
    "basis": "every variable in the table",
    "full_records": [
@@ -607,13 +743,13 @@
      "path": "shards/table/2002-female.jsonl",
      "form": "jsonl",
      "variables": 29,
-     "tokens": 7925
+     "tokens": 7806
     },
     {
      "path": "shards/table/2002-female.txt",
      "form": "txt",
      "variables": 29,
-     "tokens": 668
+     "tokens": 667
     }
    ]
   },
@@ -653,6 +789,40 @@
   },
   {
    "kind": "table",
+   "title": "Release 2002, table pregnancy",
+   "basis": "every variable in the table",
+   "full_records": [
+    "metadata/releases/2002/pregnancy/variables.jsonl"
+   ],
+   "completeness": "complete",
+   "filter": {
+    "release": "2002",
+    "table": "pregnancy"
+   },
+   "releases": [
+    "2002"
+   ],
+   "n_in_scope": 13,
+   "rule_versions": {},
+   "notes": [],
+   "count": 13,
+   "files": [
+    {
+     "path": "shards/table/2002-pregnancy.jsonl",
+     "form": "jsonl",
+     "variables": 13,
+     "tokens": 3788
+    },
+    {
+     "path": "shards/table/2002-pregnancy.txt",
+     "form": "txt",
+     "variables": 13,
+     "tokens": 359
+    }
+   ]
+  },
+  {
+   "kind": "table",
    "title": "Release 1995, table female",
    "basis": "every variable in the table",
    "full_records": [
@@ -675,13 +845,47 @@
      "path": "shards/table/1995-female.jsonl",
      "form": "jsonl",
      "variables": 22,
-     "tokens": 7311
+     "tokens": 7310
     },
     {
      "path": "shards/table/1995-female.txt",
      "form": "txt",
      "variables": 22,
      "tokens": 483
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "Release 1995, table pregnancy",
+   "basis": "every variable in the table",
+   "full_records": [
+    "metadata/releases/1995/pregnancy/variables.jsonl"
+   ],
+   "completeness": "complete",
+   "filter": {
+    "release": "1995",
+    "table": "pregnancy"
+   },
+   "releases": [
+    "1995"
+   ],
+   "n_in_scope": 10,
+   "rule_versions": {},
+   "notes": [],
+   "count": 10,
+   "files": [
+    {
+     "path": "shards/table/1995-pregnancy.jsonl",
+     "form": "jsonl",
+     "variables": 10,
+     "tokens": 3432
+    },
+    {
+     "path": "shards/table/1995-pregnancy.txt",
+     "form": "txt",
+     "variables": 10,
+     "tokens": 298
     }
    ]
   },
@@ -709,13 +913,47 @@
      "path": "shards/table/1988-female.jsonl",
      "form": "jsonl",
      "variables": 31,
-     "tokens": 13857
+     "tokens": 13856
     },
     {
      "path": "shards/table/1988-female.txt",
      "form": "txt",
      "variables": 31,
-     "tokens": 691
+     "tokens": 690
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "Release 1988, table pregnancy",
+   "basis": "every variable in the table",
+   "full_records": [
+    "metadata/releases/1988/pregnancy/variables.jsonl"
+   ],
+   "completeness": "complete",
+   "filter": {
+    "release": "1988",
+    "table": "pregnancy"
+   },
+   "releases": [
+    "1988"
+   ],
+   "n_in_scope": 8,
+   "rule_versions": {},
+   "notes": [],
+   "count": 8,
+   "files": [
+    {
+     "path": "shards/table/1988-pregnancy.jsonl",
+     "form": "jsonl",
+     "variables": 8,
+     "tokens": 3112
+    },
+    {
+     "path": "shards/table/1988-pregnancy.txt",
+     "form": "txt",
+     "variables": 8,
+     "tokens": 251
     }
    ]
   },
@@ -743,13 +981,47 @@
      "path": "shards/table/1982-female.jsonl",
      "form": "jsonl",
      "variables": 32,
-     "tokens": 13016
+     "tokens": 13015
     },
     {
      "path": "shards/table/1982-female.txt",
      "form": "txt",
      "variables": 32,
      "tokens": 778
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "Release 1982, table pregnancy",
+   "basis": "every variable in the table",
+   "full_records": [
+    "metadata/releases/1982/pregnancy/variables.jsonl"
+   ],
+   "completeness": "complete",
+   "filter": {
+    "release": "1982",
+    "table": "pregnancy"
+   },
+   "releases": [
+    "1982"
+   ],
+   "n_in_scope": 7,
+   "rule_versions": {},
+   "notes": [],
+   "count": 7,
+   "files": [
+    {
+     "path": "shards/table/1982-pregnancy.jsonl",
+     "form": "jsonl",
+     "variables": 7,
+     "tokens": 2991
+    },
+    {
+     "path": "shards/table/1982-pregnancy.txt",
+     "form": "txt",
+     "variables": 7,
+     "tokens": 225
     }
    ]
   },
@@ -762,14 +1034,19 @@
     "metadata/releases/1995/female/variables.jsonl",
     "metadata/releases/2002/female/variables.jsonl",
     "metadata/releases/2002/male/variables.jsonl",
+    "metadata/releases/2002/pregnancy/variables.jsonl",
     "metadata/releases/2006-2010/female/variables.jsonl",
     "metadata/releases/2006-2010/male/variables.jsonl",
+    "metadata/releases/2006-2010/pregnancy/variables.jsonl",
     "metadata/releases/2011-2013/female/variables.jsonl",
     "metadata/releases/2011-2013/male/variables.jsonl",
+    "metadata/releases/2011-2013/pregnancy/variables.jsonl",
     "metadata/releases/2013-2015/female/variables.jsonl",
     "metadata/releases/2013-2015/male/variables.jsonl",
+    "metadata/releases/2013-2015/pregnancy/variables.jsonl",
     "metadata/releases/2015-2017/female/variables.jsonl",
     "metadata/releases/2015-2017/male/variables.jsonl",
+    "metadata/releases/2015-2017/pregnancy/variables.jsonl",
     "metadata/releases/2017-2019/female/variables.jsonl",
     "metadata/releases/2017-2019/male/variables.jsonl",
     "metadata/releases/2017-2019/pregnancy/variables.jsonl",
@@ -812,24 +1089,24 @@
     "2022-2023",
     "2024-2025"
    ],
-   "n_in_scope": 579,
+   "n_in_scope": 670,
    "rule_versions": {
     "scale_signature_from_valid_labels": "0.2"
    },
    "notes": [],
-   "count": 50,
+   "count": 55,
    "files": [
     {
      "path": "shards/scale/yes-no.jsonl",
      "form": "jsonl",
-     "variables": 50,
-     "tokens": 14853
+     "variables": 55,
+     "tokens": 16560
     },
     {
      "path": "shards/scale/yes-no.txt",
      "form": "txt",
-     "variables": 50,
-     "tokens": 1860
+     "variables": 55,
+     "tokens": 2007
     }
    ]
   }
@@ -838,8 +1115,8 @@
  "across_releases": [
   {
    "path": "variables.txt",
-   "variables": 265,
-   "tokens": 8743
+   "variables": 306,
+   "tokens": 9626
   }
  ],
  "using": [

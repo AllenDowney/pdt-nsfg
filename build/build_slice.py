@@ -502,6 +502,9 @@ def build_variable(name, rel, rspec, measure, entry, col, table, codebook_src, d
 
 SUP_HEAD = re.compile(r"^\s*([A-Za-z][A-Za-z0-9_]*) \(\d+ - \d+\)\s*$")
 SUP_ROW = re.compile(r"^\s*(-?\d+|\.)\s{2,}(.+?)\s{2,}(\d+)\s*$")
+# A label that fills its column leaves one space before the count (2002 pregnancy LBW1: "2      NO, NOT LOW
+# BIRTH WEIGHT 8370"); read that only where the two-space form doesn't match.
+SUP_ROW_TIGHT = re.compile(r"^\s*(-?\d+|\.)\s{2,}(.+?)\s(\d+)\s*$")
 
 
 def supplement_rows(path, wanted):
@@ -516,10 +519,29 @@ def supplement_rows(path, wanted):
                 rows[current] = {}
             continue
         if current:
-            r = SUP_ROW.match(line)
+            r = SUP_ROW.match(line) or SUP_ROW_TIGHT.match(line)
             if r:
                 rows[current][r.group(1)] = (r.group(2).strip(), int(r.group(3)))
     return rows
+
+
+def collapse_runs(rows, at_least=10):
+    """Runs of at least `at_least` consecutive whole-number codes with the same label, as one labeled range
+    ("1100-1199", "11 years old"). 1988's AGEPREG labels each of its 3,398 values with its year; the range
+    says the same thing in one row (Task 87)."""
+    out, i = [], 0
+    while i < len(rows):
+        j = i
+        if re.fullmatch(r"\d+", rows[i][1]):
+            while (j + 1 < len(rows) and re.fullmatch(r"\d+", rows[j + 1][1]) and rows[j + 1][0] == rows[i][0]
+                   and int(rows[j + 1][1]) == int(rows[j][1]) + 1):
+                j += 1
+        if j - i + 1 >= at_least:
+            out.append((rows[i][0], f"{rows[i][1]}-{rows[j][1]}", None))
+        else:
+            out.extend(rows[i:j + 1])
+        i = j + 1
+    return out
 
 
 def codebook_entries(rspec, t, names):
@@ -533,6 +555,8 @@ def codebook_entries(rspec, t, names):
             return next((cb["source"] for cb in t["codebook"] if word in cb["path"]), t["codebook"][0]["source"])
         out = {n: dict(e, source=src("Input"), setup=True, label_source=src("VarLabel"), value_source=src("ValueLabel"))
                for n, e in layout.items() if n in {x.upper() for x in names}}
+        for e in out.values():
+            e["rows"] = collapse_runs(e["rows"])
         sup = t.get("codebook_supplement")
         if sup:   # NCHS's codebook for the same release, for codes the setup program doesn't label (2002)
             rows = supplement_rows(text_of(sup["path"].replace(".txt", ".pdf")), out)
