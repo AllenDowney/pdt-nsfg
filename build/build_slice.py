@@ -666,6 +666,68 @@ def declare_codes(record, rel, table, spec):
                                      "note": " ".join(d["note"].split())}})
 
 
+DERIVED_AUTHOR, DERIVED_DATE = "Claude (PublicDataToolkit Task 83)", "2026-12-01"
+
+
+def build_derived(spec, records, corrections):
+    """Derived variables' records (slice.yaml `derived`; STANDARD.md §5.7), by (release, table). Each has
+    its definition's valid codes plus its input's missing codes as corrected, which pass through."""
+    from pdt.search import apply_corrections
+    by_key = {(r["release"], r["table"], r["name"]): r for r in records}
+    out = {}
+
+    def corrected(rel, tab, name):
+        if (rel, tab, name) in by_key:
+            return apply_corrections(by_key[(rel, tab, name)], rel, tab, corrections)[0]
+        return next(r for r in out.get((rel, tab), []) if r["name"] == name)
+
+    def origin(kind, note, rel, tab, name):
+        note = " ".join(note.split())
+        if kind == "publisher":
+            src = by_key[(rel, tab, name)]["provenance"]["record"].get("source")
+            return {"origin": "publisher", "source": src, "note": note}
+        return {"origin": "hand", "author": DERIVED_AUTHOR, "date": DERIVED_DATE, "note": note}
+
+    def add(rel, tab, name, label, measure, recipe, codes, orig, note):
+        from pdt.derive import inputs
+        first = inputs(recipe)[0]
+        src = corrected(rel, tab, first)
+        keep = [v for v in src.get("values", []) if v.get("kind") != "valid"]
+        if recipe["op"] == "recode":
+            keep = [v for v in keep if str(v["code"]) not in recipe["map"]]
+        valid = [{"code": int(c), "label": lab, "kind": "valid"} for c, lab in (codes or {}).items()]
+        if recipe["op"] == "copy" and not codes:
+            valid = [v for v in src.get("values", []) if v.get("kind") == "valid"]
+        out.setdefault((rel, tab), []).append({
+            "dataset": "nsfg", "release": rel, "table": tab, "name": name, "label": label,
+            "storage_type": "integer", "measure": measure, "values": valid + keep,
+            "derived": {"recipe": recipe, "origin": orig, "note": " ".join(note.split())},
+            "provenance": {"record": orig}})
+
+    for d in spec.get("derived") or []:
+        tab = d["table"]
+        if d.get("kind") == "decode_month_unknown":
+            for rel in d["releases"]:
+                for n in d["names"]:
+                    base = by_key[(rel, tab, n)]
+                    orig = origin(d["origin"], d["note"], rel, tab, n)
+                    add(rel, tab, n + "_H", f"{base.get('label')} (month-unknown dates decoded; derived)", "continuous",
+                        {"op": "subtract_above", "input": n, "threshold": d["threshold"], "offset": d["threshold"],
+                         "below": d["below"]}, None, orig, d["note"])
+                    add(rel, tab, n + "_MONTH_UNKNOWN_H", f"Whether {n}'s month is unknown (derived)", "categorical",
+                        {"op": "compare", "input": n, "test": ">=", "value": d["threshold"]},
+                        {1: "Month unknown: NCHS assigned it", 0: "Month known"}, orig, d["note"])
+            continue
+        parts = d.get("by_release") or [{"releases": d["releases"], "recipe": d["recipe"], "origin": d["origin"],
+                                         "note": d["note"]}]
+        for part in parts:
+            for rel in part["releases"]:
+                from pdt.derive import inputs
+                orig = origin(part["origin"], part["note"], rel, tab, inputs(part["recipe"])[0])
+                add(rel, tab, d["name"], d["label"], d["measure"], part["recipe"], d.get("codes"), orig, part["note"])
+    return out
+
+
 def standard_name(record):
     """The record under its uppercase name, NCHS's spelling kept in published_name where it differs
     (dataset.yaml naming.standard_case; STANDARD.md §3, rule 2): 2022-2023's CaseID is CASEID,
@@ -1028,6 +1090,9 @@ def main():
         if link["origin"].get("origin") == "rule" and link.get("note"):
             link["origin"]["note"] = (link["origin"].get("note", "") + " " + link.pop("note")).strip()
     write_jsonl(META / "links.jsonl", links)
+    derived = build_derived(spec, all_records, hand + generated)
+    for (rel, table), recs in derived.items():
+        write_jsonl(META / "releases" / rel / table / "derived_variables.jsonl", recs)
 
     lines = [
         "# Build report: NSFG slice",

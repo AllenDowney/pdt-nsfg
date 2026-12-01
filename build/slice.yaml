@@ -431,3 +431,83 @@ declared_codes:
       of women 15-44. NCHS's setup program doesn't label 0, but it's the most common value in each (F15MO
       4,419, F19M1MO 6,452, F26M1MO 6,897, F27M1MO 8,113 of 8,450), and the counts fit no such event: never
       married, or married once and never divorced or separated. Reported in pdt-nsfg issue #1.
+
+# Derived variables (STANDARD.md §5.7; PublicDataToolkit planning/derived_variables.md): computed by
+# make data from NCHS's variables in the same release, by a recipe pdt.derive runs. The build writes
+# each one's record to metadata/releases/<release>/<table>/derived_variables.jsonl, with the input's
+# missing codes, which pass through. Names end with _H (dataset.yaml naming.derived_suffix).
+derived:
+  # Month-unknown dates. 1988: NCHS writes 90000 + the century month (QDICMO's labels: "1988 (Month
+  # unknown)"); the four marriage-history dates use it (24 to 251 values each), QDICMO and A_3 don't.
+  # 1982: 9000 + the century month, undocumented; CMBIRTH (21), R7_CM (1), F21_1CM (234), F22_1CM (76).
+  - names: [F15MO, F19M1MO, F26M1MO, F27M1MO]
+    table: female
+    releases: ["1988"]
+    kind: decode_month_unknown
+    threshold: 90000
+    below: 99000
+    origin: hand
+    note: >-
+      NCHS's 1988 setup program labels QDICMO's 91057-91064 "1988 (Month unknown)", that is, 90000 plus the century
+      month; these date variables use the same form without a label (by analogy). The month is NCHS's assigned one;
+      the _MONTH_UNKNOWN_H flag marks it.
+  - names: [CMBIRTH, R7_CM, F21_1CM, F22_1CM]
+    table: female
+    releases: ["1982"]
+    kind: decode_month_unknown
+    threshold: 9000
+    below: 10000
+    origin: hand
+    note: >-
+      Values of 9000 plus a century month (CMBIRTH 9486 to 9786, F21_1CM 9654 to 9978) read as dates with the month
+      unknown, in the form 1988 documents (90000 plus the century month). NCHS's 1982 setup program doesn't say
+      so: this rests on the data alone. The _MONTH_UNKNOWN_H flag marks them.
+  - name: FIRST_MARRIAGE_CM_H
+    table: female
+    releases: ["1988"]
+    label: Date of first marriage, century month (derived)
+    measure: continuous
+    recipe: {op: coalesce, inputs: [{input: F19M1MO_H}, {input: F15MO_H, when: {input: FMARNO, test: "==", value: 1}}]}
+    origin: hand
+    note: >-
+      F19M1MO is "Date of first marriage" and is inapplicable (code 0, issue #1) for a woman still in her first
+      marriage, whose date is in F15MO, "Date of current/only marriage". So: F19M1MO where it has a date, else F15MO
+      for a woman married once (FMARNO = 1). Month-unknown dates decoded first.
+  - name: EVRMARRY_H
+    table: female
+    label: Ever married (derived)
+    measure: categorical
+    codes: {1: Ever married, 0: Never married}
+    by_release:
+      - releases: ["1982", "1988", "1995"]
+        recipe: {op: compare, input: FMARITAL, test: "!=", value: 6}
+        origin: hand
+        note: >-
+          FMARITAL 6 is "Never formally married" (1982) or "Never married" (1988, 1995); every other code is a
+          formal marital status. FMARNO isn't used: in 1982 it's blank for most never-married women.
+      - releases: ["2002", "2006-2010", "2011-2013", "2013-2015", "2015-2017", "2017-2019", "2022-2023", "2024-2025"]
+        recipe: {op: copy, input: EVRMARRY}
+        origin: publisher
+        note: >-
+          NCHS's EVRMARRY, as it is. From 2022-2023 it counts only marriages to an opposite-sex spouse.
+  - name: MAREND01_H
+    table: female
+    label: How the first marriage ended (derived)
+    measure: categorical
+    codes: {1: Divorced or annulled, 2: Separated, 3: Widowed}
+    by_release:
+      - releases: ["1982"]
+        recipe: {op: recode, input: F18_1, map: {"4": 1, "5": 2, "3": 3}}
+        origin: publisher
+        note: >-
+          F18_1, "Type of dissolution": 3 Death of husband, 4 Divorce or annulment, 5 Separation (NCHS's labels).
+      - releases: ["1988"]
+        recipe: {op: recode, input: F23M1, map: {"2": 1, "3": 2, "1": 3}}
+        origin: publisher
+        note: >-
+          F23M1, "Type of dissolution": 1 Death of your husband, 2 Divorce or annulment, 3 Separation (NCHS's labels).
+      - releases: ["1995", "2002", "2006-2010", "2011-2013", "2013-2015", "2015-2017", "2017-2019", "2022-2023", "2024-2025"]
+        recipe: {op: copy, input: MAREND01}
+        origin: publisher
+        note: >-
+          NCHS's MAREND01, "How 1st marriage ended", as it is: 1 divorced or annulled, 2 separated, 3 widowed.
