@@ -1,10 +1,112 @@
 {
- "pdt_version": "0.2.18",
- "inputs_sha256": "ae9308c7d340abff57ba7b83ee18538513b9fadd5f4ac886358c33a75d5bec2b",
- "generator_sha256": "ef7c7df8b70c95d45792d6ad99e229093f75c627052a969f8c0c18056666a868",
+ "pdt_version": "0.2.19",
+ "inputs_sha256": "f42584d201f515e9558bdd7a75582818d61f67f334eadd2af7214f741b107705",
+ "generator_sha256": "c18b97fb0157ba2a65f467bb1a34d283c336f769becbe054b8086cf8f4ae78cc",
  "dataset": "nsfg",
  "max_tokens": 20000,
  "shards": [
+  {
+   "kind": "table",
+   "title": "Release 2024-2025, table female",
+   "basis": "every variable in the table",
+   "full_records": [
+    "metadata/releases/2024-2025/female/variables.jsonl"
+   ],
+   "completeness": "complete",
+   "filter": {
+    "release": "2024-2025",
+    "table": "female"
+   },
+   "releases": [
+    "2024-2025"
+   ],
+   "n_in_scope": 39,
+   "rule_versions": {},
+   "notes": [],
+   "count": 39,
+   "files": [
+    {
+     "path": "shards/table/2024-2025-female.jsonl",
+     "form": "jsonl",
+     "variables": 39,
+     "tokens": 13107
+    },
+    {
+     "path": "shards/table/2024-2025-female.txt",
+     "form": "txt",
+     "variables": 39,
+     "tokens": 1578
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "Release 2024-2025, table male",
+   "basis": "every variable in the table",
+   "full_records": [
+    "metadata/releases/2024-2025/male/variables.jsonl"
+   ],
+   "completeness": "complete",
+   "filter": {
+    "release": "2024-2025",
+    "table": "male"
+   },
+   "releases": [
+    "2024-2025"
+   ],
+   "n_in_scope": 31,
+   "rule_versions": {},
+   "notes": [],
+   "count": 31,
+   "files": [
+    {
+     "path": "shards/table/2024-2025-male.jsonl",
+     "form": "jsonl",
+     "variables": 31,
+     "tokens": 10524
+    },
+    {
+     "path": "shards/table/2024-2025-male.txt",
+     "form": "txt",
+     "variables": 31,
+     "tokens": 1289
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "Release 2024-2025, table pregnancy",
+   "basis": "every variable in the table",
+   "full_records": [
+    "metadata/releases/2024-2025/pregnancy/variables.jsonl"
+   ],
+   "completeness": "complete",
+   "filter": {
+    "release": "2024-2025",
+    "table": "pregnancy"
+   },
+   "releases": [
+    "2024-2025"
+   ],
+   "n_in_scope": 12,
+   "rule_versions": {},
+   "notes": [],
+   "count": 12,
+   "files": [
+    {
+     "path": "shards/table/2024-2025-pregnancy.jsonl",
+     "form": "jsonl",
+     "variables": 12,
+     "tokens": 3655
+    },
+    {
+     "path": "shards/table/2024-2025-pregnancy.txt",
+     "form": "txt",
+     "variables": 12,
+     "tokens": 478
+    }
+   ]
+  },
   {
    "kind": "table",
    "title": "Release 2022-2023, table female",
@@ -654,7 +756,7 @@
   {
    "kind": "scale",
    "title": "Scale signature: yes_no",
-   "basis": "variables with this scale signature in the current release (2022-2023, 2017-2019, 2015-2017, 2013-2015, 2011-2013, 2006-2010, 2002, 1995, 1988, 1982)",
+   "basis": "variables with this scale signature in the current release (2024-2025, 2022-2023, 2017-2019, 2015-2017, 2013-2015, 2011-2013, 2006-2010, 2002, 1995, 1988, 1982)",
    "full_records": [
     "metadata/releases/1982/female/variables.jsonl",
     "metadata/releases/1995/female/variables.jsonl",
@@ -673,11 +775,15 @@
     "metadata/releases/2017-2019/pregnancy/variables.jsonl",
     "metadata/releases/2022-2023/female/variables.jsonl",
     "metadata/releases/2022-2023/male/variables.jsonl",
-    "metadata/releases/2022-2023/pregnancy/variables.jsonl"
+    "metadata/releases/2022-2023/pregnancy/variables.jsonl",
+    "metadata/releases/2024-2025/female/variables.jsonl",
+    "metadata/releases/2024-2025/male/variables.jsonl",
+    "metadata/releases/2024-2025/pregnancy/variables.jsonl"
    ],
    "completeness": "complete_by_rule",
    "filter": {
     "release": [
+     "2024-2025",
      "2022-2023",
      "2017-2019",
      "2015-2017",
@@ -703,26 +809,27 @@
     "2013-2015",
     "2015-2017",
     "2017-2019",
-    "2022-2023"
+    "2022-2023",
+    "2024-2025"
    ],
-   "n_in_scope": 450,
+   "n_in_scope": 532,
    "rule_versions": {
     "scale_signature_from_valid_labels": "0.2"
    },
    "notes": [],
-   "count": 43,
+   "count": 50,
    "files": [
     {
      "path": "shards/scale/yes-no.jsonl",
      "form": "jsonl",
-     "variables": 43,
-     "tokens": 12665
+     "variables": 50,
+     "tokens": 14853
     },
     {
      "path": "shards/scale/yes-no.txt",
      "form": "txt",
-     "variables": 43,
-     "tokens": 1523
+     "variables": 50,
+     "tokens": 1860
     }
    ]
   }
@@ -731,8 +838,8 @@
  "across_releases": [
   {
    "path": "variables.txt",
-   "variables": 239,
-   "tokens": 7742
+   "variables": 245,
+   "tokens": 8266
   }
  ],
  "using": [

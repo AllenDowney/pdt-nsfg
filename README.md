@@ -2,17 +2,17 @@
 
 Metadata for the [National Survey of Family Growth](https://www.cdc.gov/nchs/nsfg/) (NSFG), built to the [PublicDataToolkit](https://github.com/AllenDowney/PublicDataToolkit) standard.
 
-**Status:** preliminary. 427 variable records across ten releases, from 1982 (Cycle 3) to 2022-2023: the female respondent file of every release, the male file from 2002, and pregnancies for 2017-2019 and 2022-2023. Each release has every variable [MarriageNSFG](https://github.com/AllenDowney/MarriageNSFG) reads, so it can read this repo's data instead of its own readers.
+**Status:** preliminary. 532 variable records across eleven releases, from 1982 (Cycle 3) to 2024-2025: the female respondent file of every release, the male file from 2002, and pregnancies for 2017-2019, 2022-2023 and 2024-2025. Each release has every variable [MarriageNSFG](https://github.com/AllenDowney/MarriageNSFG) reads, so it can read this repo's data instead of its own readers.
 
 ## What the dataset is
 
-The NSFG, run by the National Center for Health Statistics, surveys US men and women aged 15-49 about family life, marriage, pregnancy, contraception and health. The first six surveys (1973-2002) are called cycles; this repository has Cycles 3 to 6 (1982, 1988, 1995, 2002). Since 2006 the survey has been continuous, and NCHS releases its data by period, without cycle numbers: 2006-2010, 2011-2013, 2013-2015, 2015-2017, 2017-2019 and 2022-2023. Each release has separate files for female respondents, male respondents (from 2002) and pregnancies.
+The NSFG, run by the National Center for Health Statistics, surveys US men and women aged 15-49 about family life, marriage, pregnancy, contraception and health. The first six surveys (1973-2002) are called cycles; this repository has Cycles 3 to 6 (1982, 1988, 1995, 2002). Since 2006 the survey has been continuous, and NCHS releases its data by period, without cycle numbers: 2006-2010, 2011-2013, 2013-2015, 2015-2017, 2017-2019, 2022-2023 and 2024-2025. Each release has separate files for female respondents, male respondents (from 2002) and pregnancies.
 
 | Releases | Documentation used | Question text |
 |---|---|---|
 | 1982 to 2015-2017 | NCHS's SAS setup programs: layout, variable labels, value labels | no |
 | 2017-2019 | NCHS's section codebooks (PDF) and Stata dictionaries | yes |
-| 2022-2023 | NCHS's codebooks (PDF) and the CAPI-lite questionnaires | yes |
+| 2022-2023, 2024-2025 | NCHS's codebooks (PDF) and the CAPI-lite questionnaires | yes |
 
 ## Terms of use
 

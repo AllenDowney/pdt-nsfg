@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.2.18",
- "inputs_sha256": "ae9308c7d340abff57ba7b83ee18538513b9fadd5f4ac886358c33a75d5bec2b",
- "generator_sha256": "ef7c7df8b70c95d45792d6ad99e229093f75c627052a969f8c0c18056666a868",
+ "pdt_version": "0.2.19",
+ "inputs_sha256": "f42584d201f515e9558bdd7a75582818d61f67f334eadd2af7214f741b107705",
+ "generator_sha256": "c18b97fb0157ba2a65f467bb1a34d283c336f769becbe054b8086cf8f4ae78cc",
  "dataset": "nsfg",
  "files": [
   ".nojekyll",
@@ -15,6 +15,7 @@
   "changes/2013-2015--2015-2017.html",
   "changes/2015-2017--2017-2019.html",
   "changes/2017-2019--2022-2023.html",
+  "changes/2022-2023--2024-2025.html",
   "index.html",
   "releases/1982-female.html",
   "releases/1988-female.html",
@@ -35,6 +36,9 @@
   "releases/2022-2023-female.html",
   "releases/2022-2023-male.html",
   "releases/2022-2023-pregnancy.html",
+  "releases/2024-2025-female.html",
+  "releases/2024-2025-male.html",
+  "releases/2024-2025-pregnancy.html",
   "search-index.js",
   "style.css",
   "using.html",
@@ -121,6 +125,7 @@
   "variables/female/WGT2015_2017.html",
   "variables/female/WGT2017_2019.html",
   "variables/female/WGT2022_2023.html",
+  "variables/female/WGT2024_2025.html",
   "variables/female/WGTQ1Q16.html",
   "variables/female/WNSTPH1.html",
   "variables/male/ADDEXP.html",
@@ -168,6 +173,7 @@
   "variables/male/WGT2015_2017.html",
   "variables/male/WGT2017_2019.html",
   "variables/male/WGT2022_2023.html",
+  "variables/male/WGT2024_2025.html",
   "variables/male/WGTQ1Q16.html",
   "variables/pregnancy/AGEPREG.html",
   "variables/pregnancy/BABYSEX.html",
@@ -184,6 +190,7 @@
   "variables/pregnancy/VECL.html",
   "variables/pregnancy/VEST.html",
   "variables/pregnancy/WGT2017_2019.html",
-  "variables/pregnancy/WGT2022_2023.html"
+  "variables/pregnancy/WGT2022_2023.html",
+  "variables/pregnancy/WGT2024_2025.html"
  ]
 }
