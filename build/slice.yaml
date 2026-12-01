@@ -416,6 +416,18 @@ changes:
         note: >-
           The same change as FMARITAL's: the 2022-2023 label counts only opposite-sex spouses, while NCHS's
           universe text is the same in both releases.
+      # Across the releases with BABYSEX1 (2006-2010 to 2015-2017; 2017-2019 has neither), Task 87.
+      - tables: [pregnancy]
+        name: BABYSEX
+        from_release: "2002"
+        relations: [codes_changed, labels_changed, universe_changed]
+        author: Claude (PublicDataToolkit Task 87)
+        date: "2026-12-01"
+        note: >-
+          Who is included changed: 2002 gives the sex of the first liveborn baby of every live birth, multiple
+          births included; 2022-2023 asks it only of a single birth ("if singleton"). Code 8 (Refused) is only in
+          2022-2023 (15 cases). Not in 2006-2010 to 2017-2019 under this name (BABYSEX1 from 2006-2010 to
+          2015-2017); linked across them.
 
 # Numbers NCHS stores without their decimal point (Task 85 step 8): the record's implied_decimals,
 # which an extract and load divide out. Where NCHS's own documentation states the scale, the origin

@@ -69,7 +69,7 @@ RULE_VERSION = "0.1"
 # The two missing-code rules: 0.2 adds "Missing" (unspecified), "Don't know/refused" (dk, refused) and
 # "Don't know, don't remember" (dk), which 0.1 left valid (PublicDataToolkit Task 84).
 MISSING_RULE_VERSION = "0.2"
-LINK_RULE, LINK_RULE_VERSION = "nsfg_identical_documentation", "0.7"   # 0.7: also across a gap
+LINK_RULE, LINK_RULE_VERSION = "nsfg_identical_documentation", "0.8"   # 0.7: also across a gap; 0.8: implied decimals
 
 
 def text_of(rel_path):
@@ -783,8 +783,8 @@ def documentation(record):
             "values": [(v["code"], v["label"]) for v in record.get("values", []) if v["code"] != "."]}
 
 
-COUNT_RULE, COUNT_RULE_VERSION = "nsfg_count_labels_reworded", "0.2"   # 0.2: also across a gap
-SAME_NAME_RULE, SAME_NAME_RULE_VERSION = "nsfg_same_name", "0.2"         # 0.2: also across a gap
+COUNT_RULE, COUNT_RULE_VERSION = "nsfg_count_labels_reworded", "0.3"   # 0.2: also across a gap; 0.3: implied decimals
+SAME_NAME_RULE, SAME_NAME_RULE_VERSION = "nsfg_same_name", "0.3"         # 0.2: also across a gap; 0.3: implied decimals
 
 
 def same_name_relations(a, b, diffs, label_change, codes_changed):
@@ -981,7 +981,11 @@ def build_pair_links(spec, by_key, old, new, only=None):
             done.add((table, pl["from"].upper()))
 
     hand = []
-    for hl in stated.get("hand_links") or []:
+    # A hand link with from_release joins that release to this one across a gap (2002 BABYSEX -> 2022-2023);
+    # the others are about the release before.
+    hand_links = [hl for hl in stated.get("hand_links") or [] if "from_release" not in hl] + \
+                 [hl for hl in changes.get("hand_links") or [] if hl.get("from_release") == old]
+    for hl in hand_links:
         for table in hl["tables"]:
             a, b = by_key.get((old, table, hl["name"].upper())), by_key.get((new, table, hl["name"].upper()))
             if not (a and b):
@@ -990,7 +994,7 @@ def build_pair_links(spec, by_key, old, new, only=None):
             links.append({"from": ref(a), "to": ref(b), "relations": hl["relations"],
                           "origin": {"origin": "hand", "author": hl["author"], "date": hl["date"],
                                      "source": b["source_location"]["source"],
-                                     "note": "The labels quoted are from both cycles' codebooks."},
+                                     "note": "The labels quoted are from both releases' NCHS documentation."},
                           "note": f"Label in {old}: {a.get('label')!r}; in {new}: {b.get('label')!r}. "
                                   + norm(hl.get("note", ""))})
             done.add((table, hl["name"].upper()))
@@ -1012,6 +1016,16 @@ def build_pair_links(spec, by_key, old, new, only=None):
         omits = (bool(occurring.get(a["source_location"]["source"])),
                  bool(occurring.get(b["source_location"]["source"])))
         diffs, allowed, counts, label_change, codes_changed = identical_documentation(a, b, omits, provides)
+        # Rule versions 0.8 / 0.3 / 0.3 (Task 87): a change in implied decimals changes the value set, so it's
+        # codes_changed (STANDARD.md §5.2: "The value set changed"), never same_item. Not range_changed: a
+        # stored number doesn't keep its meaning (AGEPREG 2408 is 24.08 years in 2013-2015; 24 is 24 years in
+        # 2015-2017).
+        dec_a, dec_b = a.get("implied_decimals", 0), b.get("implied_decimals", 0)
+        if dec_a != dec_b:
+            def places(n):
+                return f"{n} implied decimal place{'s' if n != 1 else ''}" if n else "no implied decimals"
+            codes_changed.append(f"stored with {places(dec_a)} in {old} and {places(dec_b)} in {new}, so the same "
+                                 "stored number means a different value")
         codes_note = (f" Codes changed: {'; '.join(codes_changed)}." if codes_changed else "")
         sources = f"({a['source_location']['source']} and {b['source_location']['source']})"
         label_note = (f" The variable's label changed: {label_change[0]!r} in {old}, {label_change[1]!r} in {new}."
