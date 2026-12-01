@@ -20,13 +20,13 @@ result = load(
     ["AGEBABY1", "FMARNO"],
     table="female",
     design=True,
-    version="data-2026-12-01.1",
+    version="data-2026-12-01.2",
 )
 result.data      # a pandas DataFrame
 print(result.report)
 ```
 
-`load` downloads the files it needs from this repository's data release `data-2026-12-01.1` (a GitHub release), checks each against the release's `manifest.json`, and caches it. Keep `version=` in your code so it reads the same data later; without it, `load` reads the latest data release and says so.
+`load` downloads the files it needs from this repository's data release `data-2026-12-01.2` (a GitHub release), checks each against the release's `manifest.json`, and caches it. Keep `version=` in your code so it reads the same data later; without it, `load` reads the latest data release and says so.
 
 With no `releases=`, `load` reads every current release (1982, 1988, 1995, 2002, 2006-2010, 2011-2013, 2013-2015, 2015-2017, 2017-2019, 2022-2023, 2024-2025) and stacks them: one row per record, one column per variable, and a `release` column.
 
