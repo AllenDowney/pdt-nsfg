@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.4.1",
- "inputs_sha256": "c234816508ea17589bd54cf9beff831d83aff359e91e14a7c84a1e3f11298c48",
+ "inputs_sha256": "705abcd71cdf12a5886205875e9a8d37eee6b90025b5764988cacf5eb7168f0b",
  "generator_sha256": "1b0ddb12c6950d0a68a5a8bd7334347977df0b736af5af0dc30ac4dfc03565a9",
  "dataset": "nsfg",
  "files": [
@@ -70,6 +70,9 @@
   "variables/female/CMMARRHX.html",
   "variables/female/CURRPRTS.html",
   "variables/female/DEGREES.html",
+  "variables/female/DISFIRST.html",
+  "variables/female/DISFIRST_H.html",
+  "variables/female/DISFIRST_MONTH_UNKNOWN_H.html",
   "variables/female/DIVDATH1.html",
   "variables/female/EDUCAT.html",
   "variables/female/EVRMARRY.html",
@@ -183,6 +186,7 @@
   "variables/male/MARDIS01.html",
   "variables/male/MAREND01.html",
   "variables/male/MAREND01_H.html",
+  "variables/male/MAREND1.html",
   "variables/male/MARREND4.html",
   "variables/male/MARSTAT.html",
   "variables/male/MFLASTP.html",

@@ -17,12 +17,19 @@ releases:
         codebook: [{source: nsfg-2024-2025-female-codebook, path: cdc/2024-2025-NSFG-FemRespPUFCodebook.txt}]
         data: {source: nsfg-2024-2025-female-sas, path: NSFG_2024_2025_FemRespPUFData.sas7bdat}
         questionnaire: {source: nsfg-2024-2025-female-capilite, path: cdc/2024-2025-NSFG-Capilite-FemaleQuestionnaire.txt}
+        measure:
+          ordinal: [mar1diss]
+          author: Claude (PublicDataToolkit Task 93)
+          date: "2026-12-02"
+          note: >-
+            Five categories of the months between the first marriage and its end (1 = 0-12 months, 2 = 13-24,
+            3 = 25-36, 4 = 37-48, 5 = more than 4 years), not months as through 2013-2015 (pdt-nsfg issue #11).
         variables:
           design: [CaseID, WGT2024_2025, VEST, VECL, AGE_R, RSCRAGE, HISPRACE2, HIEDUC, HIEDUC_I]
           marital: [MARSTAT, LMARSTAT, EVRMARRY, FMARITAL, RMARITAL, FMARIT, RMARIT, SSMARCOH, CURRPRTS]
           religion: [RELIGION, ATTND14, RELDLIFE, ATTNDNOW]
           other: [POT12, SAMLIFENUM]
-          marriagensfg: [CMINTVW, AGER, PARITY, MARDAT01, MAREND01, MARDIS01, FMARNO, INTENT, ADDEXP,
+          marriagensfg: [CMINTVW, AGER, PARITY, MARDAT01, MAREND01, MARDIS01, FMARNO, mar1diss, INTENT, ADDEXP,
                          agebaby1, STRLOPER, TUBS, HYST, RWANT, FTFMODE]
       male:
         codebook: [{source: nsfg-2024-2025-male-codebook, path: cdc/2024-2025-NSFG-MalePUFCodebook.txt}]
@@ -60,12 +67,19 @@ releases:
         codebook: [{source: nsfg-female-codebook, path: 2022-2023-FemResp-Codebook.txt}]
         data: {source: nsfg-female-sas, path: NSFG-2022-2023-FemRespPUFData.sas7bdat}
         questionnaire: {source: nsfg-2022-2023-female-capilite, path: cdc/2022-2023-NSFG-Capilite-FemaleQuestionnaire.txt}
+        measure:
+          ordinal: [mar1diss]
+          author: Claude (PublicDataToolkit Task 93)
+          date: "2026-12-02"
+          note: >-
+            Five categories of the months between the first marriage and its end (1 = 0-12 months, 2 = 13-24,
+            3 = 25-36, 4 = 37-48, 5 = more than 4 years), not months as through 2013-2015 (pdt-nsfg issue #11).
         variables:
           design: [CaseID, WGT2022_2023, VEST, VECL, AGE_R, RSCRAGE, HISPRACE2, HIEDUC, HIEDUC_I]
           marital: [MARSTAT, LMARSTAT, EVRMARRY, FMARITAL, RMARITAL, FMARIT, RMARIT, SSMARCOH, CURRPRTS]
           religion: [RELIGION, ATTND14, RELDLIFE, ATTNDNOW]
           other: [POT12, SAMLIFENUM]
-          marriagensfg: [CMINTVW, AGER, PARITY, MARDAT01, MAREND01, MARDIS01, FMARNO, NCHILDHH, INTENT, ADDEXP,
+          marriagensfg: [CMINTVW, AGER, PARITY, MARDAT01, MAREND01, MARDIS01, FMARNO, mar1diss, NCHILDHH, INTENT, ADDEXP,
                          agebaby1, STRLOPER, TUBS, HYST, RWANT, FTFMODE]
       male:
         codebook: [{source: nsfg-male-codebook, path: 2022-2023-Male-Codebook.txt}]
@@ -115,12 +129,19 @@ releases:
           - {source: nsfg-2017-2019-female-codebook-weights, path: cdc/2017-2019_NSFG_FemResp_SectionWeights_Codebook-508.txt}
         data: {source: nsfg-2017-2019-female-dat, path: 2017_2019_FemRespData.dat,
                dictionary: {source: nsfg-2017-2019-female-dct, path: 2017_2019_FemRespSetup.dct}}
+        measure:
+          ordinal: [MAR1DISS]
+          author: Claude (PublicDataToolkit Task 93)
+          date: "2026-12-02"
+          note: >-
+            Five categories of the months between the first marriage and its end (1 = 0-12 months, 2 = 13-24,
+            3 = 25-36, 4 = 37-48, 5 = more than 4 years), not months as through 2013-2015 (pdt-nsfg issue #11).
         variables:
           design: [CASEID, WGT2017_2019, SECU, SEST, AGE_R, RSCRAGE, HISPRACE2, HIEDUC, HIEDUC_I]
           marital: [MARSTAT, EVRMARRY, FMARITAL, RMARITAL, FMARIT, CURRPRTS]
           religion: [RELIGION, ATTND14, RELDLIFE, ATTNDNOW]
           other: [POT12, SAMLIFENUM]
-          marriagensfg: [CMINTVW, AGER, PARITY, MARDAT01, MAREND01, MARDIS01, FMARNO, NCHILDHH, INTENT, ADDEXP,
+          marriagensfg: [CMINTVW, AGER, PARITY, MARDAT01, MAREND01, MARDIS01, FMARNO, MAR1DISS, NCHILDHH, INTENT, ADDEXP,
                          AGEBABY1, STRLOPER, TUBS, HYST, RWANT]
       male:
         codebook:
@@ -175,8 +196,15 @@ releases:
       female:
         codebook: [{source: nsfg-2015-2017-female-sas, path: sas/2015_2017_FemRespSetup.sas}]
         data: {source: nsfg-2015-2017-female-dat, path: 2015_2017_FemRespData.dat}
+        measure:
+          ordinal: [MAR1DISS]
+          author: Claude (PublicDataToolkit Task 93)
+          date: "2026-12-02"
+          note: >-
+            Five categories of the months between the first marriage and its end (1 = 0-12 months, 2 = 13-24,
+            3 = 25-36, 4 = 37-48, 5 = more than 4 years), not months as through 2013-2015 (pdt-nsfg issue #11).
         variables:
-          marriagensfg: [CASEID, CMINTVW, AGER, EVRMARRY, PARITY, WGT2015_2017, MARDAT01, MAREND01, MARDIS01, RMARITAL, FMARITAL, FMARNO, NCHILDHH, INTENT, ADDEXP, AGEBABY1, STRLOPER, TUBS, HYST, RWANT, HIEDUC]
+          marriagensfg: [CASEID, CMINTVW, AGER, EVRMARRY, PARITY, WGT2015_2017, MARDAT01, MAREND01, MARDIS01, RMARITAL, FMARITAL, FMARNO, MAR1DISS, NCHILDHH, INTENT, ADDEXP, AGEBABY1, STRLOPER, TUBS, HYST, RWANT, HIEDUC]
           design: [SECU, SEST]   # variance strata and clusters (Task 84)
       male:
         codebook: [{source: nsfg-2015-2017-male-sas, path: sas/2015_2017_MaleSetup.sas}]
@@ -289,7 +317,7 @@ releases:
         # NCHS's 2002 codebook, for codes the setup program doesn't label (8/9, 98/99, 9997-9999)
         codebook_supplement: {source: nsfg-2002-male-codebook, path: cdc/Cycle6Codebook-Male.txt}
         variables:
-          marriagensfg: [CASEID, MARDAT01, MARDIS01, CMDIVW, CMBIRTH, CMINTVW, EVRMARRY, FINALWGT, FMARITAL, TIMESMAR, MARREND4, RMARITAL, ADDEXP, INTENT, EVRCHIL, EVRCHILN, EVEROPER, RWANT, HIEDUC]
+          marriagensfg: [CASEID, MARDAT01, MARDIS01, CMDIVW, CMBIRTH, CMINTVW, EVRMARRY, FINALWGT, FMARITAL, TIMESMAR, MARREND4, MAREND1, MAR1DISS, RMARITAL, ADDEXP, INTENT, EVRCHIL, EVRCHILN, EVEROPER, RWANT, HIEDUC]
           design: [SECU, SEST]   # variance strata and clusters (Task 84)
       pregnancy:
         codebook: [{source: nsfg-2002-pregnancy-sas-input, path: sas/2002FemPregInput.sas}, {source: nsfg-2002-pregnancy-sas-valuelabel, path: sas/2002FemPregValueLabel.sas}, {source: nsfg-2002-pregnancy-sas-varlabel, path: sas/2002FemPregVarLabel.sas}]
@@ -309,7 +337,7 @@ releases:
         codebook: [{source: nsfg-1995-female-sas, path: sas/1995FemRespSetup.sas}]
         data: {source: nsfg-1995-female-dat, path: 1995FemRespData.dat}
         variables:
-          marriagensfg: [CASEID, A_DOI, TIMESMAR, MARDAT01, BDAYCENM, POST_WT, MAREND01, DIVDATH1, WNSTPH1, MARSTAT, FMARNO, RMARITAL, PARITY, INTENT, ADDEXP, AGEBABY1, STEROPEV, HIEDUC, FMARITAL, HIDEGREE]
+          marriagensfg: [CASEID, A_DOI, TIMESMAR, MARDAT01, BDAYCENM, POST_WT, MAREND01, MARDIS01, MAR1DISS, DIVDATH1, WNSTPH1, MARSTAT, FMARNO, RMARITAL, PARITY, INTENT, ADDEXP, AGEBABY1, STEROPEV, HIEDUC, FMARITAL, HIDEGREE]
       pregnancy:
         codebook: [{source: nsfg-1995-pregnancy-sas, path: sas/1995FemPregFile.sas}]
         data: {source: nsfg-1995-pregnancy-dat, path: 1995PregData.dat}
@@ -326,7 +354,7 @@ releases:
         codebook: [{source: nsfg-1988-female-sas, path: sas/1988FemRespSetup.sas}]
         data: {source: nsfg-1988-female-dat, path: 1988FemRespData.dat}
         variables:
-          marriagensfg: [CASEID, W5, A_5, F15MO, F19M1MO, QDICMO, A_3, F23M1, F26M1MO, F27M1MO, FMARNO, RMARITAL, PARITY, INTENT, ADDEXP, AGEBABY1, STRLOPER, WANTKID2, EDUCAT, FMARITAL]
+          marriagensfg: [CASEID, W5, A_5, F15MO, F19M1MO, QDICMO, A_3, F23M1, F26M1MO, F27M1MO, FMARNO, DISFIRST, RMARITAL, PARITY, INTENT, ADDEXP, AGEBABY1, STRLOPER, WANTKID2, EDUCAT, FMARITAL]
       pregnancy:
         codebook: [{source: nsfg-1988-pregnancy-sas, path: sas/1988PregSetup.sas}]
         data: {source: nsfg-1988-pregnancy-dat, path: 1988PregData.dat}
@@ -349,7 +377,7 @@ releases:
         layout_fixes:
           F22_1CM: {start: 625, end: 628, was: "622-628"}
         variables:
-          marriagensfg: [CASEID, FINALWT, AGE, MAR2P, FMAR1MO, FMARITAL, R7_CM, CMBIRTH, F18_1, F21_1CM, F22_1CM, FMARNO, MARITAL, PARITY, INTENT, ADDEXP, AGEBABY1, STRLOPER, WANTKID2, EDUCAT]
+          marriagensfg: [CASEID, FINALWT, AGE, MAR2P, FMAR1MO, FMARITAL, R7_CM, CMBIRTH, F18_1, F21_1CM, F22_1CM, FMARNO, DISFIRST, MARITAL, PARITY, INTENT, ADDEXP, AGEBABY1, STRLOPER, WANTKID2, EDUCAT]
           design: [PSEUDOST, PSUCODE]   # variance strata and clusters (Task 85 step 8)
 
 # By name, ignoring case; the same for every release.
@@ -364,11 +392,11 @@ releases:
 measure:
   identifier: [CaseID, PREGORDR, SEQNUM, PREG_NUM, BPREC]
   weight: [WGT2024_2025, WGT2022_2023, WGT2017_2019, FINALWT, W5, W_5, POST_WT, FINALWGT, WGTQ1Q16, WGT2011_2013, WGT2013_2015, WGT2015_2017]
-  continuous: [AGE_R, RSCRAGE, agepreg, BIRTHWGT, AGE, A_5, AGER, MAR2P, AGEBABY1, ADDEXP, FMAR1MO, R7_CM, CMBIRTH, F21_1CM, F22_1CM, F15MO, F19M1MO, QDICMO, A_3, F26M1MO, F27M1MO, A_DOI, MARDAT01, BDAYCENM, DIVDATH1, WNSTPH1, CMMARRHX, CMDIVORCX, CMINTVW, MARDIS01, MAR1DISS, CMDIVW, NUMBIOKID]
+  continuous: [DISFIRST, AGE_R, RSCRAGE, agepreg, BIRTHWGT, AGE, A_5, AGER, MAR2P, AGEBABY1, ADDEXP, FMAR1MO, R7_CM, CMBIRTH, F21_1CM, F22_1CM, F15MO, F19M1MO, QDICMO, A_3, F26M1MO, F27M1MO, A_DOI, MARDAT01, BDAYCENM, DIVDATH1, WNSTPH1, CMMARRHX, CMDIVORCX, CMINTVW, MARDIS01, MAR1DISS, CMDIVW, NUMBIOKID]
   count: [EDUCAT, SAMLIFENUM, CURRPRTS, BIRTHORD, ORDER1, FMARNO, PARITY, TIMESMAR, NCHILDHH, BIOKIDS, EVRCHILN]
   ordinal: [HIEDUC, ATTND14, RELDLIFE, ATTNDNOW, POT12, HIDEGREE, DEGREES]
   categorical: [MFLASTP, VEST, VECL, SECU, SECU_R, SEST, PSEUDOST, PSUCODE, HISPRACE2, HIEDUC_I, MARSTAT, LMARSTAT, EVRMARRY, FMARITAL, RMARITAL,
-                FMARIT, RMARIT, SSMARCOH, RELIGION, OUTCOME, OUTCOME_I, BABYSEX, pmarpreg, MARITAL, F18_1, F23M1, MAREND01, MARREND4, INTENT, STRLOPER, STEROPEV, WANTKID2, TUBS, HYST, RWANT, HAVEDEG, EVRCHIL, EVEROPER, FTFMODE, EVBIOKID,
+                FMARIT, RMARIT, SSMARCOH, RELIGION, OUTCOME, OUTCOME_I, BABYSEX, pmarpreg, MARITAL, F18_1, F23M1, MAREND01, MARREND4, MAREND1, INTENT, STRLOPER, STEROPEV, WANTKID2, TUBS, HYST, RWANT, HAVEDEG, EVRCHIL, EVEROPER, FTFMODE, EVBIOKID,
                 OUTCOMEI, BABYSEX1, KIDSSEX1, B12_1, B20_1, LBW1, LOW1, FMAROUT, FMAROUT2, SECU_P]
 
 # What NCHS says changed between a release and the one before it (RELEASE_ORDER in the build), keyed by
@@ -568,7 +596,7 @@ implied_decimals:
 # Codes NCHS's documentation doesn't list but the data use, declared by hand with their evidence
 # (pdt-nsfg issue #1). Each becomes a missing code of the given types in the record.
 declared_codes:
-  - names: [F15MO, F19M1MO, F26M1MO, F27M1MO]
+  - names: [F15MO, F19M1MO, F26M1MO, F27M1MO, DISFIRST]
     table: female
     releases: ["1988"]
     code: 0
@@ -588,9 +616,9 @@ declared_codes:
 # missing codes, which pass through. Names end with _H (dataset.yaml naming.derived_suffix).
 derived:
   # Month-unknown dates. 1988: NCHS writes 90000 + the century month (QDICMO's labels: "1988 (Month
-  # unknown)"); the four marriage-history dates use it (24 to 251 values each), QDICMO and A_3 don't.
+  # unknown)"); the four marriage-history dates and DISFIRST use it (24 to 310 values each), QDICMO and A_3 don't.
   # 1982: 9000 + the century month, undocumented; CMBIRTH (21), R7_CM (1), F21_1CM (234), F22_1CM (76).
-  - names: [F15MO, F19M1MO, F26M1MO, F27M1MO]
+  - names: [F15MO, F19M1MO, F26M1MO, F27M1MO, DISFIRST]
     table: female
     releases: ["1988"]
     kind: decode_month_unknown
@@ -601,7 +629,7 @@ derived:
       NCHS's 1988 setup program labels QDICMO's 91057-91064 "1988 (Month unknown)", that is, 90000 plus the century
       month; these date variables use the same form without a label (by analogy). The month is NCHS's assigned one;
       the _MONTH_UNKNOWN_H flag marks it.
-  - names: [CMBIRTH, R7_CM, F21_1CM, F22_1CM]
+  - names: [CMBIRTH, R7_CM, F21_1CM, F22_1CM]   # not DISFIRST: its values are 642 to 995, and 9999 (Missing)
     table: female
     releases: ["1982"]
     kind: decode_month_unknown
@@ -668,11 +696,13 @@ derived:
     codes: {1: Divorced or annulled, 2: Separated, 3: Widowed}
     by_release:
       - releases: ["2002"]
-        recipe: {op: recode, input: MARREND4, map: {"1": 3, "2": 1, "3": 1, "4": 2}}
+        recipe: {op: copy, input: MAREND1}
         origin: publisher
         note: >-
-          MARREND4, "How marriage ended - 1st former wife": 1 Death of wife, 2 Divorce, 3 Annulment, 4 Separation (NCHS's
-          labels), mapped to MAREND01's codes.
+          NCHS's 2002 recode MAREND1, "How R's first marriage ended", as it is: 1 divorced or annulled, 2 separated,
+          3 widowed, MAREND01's codes. Until 2026-12-02 this was recoded from MARREND4 ("How marriage ended - 1st
+          former wife"), which isn't asked of a man whose only marriage ended in separation without a divorce, so
+          it missed them (pdt-nsfg issue #12).
       - releases: ["2006-2010", "2011-2013", "2013-2015", "2015-2017", "2017-2019", "2022-2023", "2024-2025"]
         recipe: {op: copy, input: MAREND01}
         origin: publisher
@@ -709,16 +739,16 @@ roles:
     - role: recode
       note: >-
         In NCHS's recodes in the file's layout, after the interview items (1982 female from AGE in column 1001,
-        1988 female from RMARITAL in column 2160, 1995 female from AGER in column 10880; the pregnancy files
+        1988 female from RMARITAL in column 2160, 1995 female from AGER in column 10880, 2002 male from AGER in column 2622; the pregnancy files
         from the birth order or outcome); NCHS computes these from the interview's items.
       names:
-        "1982/female": [AGE, MAR2P, FMAR1MO, MARITAL, EDUCAT, WANTKID2]
+        "1982/female": [AGE, MAR2P, FMAR1MO, MARITAL, EDUCAT, WANTKID2, DISFIRST]
         "1982/pregnancy": [ORDER1, FMAROUT]
-        "1988/female": [EDUCAT, WANTKID2]
+        "1988/female": [EDUCAT, WANTKID2, DISFIRST]
         "1988/pregnancy": [FMAROUT, LOW1]
         "1995/female": [HIDEGREE]
         "1995/pregnancy": [FMAROUT2]
-        "2002/female": [MAR1DISS]
+        "2002/male": [MAREND1]
     - role: administrative
       note: >-
         The date of the interview, recorded by the interviewer or the system, not asked: 1982's R7_CM is item R-7

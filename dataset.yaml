@@ -127,6 +127,30 @@ concepts:
       From 2015-2017 NCHS publishes MARDIS01, the year the first marriage ended by any cause, a different unit and
       meaning, so those releases are left out (pdt-nsfg issue #4).
     origin: {origin: hand, author: Claude (PublicDataToolkit Task 83), date: "2026-12-01", note: "From each variable's NCHS label."}
+  - id: first_marriage_end_date
+    table: female
+    label: Date the first marriage ended (by death, divorce or separation)
+    unit: century month (months since December 1899)
+    members:
+      - {release: "1982", name: DISFIRST, note: "NCHS's label is 'Century month of dissolution of first formal marriage'; values 642 to 995, and 9999 missing"}
+      - {release: "1988", name: DISFIRST_H, note: "DISFIRST, 'Date of dissolution of first formal marriage', with its 310 month-unknown values (90000 plus the century month) decoded (derived)"}
+      - {release: "1995", name: MARDIS01}
+      - {release: "2002", name: MARDIS01}
+      - {release: "2006-2010", name: MARDIS01}
+      - {release: "2011-2013", name: MARDIS01}
+      - {release: "2013-2015", name: MARDIS01}
+    note: >-
+      The end of the first marriage in practice: the husband's death; for a divorce, the earlier of the divorce and
+      the date they stopped living together; for a separation, the date they stopped living together (NCHS's
+      2022-2023 recode specifications for MARDIS01). The earlier members were checked against their component dates
+      in NCHS's files (pdt-nsfg issue #11): 1982's DISFIRST equals the death date (F19_1CM) for 108 of 112 widows,
+      the stopped-living-together date (F20_1CM) for all 893 divorced women with one, and the separation date
+      (F22_1CM) for 306 of 345 separated women; 1988's equals F24M1MO, F25M1MO and F27M1MO for all 99, 1,318 and
+      268; 1995's MARDIS01 equals the death date (WNH1DIE) for all 33 widows with one and the stopped-living-together
+      date (WNSTPH1) for 1,215 of 1,230 divorced women. From 2015-2017, MARDIS01 is the year the first marriage
+      ended, a different unit, so those releases are left out (the MARDIS01 lineage links them, with
+      codes_changed). How it ended is MAREND01_H.
+    origin: {origin: hand, author: Claude (PublicDataToolkit Task 93), date: "2026-12-02", note: "From each variable's NCHS label, the 2022-2023 recode specifications and the comparisons in pdt-nsfg issue #11."}
   - id: first_separation_date
     table: female
     label: Date the respondent and her first husband stopped living together
@@ -136,7 +160,12 @@ concepts:
       - {release: "1988", name: F27M1MO_H, note: "F27M1MO with its month-unknown values decoded (derived); 0 is inapplicable"}
       - {release: "1995", name: WNSTPH1}
     note: >-
-      This repository has no such variable for 2002 on (pdt-nsfg issue #4).
+      This repository has no such variable for 2002 on (pdt-nsfg issue #4). The members are asked of different
+      women: in 1982 and 1988, F22_1CM and F27M1MO are the separation dates of women whose first marriage ended in
+      separation (346 and 308 women); in 1995, WNSTPH1 is answered by divorced women only (1,230, none separated).
+      A divorced woman's date of separation in 1982 and 1988 is in F20_1CM and F25M1MO, which aren't in this
+      repository. So pooled across releases this column isn't one population; for the end of the first marriage
+      across releases, use first_marriage_end_date (pdt-nsfg issue #11).
     origin: {origin: hand, author: Claude (PublicDataToolkit Task 83), date: "2026-12-01", note: "From each variable's NCHS label."}
   - id: age_at_interview
     table: female
