@@ -29,7 +29,7 @@ Start with [`USING.md`](USING.md). In short: install the shared library and `loa
 ```python
 from pdt import load
 result = load("AllenDowney/pdt-nsfg", ["CASEID", "FMARITAL", "AGEBABY1"], table="female",
-              version="data-2026-12-01.3")
+              version="data-2026-12-02")
 ```
 
 NCHS's own files are on the CDC FTP site; [`sources.yaml`](sources.yaml) lists them with checksums, and the data release includes them unchanged.
