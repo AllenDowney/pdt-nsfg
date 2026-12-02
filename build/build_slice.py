@@ -736,7 +736,9 @@ def build_derived(spec, records, corrections):
             "dataset": "nsfg", "release": rel, "table": tab, "name": name, "label": label,
             "storage_type": "integer", "measure": measure, "values": valid + keep,
             "derived": {"recipe": recipe, "origin": orig, "note": " ".join(note.split())},
-            "provenance": {"record": orig}})
+            "role": "derived",
+            "provenance": {"record": orig, "fields": {"role": role_origin(
+                ROLE_RULE, ROLE_RULE_VERSION, "Defined by this repository (slice.yaml `derived`).")}}})
 
     for d in spec.get("derived") or []:
         tab = d["table"]
@@ -1104,18 +1106,116 @@ def build_pair_links(spec, by_key, old, new, only=None):
     return links, lines
 
 
+# ---------------------------------------------------------------- roles (STANDARD §4.1)
+
+ROLE_RULE, ROLE_RULE_VERSION = "nsfg_role", "0.1"
+ROLE_NAME_RULE, ROLE_NAME_RULE_VERSION = "nsfg_role_by_name", "0.1"
+NCHS_ROLE = {"recode": "recode", "computed": "recode", "response": "answer", "design": "design",
+             "weight": "weight", "imputation_flag": "flag"}
+# A label that starts with a questionnaire item number ("GA-1 R wants a(nother) baby", "BD3 Baby1's sex"), but
+# not the 1995 pregnancy file's variable numbers ("VAR225: Pregnancy outcome").
+ITEM_NUMBER = re.compile(r"^(?!VAR\d)[A-Z]{1,2}-?\d+[A-Z]?\b(?!:)")
+
+
+def role_origin(rule, version, note):
+    return {"origin": "rule", "rule": rule, "rule_version": version, "note": note}
+
+
+def rule_role(r, dataset):
+    """Rule nsfg_role: (role, why) from what the build knows, or None."""
+    from pdt.design import effective_design
+    rel = next((x for x in dataset["releases"] if str(x["id"]) == r["release"]), {})
+    tdef = next((t for t in rel.get("tables") or [] if t["id"] == r["table"]), {})
+    design = effective_design(dataset, rel.get("id"), r["table"]) or {}
+    weights = [w if isinstance(w, str) else w["name"] for w in design.get("weights") or []]
+    name, vtype, label = r["name"], r.get("variable_type"), r.get("label") or ""
+    if name in (tdef.get("key") or []):
+        return "identifier", "In the table's key (dataset.yaml)."
+    if r.get("measure") == "identifier":
+        return "identifier", "An identifier (its measure, slice.yaml)."
+    if name in weights:
+        return "weight", "The design's weight (dataset.yaml)."
+    if name in (design.get("strata"), design.get("psu")):
+        return "design", "The design's stratum or PSU (dataset.yaml)."
+    if vtype == "design":
+        return "design", "NCHS's variable type: design."
+    if r.get("flag_for"):
+        return "flag", f"An imputation flag for {', '.join(r['flag_for'])}."
+    if vtype in NCHS_ROLE:
+        return NCHS_ROLE[vtype], f"NCHS's variable type: {vtype}."
+    if "(RECODE)" in label.upper():
+        return "recode", "NCHS's label marks it (RECODE)."
+    if r.get("questions"):
+        return "answer", "Has question text."
+    if ITEM_NUMBER.match(label):
+        return "answer", "NCHS's label starts with the questionnaire item number."
+    return None
+
+
+def set_roles(records, spec):
+    """Set each record's role and its origin: rule nsfg_role; else rule nsfg_role_by_name, NCHS's variable
+    type for the same name and table in the nearest later release that gives one; else slice.yaml `roles`
+    (hand). Every record gets a role. Returns the build report's lines."""
+    dataset = yaml.safe_load((ROOT / "dataset.yaml").read_text())
+    order = list(reversed(list(spec["releases"])))      # oldest first
+    typed = {}
+    for r in records:
+        if r.get("variable_type") in NCHS_ROLE:
+            typed.setdefault((r["table"], r["name"].upper()), []).append(r)
+    hand = spec.get("roles") or {}
+    by_hand = {}
+    for e in hand.get("entries") or []:
+        for where, ns in e["names"].items():
+            rel, tab = where.split("/")
+            for n in ns:
+                assert (rel, tab, n) not in by_hand, f"roles: {where}/{n} twice"
+                by_hand[(rel, tab, n)] = e
+    counts, used = collections.Counter(), set()
+    for r in records:
+        key = (r["release"], r["table"], r["name"])
+        got = rule_role(r, dataset)
+        if got:
+            role, origin = got[0], role_origin(ROLE_RULE, ROLE_RULE_VERSION, got[1])
+        else:
+            later = sorted((x for x in typed.get((r["table"], r["name"].upper()), [])
+                            if order.index(x["release"]) > order.index(r["release"])),
+                           key=lambda x: order.index(x["release"]))
+            if later:
+                x = later[0]
+                role = NCHS_ROLE[x["variable_type"]]
+                origin = role_origin(ROLE_NAME_RULE, ROLE_NAME_RULE_VERSION,
+                                     f"NCHS gives no variable type here; its type for {x['name']} in {x['release']} "
+                                     f"is {x['variable_type']}.")
+            elif key in by_hand:
+                e = by_hand[key]
+                role = e["role"]
+                origin = {"origin": "hand", "author": hand["author"], "date": str(hand["date"]),
+                          "note": " ".join(e["note"].split())}
+                used.add(key)
+            else:
+                raise SystemExit(f"no role for {'/'.join(key)}: add it to slice.yaml `roles`")
+        assert key not in by_hand or key in used, f"roles: {'/'.join(key)} already has a role by rule"
+        r["role"] = role
+        r["provenance"].setdefault("fields", {})["role"] = origin
+        counts[(origin.get("rule") or "hand", role)] += 1
+    unused = set(by_hand) - used
+    assert not unused, f"roles: no such record {sorted(unused)}"
+    return ["## Roles", "", "| By | Role | Records |", "|---|---|---|",
+            *[f"| {by} | `{role}` | {n} |" for (by, role), n in sorted(counts.items())], ""]
+
+
 # ---------------------------------------------------------------- main
 
 
 def main():
     spec, names, measure = load_slice()
-    all_records, sections = [], []
+    all_records, sections, tables_out = [], [], []
     for rel in spec["releases"]:
         release_dir = META / "releases" / rel
         notes, summaries = [], []
         for table in spec["releases"][rel]["tables"]:
             records, table_notes, summary = build_table(spec, rel, table, names[rel][table], measure)
-            write_jsonl(release_dir / table / "variables.jsonl", records)
+            tables_out.append((release_dir / table / "variables.jsonl", records))
             all_records += records
             notes += table_notes
             summaries.append(summary)
@@ -1135,6 +1235,10 @@ def main():
             *([f"- {n}" for n in notes] or ["None."]),
             "",
         ]
+
+    role_lines = set_roles(all_records, spec)
+    for path, records in tables_out:
+        write_jsonl(path, records)
 
     signatures = scale_signatures(all_records)
     write_jsonl(META / "derived" / "scale_signature.jsonl", signatures)
@@ -1163,6 +1267,7 @@ def main():
         f"- Inferred corrections (a blank is Inapplicable, in setup-documented releases): {len(generated)}",
         "",
         *sections,
+        *role_lines,
         "## Links between consecutive releases",
         "",
         *link_lines,

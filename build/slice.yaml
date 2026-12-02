@@ -678,3 +678,53 @@ derived:
         origin: publisher
         note: >-
           NCHS's MAREND01, "How R's 1st marriage ended", as it is: 1 divorced or annulled, 2 separated, 3 widowed.
+
+# Roles (STANDARD §4.1) the build's rules leave open: NCHS gives no variable type before 2017-2019, and these
+# names have none in a later release either. Judged from where each file's layout (NCHS's SAS setup program)
+# puts the variable: every file lists the interview's items first, in questionnaire order, then NCHS's recodes
+# (from AGE or AGER, or OUTCOME in a pregnancy file), then the weights, design and interview bookkeeping.
+roles:
+  author: Claude (PublicDataToolkit Task 82)
+  date: "2026-12-02"
+  entries:
+    - role: answer
+      note: >-
+        In the interview items of the file's layout, before NCHS's recodes: the respondent's answer. The 1982 and
+        1988 names are questionnaire item numbers (F-21, A-3); the dates are the reported month and year as a
+        century month.
+      names:
+        "1982/female": [CMBIRTH, F18_1, F21_1CM, F22_1CM]
+        "1988/female": [A_3, A_5, F15MO, F19M1MO, F23M1, F26M1MO, F27M1MO]
+        "1982/pregnancy": [B20_1]
+        "1988/pregnancy": [B12_1]
+        "1995/female": [BDAYCENM, TIMESMAR, DIVDATH1, WNSTPH1, STEROPEV]
+        "2002/female": [CMBIRTH, CMMARRHX, CMDIVORCX]
+        "2006-2010/female": [CMBIRTH, CMMARRHX, CMDIVORCX]
+        "2011-2013/female": [CMBIRTH, CMMARRHX, CMDIVORCX]
+        "2013-2015/female": [CMBIRTH, CMMARRHX, CMDIVORCX]
+        "2002/male": [CMBIRTH, CMDIVW]
+        "2006-2010/male": [CMBIRTH, CMDIVW]
+        "2011-2013/male": [CMBIRTH, CMDIVW]
+        "2013-2015/male": [CMBIRTH, CMDIVW]
+    - role: recode
+      note: >-
+        In NCHS's recodes in the file's layout, after the interview items (1982 female from AGE in column 1001,
+        1988 female from RMARITAL in column 2160, 1995 female from AGER in column 10880; the pregnancy files
+        from the birth order or outcome); NCHS computes these from the interview's items.
+      names:
+        "1982/female": [AGE, MAR2P, FMAR1MO, MARITAL, EDUCAT, WANTKID2]
+        "1982/pregnancy": [ORDER1, FMAROUT]
+        "1988/female": [EDUCAT, WANTKID2]
+        "1988/pregnancy": [FMAROUT, LOW1]
+        "1995/female": [HIDEGREE]
+        "1995/pregnancy": [FMAROUT2]
+        "2002/female": [MAR1DISS]
+    - role: administrative
+      note: >-
+        The date of the interview, recorded by the interviewer or the system, not asked: 1982's R7_CM is item R-7
+        of the interviewer's section; 1988's QDICMO is in the file's opening bookkeeping; 1995's A_DOI ("Date
+        section A began") is with POST_WT and PANEL after the recodes.
+      names:
+        "1982/female": [R7_CM]
+        "1988/female": [QDICMO]
+        "1995/female": [A_DOI]

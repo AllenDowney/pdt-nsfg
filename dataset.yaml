@@ -348,6 +348,7 @@ releases:
   - id: "2024-2025"
     label: NSFG 2024-2025 public-use files
     status: current
+    kind: wave   # one NSFG cycle, fielded over the years in its id
     note: >
       NCHS published these files on 2026-12-01. Its 2024-2025 FAQ (question 13): "Given the changes in survey
       design in 2022, NCHS advises that users should not combine data for 2022-2023 or 2024-2025 with prior NSFG
@@ -397,6 +398,7 @@ releases:
   - id: "2022-2023"
     label: NSFG 2022-2023 public-use files
     status: current
+    kind: wave   # one NSFG cycle, fielded over the years in its id
     design:
       weights: [WGT2022_2023]
       strata: VEST
@@ -428,6 +430,7 @@ releases:
   - id: "2017-2019"
     label: NSFG 2017-2019 public-use files
     status: current
+    kind: wave   # one NSFG cycle, fielded over the years in its id
     design:
       weights: [WGT2017_2019]
       strata: SEST
@@ -470,6 +473,7 @@ releases:
   - id: 2015-2017
     label: NSFG 2015-2017 public-use files
     status: current
+    kind: wave   # one NSFG cycle, fielded over the years in its id
     sources:
     - nsfg-2015-2017-female-sas
     - nsfg-2015-2017-female-dat
@@ -527,6 +531,7 @@ releases:
   - id: 2013-2015
     label: NSFG 2013-2015 public-use files
     status: current
+    kind: wave   # one NSFG cycle, fielded over the years in its id
     sources:
     - nsfg-2013-2015-female-sas
     - nsfg-2013-2015-female-dat
@@ -584,6 +589,7 @@ releases:
   - id: 2011-2013
     label: NSFG 2011-2013 public-use files
     status: current
+    kind: wave   # one NSFG cycle, fielded over the years in its id
     sources:
     - nsfg-2011-2013-female-sas
     - nsfg-2011-2013-female-dat
@@ -641,6 +647,7 @@ releases:
   - id: 2006-2010
     label: NSFG 2006-2010 public-use files
     status: current
+    kind: wave   # one NSFG cycle, fielded over the years in its id
     sources:
     - nsfg-2006-2010-female-sas
     - nsfg-2006-2010-female-dat
@@ -699,6 +706,7 @@ releases:
     label: NSFG Cycle 6 (2002) public-use files
     short_label: Cycle 6
     status: current
+    kind: wave   # one NSFG cycle, fielded over the years in its id
     sources:
     - nsfg-2002-female-sas-input
     - nsfg-2002-female-sas-valuelabel
@@ -775,6 +783,7 @@ releases:
     label: NSFG Cycle 5 (1995) public-use files
     short_label: Cycle 5
     status: current
+    kind: wave   # one NSFG cycle, fielded over the years in its id
     sources:
     - nsfg-1995-female-sas
     - nsfg-1995-female-dat
@@ -813,6 +822,7 @@ releases:
     label: NSFG Cycle 4 (1988) public-use files
     short_label: Cycle 4
     status: current
+    kind: wave   # one NSFG cycle, fielded over the years in its id
     sources:
     - nsfg-1988-female-sas
     - nsfg-1988-female-dat
@@ -852,6 +862,7 @@ releases:
     label: NSFG Cycle 3 (1982) public-use files
     short_label: Cycle 3
     status: current
+    kind: wave   # one NSFG cycle, fielded over the years in its id
     sources:
     - nsfg-1982-female-sas
     - nsfg-1982-female-dat

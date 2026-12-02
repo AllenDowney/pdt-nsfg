@@ -349,6 +349,22 @@ Values and labels to look at:
 - `female/PSUCODE`: the codebook entry gave no codes or ranges, but the data has 7969 values
 - `pregnancy/CASEID`: the codebook entry gave no codes or ranges, but the data has 13768 values
 
+## Roles
+
+| By | Role | Records |
+|---|---|---|
+| hand | `administrative` | 3 |
+| hand | `answer` | 38 |
+| hand | `recode` | 15 |
+| nsfg_role | `answer` | 88 |
+| nsfg_role | `design` | 50 |
+| nsfg_role | `flag` | 12 |
+| nsfg_role | `identifier` | 41 |
+| nsfg_role | `recode` | 236 |
+| nsfg_role | `weight` | 29 |
+| nsfg_role_by_name | `answer` | 1 |
+| nsfg_role_by_name | `recode` | 118 |
+
 ## Links between consecutive releases
 
 
