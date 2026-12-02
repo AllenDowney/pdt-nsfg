@@ -69,7 +69,8 @@ RULE_VERSION = "0.1"
 # The two missing-code rules: 0.2 adds "Missing" (unspecified), "Don't know/refused" (dk, refused) and
 # "Don't know, don't remember" (dk), which 0.1 left valid (PublicDataToolkit Task 84).
 MISSING_RULE_VERSION = "0.2"
-LINK_RULE, LINK_RULE_VERSION = "nsfg_identical_documentation", "0.8"   # 0.7: also across a gap; 0.8: implied decimals
+LINK_RULE, LINK_RULE_VERSION = "nsfg_identical_documentation", "0.9"   # 0.7: also across a gap; 0.8: implied decimals;
+# 0.9: a change of measure (Task 90)
 
 
 def text_of(rel_path):
@@ -612,6 +613,13 @@ def build_table(spec, rel, table, names, measure):
     """Build one table's records; return (records, notes, summary line)."""
     rspec = spec["releases"][rel]
     t = rspec["tables"][table]
+    # A table's own `measure` overrides the slice-wide one for its names (Task 90: men's MAR1DISS is months
+    # through 2013-2015 and five categories from 2015-2017)
+    own = t.get("measure") or {}
+    measure = {**measure, **{n.upper(): m for m, ns in own.items() if m not in ("author", "date", "note") for n in ns}}
+    measure_by = {n.upper(): {"origin": "hand", "author": own["author"], "date": str(own["date"]),
+                              **({"note": " ".join(own["note"].split())} if own.get("note") else {})}
+                  for m, ns in own.items() if m not in ("author", "date", "note") for n in ns}
     codebook = codebook_entries(rspec, t, names)
     frame, dict_labels = read_data(t, names)
     upper = {c.upper(): c for c in frame.columns}
@@ -637,6 +645,8 @@ def build_table(spec, rel, table, names, measure):
                                         label=dict_labels.get(name.upper()), label_src=dct.get("source"),
                                         block=blocks.get(name.upper()), questionnaire_src=q_src,
                                         table_names=table_names)
+        if name.upper() in measure_by:
+            record["provenance"]["fields"]["measure"] = measure_by[name.upper()]
         add_data_location(record, rspec, t, name, entry["source"])
         declare_decimals(record, rel, table, spec)
         declare_codes(record, rel, table, spec)
@@ -783,8 +793,8 @@ def documentation(record):
             "values": [(v["code"], v["label"]) for v in record.get("values", []) if v["code"] != "."]}
 
 
-COUNT_RULE, COUNT_RULE_VERSION = "nsfg_count_labels_reworded", "0.3"   # 0.2: also across a gap; 0.3: implied decimals
-SAME_NAME_RULE, SAME_NAME_RULE_VERSION = "nsfg_same_name", "0.3"         # 0.2: also across a gap; 0.3: implied decimals
+COUNT_RULE, COUNT_RULE_VERSION = "nsfg_count_labels_reworded", "0.4"   # 0.2: also across a gap; 0.3: implied decimals; 0.4: measure
+SAME_NAME_RULE, SAME_NAME_RULE_VERSION = "nsfg_same_name", "0.4"         # 0.2: also across a gap; 0.3: implied decimals; 0.4: measure
 
 
 def same_name_relations(a, b, diffs, label_change, codes_changed):
@@ -858,6 +868,9 @@ def identical_documentation(a, b, omits=(True, True), provides=None):
     against comparing 2022-2023 with earlier cycles because of the multimode design, so
     links from this rule have origin: rule.
 
+    A code inside the other release's valid_range is allowed only when both records have the same measure
+    (0.9): men's MAR1DISS codes 1-5 are categories of months from 2015-2017, not months as in 2013-2015's 0-388.
+
     The third value lists the codes whose labels differ only as count labels ("15 years"
     vs "15"); rule nsfg_count_labels_reworded uses it."""
     da, db = documentation(a), documentation(b)
@@ -910,7 +923,10 @@ def identical_documentation(a, b, omits=(True, True), provides=None):
         other = (b, a)[side]
         n = n_of[side].get(code)
         vr = other.get("valid_range") or {}
-        if isinstance(code, (int, float)) and vr.get("min") is not None and vr["min"] <= code <= vr["max"]:
+        in_other_range = isinstance(code, (int, float)) and vr.get("min") is not None and vr["min"] <= code <= vr["max"]
+        if in_other_range and a.get("measure") != b.get("measure"):
+            continue        # a number in one, a category in the other: the measure change (build_pair_links) says so
+        if in_other_range:
             allowed.append(f"code {code} is in {other['release']}'s range {vr['min']}-{vr['max']}")
         elif omits[1 - side] and absent_by_chance(n, totals[side], totals[1 - side]):
             allowed.append(f"code {code} isn't in the {other['release']} codebook ({n} case(s) in "
@@ -1025,6 +1041,12 @@ def build_pair_links(spec, by_key, old, new, only=None):
             def places(n):
                 return f"{n} implied decimal place{'s' if n != 1 else ''}" if n else "no implied decimals"
             codes_changed.append(f"stored with {places(dec_a)} in {old} and {places(dec_b)} in {new}, so the same "
+                                 "stored number means a different value")
+        # Rule version 0.9 (Task 90): a change of measure changes what a stored number means (men's MAR1DISS:
+        # months through 2013-2015; from 2015-2017, 1-5 are categories of months), so it's codes_changed, and a
+        # code inside the other release's range isn't allowed as the same value.
+        if a.get("measure") != b.get("measure") and a.get("measure") and b.get("measure"):
+            codes_changed.append(f"the measure is {a['measure']} in {old} and {b['measure']} in {new}, so the same "
                                  "stored number means a different value")
         codes_note = (f" Codes changed: {'; '.join(codes_changed)}." if codes_changed else "")
         sources = f"({a['source_location']['source']} and {b['source_location']['source']})"

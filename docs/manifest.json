@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.3.2",
- "inputs_sha256": "60f1c393da89aaf0ce91b1fdd474f1afdd3edff270e289e4021c996b490040cb",
- "generator_sha256": "a960332552d78033c3b466d28999c233df687f01464ba183a6693141f561a91e",
+ "pdt_version": "0.4.0",
+ "inputs_sha256": "53d475f365a5b7e21d72c84c02cd90045ef939b1c7bec00ae6b5a516f8fe0330",
+ "generator_sha256": "e843f153432dd2d3b1c42ea05ecdd7c6f08e2404597e69466196f25343d97250",
  "dataset": "nsfg",
  "files": [
   ".nojekyll",
@@ -180,6 +180,7 @@
   "variables/male/LMARSTAT.html",
   "variables/male/MAR1DISS.html",
   "variables/male/MARDAT01.html",
+  "variables/male/MARDIS01.html",
   "variables/male/MAREND01.html",
   "variables/male/MAREND01_H.html",
   "variables/male/MARREND4.html",

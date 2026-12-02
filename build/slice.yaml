@@ -28,12 +28,19 @@ releases:
         codebook: [{source: nsfg-2024-2025-male-codebook, path: cdc/2024-2025-NSFG-MalePUFCodebook.txt}]
         data: {source: nsfg-2024-2025-male-sas, path: NSFG_2024_2025_MaleRespPUFData.sas7bdat}
         questionnaire: {source: nsfg-2024-2025-male-capilite, path: cdc/2024-2025-NSFG-Capilite-MaleQuestionnaire.txt}
+        measure:
+          ordinal: [mar1diss]
+          author: Claude (PublicDataToolkit Task 90)
+          date: "2026-12-02"
+          note: >-
+            Five categories of the months between the first marriage and its end (1 = 0-12 months, 2 = 13-24,
+            3 = 25-36, 4 = 37-48, 5 = more than 4 years), not months as through 2013-2015 (pdt-nsfg issue #9).
         variables:
           design: [CaseID, WGT2024_2025, VEST, VECL, AGE_R, HISPRACE2, HIEDUC]
           marital: [MARSTAT, LMARSTAT, EVRMARRY, FMARITAL, RMARITAL]
           religion: [RELIGION, ATTND14, RELDLIFE, ATTNDNOW]
           other: [POT12, MFLASTP]
-          marriagensfg: [MARDAT01, CMINTVW, AGER, MAREND01, FMARNO, mar1diss, ADDEXP, INTENT, EVBIOKID, NUMBIOKID,
+          marriagensfg: [MARDAT01, CMINTVW, AGER, MAREND01, MARDIS01, FMARNO, mar1diss, ADDEXP, INTENT, EVBIOKID, NUMBIOKID,
                          EVEROPER, RWANT, FTFMODE]
       pregnancy:
         codebook: [{source: nsfg-2024-2025-pregnancy-codebook, path: cdc/2024-2025-NSFG-FemPregPUFCodebook.txt}]
@@ -64,12 +71,19 @@ releases:
         codebook: [{source: nsfg-male-codebook, path: 2022-2023-Male-Codebook.txt}]
         data: {source: nsfg-male-sas, path: NSFG-2022-2023-MaleRespPUFData.sas7bdat}
         questionnaire: {source: nsfg-2022-2023-male-capilite, path: cdc/2022-2023-NSFG-Capilite-MaleQuestionnaire.txt}
+        measure:
+          ordinal: [mar1diss]
+          author: Claude (PublicDataToolkit Task 90)
+          date: "2026-12-02"
+          note: >-
+            Five categories of the months between the first marriage and its end (1 = 0-12 months, 2 = 13-24,
+            3 = 25-36, 4 = 37-48, 5 = more than 4 years), not months as through 2013-2015 (pdt-nsfg issue #9).
         variables:
           design: [CaseID, WGT2022_2023, VEST, VECL, AGE_R, HISPRACE2, HIEDUC]
           marital: [MARSTAT, LMARSTAT, EVRMARRY, FMARITAL, RMARITAL]
           religion: [RELIGION, ATTND14, RELDLIFE, ATTNDNOW]
           other: [POT12, MFLASTP]
-          marriagensfg: [MARDAT01, CMINTVW, AGER, MAREND01, FMARNO, mar1diss, ADDEXP, INTENT, EVBIOKID, NUMBIOKID,
+          marriagensfg: [MARDAT01, CMINTVW, AGER, MAREND01, MARDIS01, FMARNO, mar1diss, ADDEXP, INTENT, EVBIOKID, NUMBIOKID,
                          EVEROPER, RWANT, FTFMODE]
       pregnancy:
         codebook: [{source: nsfg-pregnancy-codebook, path: 2022-2023-FemPreg-Codebook.txt}]
@@ -121,12 +135,19 @@ releases:
           - {source: nsfg-2017-2019-male-codebook-weights, path: cdc/2017-2019_NSFG_Male_SectionWeights_Codebook-508.txt}
         data: {source: nsfg-2017-2019-male-dat, path: 2017_2019_MaleData.dat,
                dictionary: {source: nsfg-2017-2019-male-dct, path: 2017_2019_MaleSetup.dct}}
+        measure:
+          ordinal: [MAR1DISS]
+          author: Claude (PublicDataToolkit Task 90)
+          date: "2026-12-02"
+          note: >-
+            Five categories of the months between the first marriage and its end (1 = 0-12 months, 2 = 13-24,
+            3 = 25-36, 4 = 37-48, 5 = more than 4 years), not months as through 2013-2015 (pdt-nsfg issue #9).
         variables:
           design: [CASEID, WGT2017_2019, SECU, SEST, AGE_R, HISPRACE2, HIEDUC]
           marital: [MARSTAT, EVRMARRY, FMARITAL, RMARITAL]
           religion: [RELIGION, ATTND14, RELDLIFE, ATTNDNOW]
           other: [POT12, MFLASTP]
-          marriagensfg: [MARDAT01, CMINTVW, AGER, MAREND01, FMARNO, MAR1DISS, ADDEXP, INTENT, BIOKIDS, EVEROPER, RWANT]
+          marriagensfg: [MARDAT01, CMINTVW, AGER, MAREND01, MARDIS01, FMARNO, MAR1DISS, ADDEXP, INTENT, BIOKIDS, EVEROPER, RWANT]
       pregnancy:
         codebook:
           - {source: nsfg-2017-2019-pregnancy-codebook, path: cdc/2017-2019_NSFG_FemPregFile_Codebook-508.txt}
@@ -160,8 +181,15 @@ releases:
       male:
         codebook: [{source: nsfg-2015-2017-male-sas, path: sas/2015_2017_MaleSetup.sas}]
         data: {source: nsfg-2015-2017-male-dat, path: 2015_2017_MaleData.dat}
+        measure:
+          ordinal: [MAR1DISS]
+          author: Claude (PublicDataToolkit Task 90)
+          date: "2026-12-02"
+          note: >-
+            Five categories of the months between the first marriage and its end (1 = 0-12 months, 2 = 13-24,
+            3 = 25-36, 4 = 37-48, 5 = more than 4 years), not months as through 2013-2015 (pdt-nsfg issue #9).
         variables:
-          marriagensfg: [CASEID, MARDAT01, CMINTVW, AGER, EVRMARRY, WGT2015_2017, MAREND01, RMARITAL, FMARITAL, FMARNO, MAR1DISS, ADDEXP, INTENT, BIOKIDS, EVEROPER, RWANT, HIEDUC]
+          marriagensfg: [CASEID, MARDAT01, CMINTVW, AGER, EVRMARRY, WGT2015_2017, MAREND01, MARDIS01, RMARITAL, FMARITAL, FMARNO, MAR1DISS, ADDEXP, INTENT, BIOKIDS, EVEROPER, RWANT, HIEDUC]
           design: [SECU, SEST]   # variance strata and clusters (Task 84)
       pregnancy:
         codebook: [{source: nsfg-2015-2017-pregnancy-sas, path: sas/2015_2017_FemPregSetup.sas}]
@@ -185,7 +213,7 @@ releases:
         codebook: [{source: nsfg-2013-2015-male-sas, path: sas/2013_2015_MaleSetup.sas}]
         data: {source: nsfg-2013-2015-male-dat, path: 2013_2015_MaleData.dat}
         variables:
-          marriagensfg: [CASEID, MARDAT01, CMDIVW, CMBIRTH, CMINTVW, EVRMARRY, WGT2013_2015, MAREND01, RMARITAL, FMARITAL, FMARNO, MAR1DISS, ADDEXP, INTENT, BIOKIDS, EVEROPER, RWANT, HIEDUC]
+          marriagensfg: [CASEID, MARDAT01, CMDIVW, CMBIRTH, CMINTVW, EVRMARRY, WGT2013_2015, MAREND01, MARDIS01, RMARITAL, FMARITAL, FMARNO, MAR1DISS, ADDEXP, INTENT, BIOKIDS, EVEROPER, RWANT, HIEDUC]
           design: [SECU, SEST]   # variance strata and clusters (Task 84)
       pregnancy:
         codebook: [{source: nsfg-2013-2015-pregnancy-sas, path: sas/2013_2015_FemPregSetup.sas}]
@@ -209,7 +237,7 @@ releases:
         codebook: [{source: nsfg-2011-2013-male-sas, path: sas/2011_2013_MaleSetup.sas}]
         data: {source: nsfg-2011-2013-male-dat, path: 2011_2013_MaleData.dat}
         variables:
-          marriagensfg: [CASEID, MARDAT01, CMDIVW, CMBIRTH, CMINTVW, EVRMARRY, WGT2011_2013, MAREND01, RMARITAL, FMARITAL, FMARNO, MAR1DISS, ADDEXP, INTENT, BIOKIDS, EVEROPER, RWANT, HIEDUC]
+          marriagensfg: [CASEID, MARDAT01, CMDIVW, CMBIRTH, CMINTVW, EVRMARRY, WGT2011_2013, MAREND01, MARDIS01, RMARITAL, FMARITAL, FMARNO, MAR1DISS, ADDEXP, INTENT, BIOKIDS, EVEROPER, RWANT, HIEDUC]
           design: [SECU, SEST]   # variance strata and clusters (Task 84)
       pregnancy:
         codebook: [{source: nsfg-2011-2013-pregnancy-sas, path: sas/2011_2013_FemPregSetup.sas}]
@@ -233,7 +261,7 @@ releases:
         codebook: [{source: nsfg-2006-2010-male-sas, path: sas/2006_2010_MaleSetup.sas}]
         data: {source: nsfg-2006-2010-male-dat, path: 2006_2010_Male.dat}
         variables:
-          marriagensfg: [CASEID, MARDAT01, CMDIVW, CMBIRTH, CMINTVW, EVRMARRY, WGTQ1Q16, MAREND01, RMARITAL, FMARITAL, FMARNO, MAR1DISS, ADDEXP, INTENT, EVRCHIL, EVRCHILN, EVEROPER, RWANT, HIEDUC]
+          marriagensfg: [CASEID, MARDAT01, CMDIVW, CMBIRTH, CMINTVW, EVRMARRY, WGTQ1Q16, MAREND01, MARDIS01, RMARITAL, FMARITAL, FMARNO, MAR1DISS, ADDEXP, INTENT, EVRCHIL, EVRCHILN, EVEROPER, RWANT, HIEDUC]
           design: [SECU, SEST]   # variance strata and clusters (Task 84)
       pregnancy:
         codebook: [{source: nsfg-2006-2010-pregnancy-sas, path: sas/2006_2010_FemPregSetup.sas}]
@@ -261,7 +289,7 @@ releases:
         # NCHS's 2002 codebook, for codes the setup program doesn't label (8/9, 98/99, 9997-9999)
         codebook_supplement: {source: nsfg-2002-male-codebook, path: cdc/Cycle6Codebook-Male.txt}
         variables:
-          marriagensfg: [CASEID, MARDAT01, CMDIVW, CMBIRTH, CMINTVW, EVRMARRY, FINALWGT, FMARITAL, TIMESMAR, MARREND4, RMARITAL, ADDEXP, INTENT, EVRCHIL, EVRCHILN, EVEROPER, RWANT, HIEDUC]
+          marriagensfg: [CASEID, MARDAT01, MARDIS01, CMDIVW, CMBIRTH, CMINTVW, EVRMARRY, FINALWGT, FMARITAL, TIMESMAR, MARREND4, RMARITAL, ADDEXP, INTENT, EVRCHIL, EVRCHILN, EVEROPER, RWANT, HIEDUC]
           design: [SECU, SEST]   # variance strata and clusters (Task 84)
       pregnancy:
         codebook: [{source: nsfg-2002-pregnancy-sas-input, path: sas/2002FemPregInput.sas}, {source: nsfg-2002-pregnancy-sas-valuelabel, path: sas/2002FemPregValueLabel.sas}, {source: nsfg-2002-pregnancy-sas-varlabel, path: sas/2002FemPregVarLabel.sas}]
@@ -428,6 +456,27 @@ changes:
           births included; 2022-2023 asks it only of a single birth ("if singleton"). Code 8 (Refused) is only in
           2022-2023 (15 cases). Not in 2006-2010 to 2017-2019 under this name (BABYSEX1 from 2006-2010 to
           2015-2017); linked across them.
+
+  "2015-2017":
+    # The date recodes change unit (Task 90, with pdt-nsfg issue #9): a century month through 2013-2015, a year
+    # from 2015-2017. The rule sees only the label change, but the same stored number means a different value.
+    hand_links:
+      - tables: [female, male]
+        name: MARDAT01
+        relations: [codes_changed, labels_changed]
+        author: Claude (PublicDataToolkit Task 90)
+        date: "2026-12-02"
+        note: >-
+          The unit changed: a century month (months since December 1899) in 2013-2015, a calendar year from
+          2015-2017. A value from one release isn't comparable with one from the other.
+      - tables: [female, male]
+        name: MARDIS01
+        relations: [codes_changed, labels_changed]
+        author: Claude (PublicDataToolkit Task 90)
+        date: "2026-12-02"
+        note: >-
+          The unit changed: a century month (months since December 1899) in 2013-2015, a calendar year from
+          2015-2017. A value from one release isn't comparable with one from the other.
 
 # Numbers NCHS stores without their decimal point (Task 85 step 8): the record's implied_decimals,
 # which an extract and load divide out. Where NCHS's own documentation states the scale, the origin
