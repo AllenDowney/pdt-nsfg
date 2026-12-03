@@ -366,6 +366,16 @@ concepts:
     # from 1995: 3 stillbirth, 4 miscarriage, 5 ectopic, 6 current pregnancy), which the links record. Low
     # birthweight is coded three ways (1988 LOW1: 1 low, 0 not; 1995 to 2017-2019 LBW1: 1 low, 2 not; from
     # 2022-2023 BIRTHWGT: 1 at least 5 1/2 pounds, 2 less), so it isn't one unit.
+pooling:
+  text: >
+    Given the changes in survey design in 2022, NCHS advises that users should not combine data for 2022-2023 or
+    2024-2025 with prior NSFG data releases. Data for 2022-2023, 2024-2025 and later releases can be combined; to
+    estimate population sizes for the combined period 2022-2025, divide the sample weights by 2. Example 3 of
+    NCHS's 2024-2025 variance estimation examples appends the two files, divides each file's weight
+    (WGT2022_2023, WGT2024_2025) by 2, and uses VEST and VECL as the strata and clusters (40 strata in the
+    combined file).
+  source: nsfg-2024-2025-faq
+  location: Question 13
 dimensions:
   wave:
     label: release
@@ -396,7 +406,9 @@ releases:
         The codebook labels: "Final weight for the 2024-2025 NSFG", "Randomized version of Variance
         Estimation Stratum" (the male and pregnancy codebooks: "of the Variance Estimation Stratum"),
         "Randomized version of Variance Estimation Cluster". The same names in all three tables, and the same
-        names as 2022-2023's strata and clusters, so pooling the two releases needs the release in the design.
+        names as 2022-2023's strata and clusters. The codes don't overlap: VEST is 1-20 in 2022-2023 and 21-40 in
+        2024-2025, in all three tables (counted in the data, 2026-12-03), so the pooled file's strata need no
+        recoding, as in NCHS's example 3.
         The weights were calibrated to the ACS 2024 1-Year PUMS (User's Guide, p. 14). NCHS's variance
         estimation examples are at https://www.cdc.gov/nchs/data/nsfg/usingthensfg/2024-2025-NSFG-VarEst-all.pdf;
         its methods reports for 2024-2025 are expected by summer 2027.
