@@ -195,6 +195,7 @@ releases:
     tables:
       female:
         codebook: [{source: nsfg-2015-2017-female-sas, path: sas/2015_2017_FemRespSetup.sas}]
+        codebook_supplement: {source: nsfg-2015-2017-female-codebook, path: cdc/2015-2017_NSFG_FemResp_SectionRecodes_Codebook-508_1.txt}   # '.' INAPPLICABLE, which the setup program omits (C14)
         data: {source: nsfg-2015-2017-female-dat, path: 2015_2017_FemRespData.dat}
         measure:
           ordinal: [MAR1DISS]
@@ -221,6 +222,7 @@ releases:
           design: [SECU, SEST]   # variance strata and clusters (Task 84)
       pregnancy:
         codebook: [{source: nsfg-2015-2017-pregnancy-sas, path: sas/2015_2017_FemPregSetup.sas}]
+        codebook_supplement: {source: nsfg-2015-2017-pregnancy-codebook, path: cdc/2015-2017_NSFG_FemPregFile_Codebook-508.txt}   # '.' INAPPLICABLE, which the setup program omits (C14)
         data: {source: nsfg-2015-2017-pregnancy-dat, path: 2015_2017_FemPregData.dat}
         variables:
           keys: [CASEID, PREGORDR]
@@ -233,18 +235,21 @@ releases:
     tables:
       female:
         codebook: [{source: nsfg-2013-2015-female-sas, path: sas/2013_2015_FemRespSetup.sas}]
+        codebook_supplement: {source: nsfg-2013-2015-female-codebook, path: cdc/2013-2015_NSFG_FemResp_SectionRecodes_Codebook-508.txt}   # '.' INAPPLICABLE, which the setup program omits (C14)
         data: {source: nsfg-2013-2015-female-dat, path: 2013_2015_FemRespData.dat}
         variables:
           marriagensfg: [CASEID, CMMARRHX, CMDIVORCX, CMBIRTH, CMINTVW, EVRMARRY, PARITY, WGT2013_2015, MARDAT01, MAREND01, MARDIS01, RMARITAL, FMARITAL, FMARNO, MAR1DISS, NCHILDHH, INTENT, ADDEXP, AGEBABY1, STRLOPER, TUBS, HYST, RWANT, HIEDUC]
           design: [SECU, SEST]   # variance strata and clusters (Task 84)
       male:
         codebook: [{source: nsfg-2013-2015-male-sas, path: sas/2013_2015_MaleSetup.sas}]
+        codebook_supplement: {source: nsfg-2013-2015-male-codebook, path: cdc/2013-2015_NSFG_Male_SectionRecodes_Codebook-508.txt}   # '.' INAPPLICABLE, which the setup program omits (C14)
         data: {source: nsfg-2013-2015-male-dat, path: 2013_2015_MaleData.dat}
         variables:
           marriagensfg: [CASEID, MARDAT01, CMDIVW, CMBIRTH, CMINTVW, EVRMARRY, WGT2013_2015, MAREND01, MARDIS01, RMARITAL, FMARITAL, FMARNO, MAR1DISS, ADDEXP, INTENT, BIOKIDS, EVEROPER, RWANT, HIEDUC]
           design: [SECU, SEST]   # variance strata and clusters (Task 84)
       pregnancy:
         codebook: [{source: nsfg-2013-2015-pregnancy-sas, path: sas/2013_2015_FemPregSetup.sas}]
+        codebook_supplement: {source: nsfg-2013-2015-pregnancy-codebook, path: cdc/2013-2015_NSFG_FemPregFile_Codebook-508.txt}   # '.' INAPPLICABLE, which the setup program omits (C14)
         data: {source: nsfg-2013-2015-pregnancy-dat, path: 2013_2015_FemPregData.dat}
         variables:
           keys: [CASEID, PREGORDR]
@@ -257,18 +262,21 @@ releases:
     tables:
       female:
         codebook: [{source: nsfg-2011-2013-female-sas, path: sas/2011_2013_FemRespSetup.sas}]
+        codebook_supplement: {source: nsfg-2011-2013-female-codebook, path: cdc/2011-2013_NSFG_FemResp_SectionRecodes_Codebook-508.txt}   # '.' INAPPLICABLE, which the setup program omits (C14)
         data: {source: nsfg-2011-2013-female-dat, path: 2011_2013_FemRespData.dat}
         variables:
           marriagensfg: [CASEID, CMMARRHX, CMDIVORCX, CMBIRTH, CMINTVW, EVRMARRY, PARITY, WGT2011_2013, MARDAT01, MAREND01, MARDIS01, RMARITAL, FMARITAL, FMARNO, MAR1DISS, NCHILDHH, INTENT, ADDEXP, AGEBABY1, STRLOPER, TUBS, HYST, RWANT, HIEDUC]
           design: [SECU, SEST]   # variance strata and clusters (Task 84)
       male:
         codebook: [{source: nsfg-2011-2013-male-sas, path: sas/2011_2013_MaleSetup.sas}]
+        codebook_supplement: {source: nsfg-2011-2013-male-codebook, path: cdc/2011-2013_NSFG_Male_SectionRecodes_Codebook-508.txt}   # '.' INAPPLICABLE, which the setup program omits (C14)
         data: {source: nsfg-2011-2013-male-dat, path: 2011_2013_MaleData.dat}
         variables:
           marriagensfg: [CASEID, MARDAT01, CMDIVW, CMBIRTH, CMINTVW, EVRMARRY, WGT2011_2013, MAREND01, MARDIS01, RMARITAL, FMARITAL, FMARNO, MAR1DISS, ADDEXP, INTENT, BIOKIDS, EVEROPER, RWANT, HIEDUC]
           design: [SECU, SEST]   # variance strata and clusters (Task 84)
       pregnancy:
         codebook: [{source: nsfg-2011-2013-pregnancy-sas, path: sas/2011_2013_FemPregSetup.sas}]
+        codebook_supplement: {source: nsfg-2011-2013-pregnancy-codebook, path: cdc/2011-2013_NSFG_FemPregFile_Codebook-508.txt}   # '.' INAPPLICABLE, which the setup program omits (C14)
         data: {source: nsfg-2011-2013-pregnancy-dat, path: 2011_2013_FemPregData.dat}
         variables:
           keys: [CASEID, PREGORDR]
@@ -422,7 +430,20 @@ changes:
     # ended", which feed the date a first marriage ended (MARDIS01, mar1diss); the rule compares those
     # records' documentation, and build/report.md lists what differs.
     publisher_links: []
-    hand_links: []
+    # The variance strata are numbered within each file (PublicDataToolkit v0.6.0 check C14).
+    hand_links:
+      - tables: [female, male, pregnancy]
+        name: VEST
+        relations: [codes_extended]
+        author: Claude (PublicDataToolkit v0.6.0, check C14)
+        date: "2026-12-08"
+        note: >-
+          NCHS numbers the variance strata (VEST) within each file: 1-20 in 2022-2023 and 21-40 in 2024-2025, so no
+          code is shared (counted in the data, 2026-12-08). NCHS's 2024-2025 variance estimation examples combine
+          the two files by stacking them and using "stratum VEST;" unchanged (2024-2025 NSFG Variance Estimation
+          Examples, Example 3, p. 7), and its 2024-2025 FAQ (question 13) says the two releases can be combined.
+          A code keeps its meaning, one stratum of one file, and the set of codes changes with each file:
+          codes_extended, not same_item.
   "2022-2023":
     source: nsfg-2022-2023-quex-changes
     rule_caveat: >-
@@ -485,10 +506,71 @@ changes:
           2022-2023 (15 cases). Not in 2006-2010 to 2017-2019 under this name (BABYSEX1 from 2006-2010 to
           2015-2017); linked across them.
 
+  # The sampling error strata are numbered within each two-year file (PublicDataToolkit v0.6.0 check C14).
+  "2011-2013":
+    hand_links:
+      - tables: [female, male]
+        name: SEST
+        relations: [codes_extended, labels_changed]
+        author: Claude (PublicDataToolkit v0.6.0, check C14)
+        date: "2026-12-08"
+        note: &sest_2006_2010 >-
+          The sampling error strata (SEST) are numbered within each file: 56 codes in 101-156 in 2006-2010 and 18
+          in 303-369 in 2011-2013, so no code is shared (counted in the data, 2026-12-08). NCHS's 2015-2017 User's
+          Guide, Appendix 2 ("SAS and Stata Syntax Guidelines for Combining Data across File Releases", p. 4-5)
+          combines 2006-2010, 2011-2013, 2013-2015 and 2015-2017 by stacking the files with SEST as the stratum
+          variable unchanged ("STRATVAR=SEST"), which works only because the codes don't collide. NCHS's statement
+          that the codes are non-overlapping covers 2011-2019 (the 2011-2019 links' notes); for 2006-2010 the
+          evidence is that syntax and the data. codes_extended, not same_item.
+      - tables: [pregnancy]
+        name: SEST
+        relations: [codes_extended]
+        author: Claude (PublicDataToolkit v0.6.0, check C14)
+        date: "2026-12-08"
+        note: *sest_2006_2010
+  "2013-2015":
+    hand_links:
+      - tables: [female, male]
+        name: SEST
+        relations: [codes_extended, labels_changed]
+        author: Claude (PublicDataToolkit v0.6.0, check C14)
+        date: "2026-12-08"
+        note: &sest_2011_2019 >-
+          NCHS numbers the sampling error strata (SEST) within each two-year file, so no code is shared between
+          files: 18 codes in 303-369 in 2011-2013, 301-372 in 2013-2015, 305-368 in 2015-2017 and 302-371 in
+          2017-2019 (counted in the data, 2026-12-08). NCHS: "The pseudo-strata and clusters have been coded for
+          all eight years of data collection. These are non-overlapping in the sense that they are formed within
+          each two-year dataset. The 2017-2019 NSFG has sampling error strata and clusters that are unique to that
+          sample. This should simplify the task of combining two-year datasets as the same SEST and SECU codes will
+          work for single two-year datasets or combined 4-, 6-, or 8-year datasets" (2017-2019 National Survey of
+          Family Growth (NSFG): Sample Error Estimation Design, p. 3; the 2013-2015 and 2015-2017 documents say the
+          same of their files, and 2013-2015's adds "The SEST and SECU variables are numbered so that they are
+          non-overlapping", p. 4). A code keeps its meaning, one pseudo-stratum of one file, and the set of codes
+          changes with each file: codes_extended, not same_item. To pool files, stack them and use SEST as it is.
+      - tables: [pregnancy]
+        name: SEST
+        relations: [codes_extended]
+        author: Claude (PublicDataToolkit v0.6.0, check C14)
+        date: "2026-12-08"
+        note: *sest_2011_2019
+  "2017-2019":
+    hand_links:
+      - tables: [female, male, pregnancy]
+        name: SEST
+        relations: [codes_extended]
+        author: Claude (PublicDataToolkit v0.6.0, check C14)
+        date: "2026-12-08"
+        note: *sest_2011_2019
   "2015-2017":
     # The date recodes change unit (Task 90, with pdt-nsfg issue #9): a century month through 2013-2015, a year
     # from 2015-2017. The rule sees only the label change, but the same stored number means a different value.
     hand_links:
+      - tables: [female, male, pregnancy]
+        name: SEST
+        relations: [codes_extended]
+        author: Claude (PublicDataToolkit v0.6.0, check C14)
+        date: "2026-12-08"
+        note: *sest_2011_2019
       - tables: [female, male]
         name: MARDAT01
         relations: [codes_changed, labels_changed]

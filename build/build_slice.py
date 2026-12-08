@@ -501,7 +501,8 @@ def build_variable(name, rel, rspec, measure, entry, col, table, codebook_src, d
     return record, report
 
 
-SUP_HEAD = re.compile(r"^\s*([A-Za-z][A-Za-z0-9_]*) \(\d+ - \d+\)\s*$")
+# 2002 prints "cmmarrhx (340 - 343)"; 2011-2013 (ICPSR's print) "MARDAT01(4350-4353)"
+SUP_HEAD = re.compile(r"^\s*([A-Za-z][A-Za-z0-9_]*) ?\(\d+ ?- ?\d+\)\s*$")
 SUP_ROW = re.compile(r"^\s*(-?\d+|\.)\s{2,}(.+?)\s{2,}(\d+)\s*$")
 # A label that fills its column leaves one space before the count (2002 pregnancy LBW1: "2      NO, NOT LOW
 # BIRTH WEIGHT 8370"); read that only where the two-space form doesn't match.
@@ -509,8 +510,9 @@ SUP_ROW_TIGHT = re.compile(r"^\s*(-?\d+|\.)\s{2,}(.+?)\s(\d+)\s*$")
 
 
 def supplement_rows(path, wanted):
-    """{NAME: {code token: (label, n)}} from NCHS's 2002 codebook ("cmmarrhx (340 - 343)", then a
-    "Value Label Total" table), for the wanted names."""
+    """{NAME: {code token: (label, n)}} from NCHS's codebook for a release documented by a setup program (2002:
+    "cmmarrhx (340 - 343)"; 2011-2013: "MARDAT01(4350-4353)"), then a "Value Label Total" table, for the wanted
+    names."""
     rows, current = {}, None
     for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
         m = SUP_HEAD.match(line)

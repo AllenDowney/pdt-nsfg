@@ -1598,3 +1598,147 @@ sources:
     fetched_on: '2026-12-01'
     sha256: 9995a17e0e1f4235d671a59aa7a586cfc7702569cc765ffaa5ebc9e0f747271f
     bytes: 3591928
+  - id: nsfg-2011-2013-female-codebook
+    title: NSFG 2011-2013 codebook, female respondent file, recodes section
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: pdf
+    url: https://www.cdc.gov/nchs/data/nsfg/2011-2013_NSFG_FemResp_SectionRecodes_Codebook-508.pdf
+    path: data/raw/cdc/2011-2013_NSFG_FemResp_SectionRecodes_Codebook-508.pdf
+    releases:
+    - 2011-2013
+    redistribution: ship
+    acquisition: manual
+    manual_steps: cdc.gov returns 403 to scripts. Open the URL in a browser (the link is on
+      https://www.cdc.gov/nchs/nsfg/documentation/2011-2013.html), save the PDF in data/raw/cdc/. The build
+      converts it with `pdftotext -layout`. Used only for the codes the SAS setup program doesn't label
+      (the blank '.', INAPPLICABLE).
+    fetched_on: '2026-12-08'
+    sha256: 1173da4a61e2fa2b28e7dfd454ea0bd444b586c70f05b5606339ca30b087ce97
+    bytes: 4350013
+  - id: nsfg-2011-2013-male-codebook
+    title: NSFG 2011-2013 codebook, male file, recodes section
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: pdf
+    url: https://www.cdc.gov/nchs/data/nsfg/2011-2013_NSFG_Male_SectionRecodes_Codebook-508.pdf
+    path: data/raw/cdc/2011-2013_NSFG_Male_SectionRecodes_Codebook-508.pdf
+    releases:
+    - 2011-2013
+    redistribution: ship
+    acquisition: manual
+    manual_steps: cdc.gov returns 403 to scripts. Open the URL in a browser (the link is on
+      https://www.cdc.gov/nchs/nsfg/documentation/2011-2013.html), save the PDF in data/raw/cdc/. The build
+      converts it with `pdftotext -layout`. Used only for the codes the SAS setup program doesn't label
+      (the blank '.', INAPPLICABLE).
+    fetched_on: '2026-12-08'
+    sha256: 7b901b378fc0eaf1a2ecefca0db0ddf288b827ed5b13c0b09c7336919cf56b89
+    bytes: 1781287
+  - id: nsfg-2011-2013-pregnancy-codebook
+    title: NSFG 2011-2013 codebook, female pregnancy file
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: pdf
+    url: https://www.cdc.gov/nchs/data/nsfg/2011-2013_NSFG_FemPregFile_Codebook-508.pdf
+    path: data/raw/cdc/2011-2013_NSFG_FemPregFile_Codebook-508.pdf
+    releases:
+    - 2011-2013
+    redistribution: ship
+    acquisition: manual
+    manual_steps: cdc.gov returns 403 to scripts. Open the URL in a browser (the link is on
+      https://www.cdc.gov/nchs/nsfg/documentation/2011-2013.html), save the PDF in data/raw/cdc/. The build
+      converts it with `pdftotext -layout`. Used only for the codes the SAS setup program doesn't label
+      (the blank '.', INAPPLICABLE).
+    fetched_on: '2026-12-08'
+    sha256: 02e3c81bc051c47c01ab557cd01fa0c8c9c33b6c7134b7237e01afef249fb958
+    bytes: 2034992
+  - id: nsfg-2013-2015-female-codebook
+    title: NSFG 2013-2015 codebook, female respondent file, recodes section
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: pdf
+    url: https://www.cdc.gov/nchs/data/nsfg/2013-2015_NSFG_FemResp_SectionRecodes_Codebook-508.pdf
+    path: data/raw/cdc/2013-2015_NSFG_FemResp_SectionRecodes_Codebook-508.pdf
+    releases:
+    - 2013-2015
+    redistribution: ship
+    acquisition: manual
+    manual_steps: cdc.gov returns 403 to scripts. Open the URL in a browser (the link is on
+      https://www.cdc.gov/nchs/nsfg/documentation/2013-2015.html), save the PDF in data/raw/cdc/. The build
+      converts it with `pdftotext -layout`. Used only for the codes the SAS setup program doesn't label
+      (the blank '.', INAPPLICABLE).
+    fetched_on: '2026-12-08'
+    sha256: 91a85bc0722d5697b6f82b08dc4719779a5f47cb90fa328396b91e674d36bfc6
+    bytes: 4980666
+  - id: nsfg-2013-2015-male-codebook
+    title: NSFG 2013-2015 codebook, male file, recodes section
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: pdf
+    url: https://www.cdc.gov/nchs/data/nsfg/2013-2015_NSFG_Male_SectionRecodes_Codebook-508.pdf
+    path: data/raw/cdc/2013-2015_NSFG_Male_SectionRecodes_Codebook-508.pdf
+    releases:
+    - 2013-2015
+    redistribution: ship
+    acquisition: manual
+    manual_steps: cdc.gov returns 403 to scripts. Open the URL in a browser (the link is on
+      https://www.cdc.gov/nchs/nsfg/documentation/2013-2015.html), save the PDF in data/raw/cdc/. The build
+      converts it with `pdftotext -layout`. Used only for the codes the SAS setup program doesn't label
+      (the blank '.', INAPPLICABLE).
+    fetched_on: '2026-12-08'
+    sha256: 873843d1648f9029cefbb31ea946e523607221084e89c9a7bb405f5cad8ebec7
+    bytes: 1779607
+  - id: nsfg-2013-2015-pregnancy-codebook
+    title: NSFG 2013-2015 codebook, female pregnancy file
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: pdf
+    url: https://www.cdc.gov/nchs/data/nsfg/2013-2015_NSFG_FemPregFile_Codebook-508.pdf
+    path: data/raw/cdc/2013-2015_NSFG_FemPregFile_Codebook-508.pdf
+    releases:
+    - 2013-2015
+    redistribution: ship
+    acquisition: manual
+    manual_steps: cdc.gov returns 403 to scripts. Open the URL in a browser (the link is on
+      https://www.cdc.gov/nchs/nsfg/documentation/2013-2015.html), save the PDF in data/raw/cdc/. The build
+      converts it with `pdftotext -layout`. Used only for the codes the SAS setup program doesn't label
+      (the blank '.', INAPPLICABLE).
+    fetched_on: '2026-12-08'
+    sha256: 073f99bbe260c3bc752f982874a1e8e56733313327af6cb304e026d20fed44b6
+    bytes: 2062575
+  - id: nsfg-2015-2017-female-codebook
+    title: NSFG 2015-2017 codebook, female respondent file, recodes section
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: pdf
+    url: https://www.cdc.gov/nchs/data/nsfg/2015-2017_NSFG_FemResp_SectionRecodes_Codebook-508_1.pdf
+    path: data/raw/cdc/2015-2017_NSFG_FemResp_SectionRecodes_Codebook-508_1.pdf
+    releases:
+    - 2015-2017
+    redistribution: ship
+    acquisition: manual
+    manual_steps: cdc.gov returns 403 to scripts. Open the URL in a browser (the link is on
+      https://www.cdc.gov/nchs/nsfg/documentation/2015-2017.html), save the PDF in data/raw/cdc/. The build
+      converts it with `pdftotext -layout`. Used only for the codes the SAS setup program doesn't label
+      (the blank '.', INAPPLICABLE).
+    fetched_on: '2026-12-08'
+    sha256: 601b340dd0db0c8937cf69f9d320e036ac6ead0bbcd31d1c41459cd606e5ca4c
+    bytes: 5126937
+  - id: nsfg-2015-2017-pregnancy-codebook
+    title: NSFG 2015-2017 codebook, female pregnancy file
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: pdf
+    url: https://www.cdc.gov/nchs/data/nsfg/2015-2017_NSFG_FemPregFile_Codebook-508.pdf
+    path: data/raw/cdc/2015-2017_NSFG_FemPregFile_Codebook-508.pdf
+    releases:
+    - 2015-2017
+    redistribution: ship
+    acquisition: manual
+    manual_steps: cdc.gov returns 403 to scripts. Open the URL in a browser (the link is on
+      https://www.cdc.gov/nchs/nsfg/documentation/2015-2017.html), save the PDF in data/raw/cdc/. The build
+      converts it with `pdftotext -layout`. Used only for the codes the SAS setup program doesn't label
+      (the blank '.', INAPPLICABLE).
+    fetched_on: '2026-12-08'
+    sha256: 47e642cbfd670ca2d04936b713f356304316ce24737c65ff82c11ab1a9732ec1
+    bytes: 1773743
