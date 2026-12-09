@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.5.0",
- "inputs_sha256": "9f460c4d1b260617dc24f1574f7d1c0425ead2fa2f7750bde301c40e07c0267e",
- "generator_sha256": "276a2da125e2647666ed14e612f61b59be0d6f81dacd0925714bc994e39c11ca",
+ "pdt_version": "0.6.0",
+ "inputs_sha256": "1785a81546778304ac3c4fa81fcd7be94e7e8a24d8eb0766adf0b636c53637c4",
+ "generator_sha256": "00e1b460f804366f5a143649f41dc252c47d20351d5ff8d08f040bb7899bcb3d",
  "dataset": "nsfg",
  "max_tokens": 20000,
  "shards": [
@@ -335,13 +335,13 @@
      "path": "shards/table/2015-2017-female.jsonl",
      "form": "jsonl",
      "variables": 26,
-     "tokens": 8846
+     "tokens": 7984
     },
     {
      "path": "shards/table/2015-2017-female.txt",
      "form": "txt",
      "variables": 26,
-     "tokens": 717
+     "tokens": 716
     }
    ]
   },
@@ -403,13 +403,13 @@
      "path": "shards/table/2015-2017-pregnancy.jsonl",
      "form": "jsonl",
      "variables": 13,
-     "tokens": 4581
+     "tokens": 3948
     },
     {
      "path": "shards/table/2015-2017-pregnancy.txt",
      "form": "txt",
      "variables": 13,
-     "tokens": 402
+     "tokens": 401
     }
    ]
   },
@@ -437,13 +437,13 @@
      "path": "shards/table/2013-2015-female.jsonl",
      "form": "jsonl",
      "variables": 28,
-     "tokens": 9679
+     "tokens": 8818
     },
     {
      "path": "shards/table/2013-2015-female.txt",
      "form": "txt",
      "variables": 28,
-     "tokens": 764
+     "tokens": 763
     }
    ]
   },
@@ -471,13 +471,13 @@
      "path": "shards/table/2013-2015-male.jsonl",
      "form": "jsonl",
      "variables": 22,
-     "tokens": 7591
+     "tokens": 6855
     },
     {
      "path": "shards/table/2013-2015-male.txt",
      "form": "txt",
      "variables": 22,
-     "tokens": 618
+     "tokens": 617
     }
    ]
   },
@@ -505,13 +505,13 @@
      "path": "shards/table/2013-2015-pregnancy.jsonl",
      "form": "jsonl",
      "variables": 13,
-     "tokens": 4551
+     "tokens": 3917
     },
     {
      "path": "shards/table/2013-2015-pregnancy.txt",
      "form": "txt",
      "variables": 13,
-     "tokens": 402
+     "tokens": 401
     }
    ]
   },
@@ -539,13 +539,13 @@
      "path": "shards/table/2011-2013-female.jsonl",
      "form": "jsonl",
      "variables": 28,
-     "tokens": 9014
+     "tokens": 8409
     },
     {
      "path": "shards/table/2011-2013-female.txt",
      "form": "txt",
      "variables": 28,
-     "tokens": 761
+     "tokens": 760
     }
    ]
   },
@@ -573,13 +573,13 @@
      "path": "shards/table/2011-2013-male.jsonl",
      "form": "jsonl",
      "variables": 22,
-     "tokens": 6992
+     "tokens": 6512
     },
     {
      "path": "shards/table/2011-2013-male.txt",
      "form": "txt",
      "variables": 22,
-     "tokens": 615
+     "tokens": 614
     }
    ]
   },
@@ -607,13 +607,13 @@
      "path": "shards/table/2011-2013-pregnancy.jsonl",
      "form": "jsonl",
      "variables": 13,
-     "tokens": 4393
+     "tokens": 3779
     },
     {
      "path": "shards/table/2011-2013-pregnancy.txt",
      "form": "txt",
      "variables": 13,
-     "tokens": 402
+     "tokens": 401
     }
    ]
   },
@@ -1100,13 +1100,13 @@
      "path": "shards/scale/yes-no.jsonl",
      "form": "jsonl",
      "variables": 55,
-     "tokens": 17261
+     "tokens": 16892
     },
     {
      "path": "shards/scale/yes-no.txt",
      "form": "txt",
      "variables": 55,
-     "tokens": 2007
+     "tokens": 2006
     }
    ]
   }
@@ -1115,8 +1115,8 @@
  "across_releases": [
   {
    "path": "variables.txt",
-   "variables": 324,
-   "tokens": 10301
+   "variables": 322,
+   "tokens": 10240
   }
  ],
  "using": [
