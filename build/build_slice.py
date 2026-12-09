@@ -262,10 +262,11 @@ def load_slice():
 
 
 def build_variable(name, rel, rspec, measure, entry, col, table, codebook_src, data_src,
-                   label=None, label_src=None, block=None, questionnaire_src=None, table_names=None):
+                   label=None, label_src=None, block=None, questionnaire_src=None, table_names=None, declared=()):
     """One record. entry is the codebook entry; label and label_src override its label (2017-2019's .dct);
     block is the questionnaire block for this name (2022-2023); table_names maps each upper-case name in
-    the table's slice to the spelling its record uses (for flag_for)."""
+    the table's slice to the spelling its record uses (for flag_for); declared is the hand-declared codes
+    for it (declared_for), added with the documented ones so availability and valid_range leave them out."""
     table_names = table_names or {}
     report = []
     hand = {"origin": "hand", "author": rspec["author"], "date": rspec["date"]}
@@ -354,6 +355,10 @@ def build_variable(name, rel, rspec, measure, entry, col, table, codebook_src, d
             n_valid += n or 0
             if code == "." :
                 report.append(f"`{name}`: '.' labeled {row_label!r}, not recognized as missing")
+    for d in declared:   # codes the documentation doesn't list (issue #1), before counts and ranges
+        if d["code"] not in documented:
+            documented.add(d["code"])
+            values.insert(0, declared_value(d))
     if ranges:
         # The range spans the range rows and any single valid codes beside them
         # (2017-2019 age_r lists 15 to 48 singly, then "49-50").
@@ -646,12 +651,12 @@ def build_table(spec, rel, table, names, measure):
                                         entry["source"], t["data"]["source"],
                                         label=dict_labels.get(name.upper()), label_src=dct.get("source"),
                                         block=blocks.get(name.upper()), questionnaire_src=q_src,
-                                        table_names=table_names)
+                                        table_names=table_names,
+                                        declared=declared_for(name, rel, table, spec))
         if name.upper() in measure_by:
             record["provenance"]["fields"]["measure"] = measure_by[name.upper()]
         add_data_location(record, rspec, t, name, entry["source"])
         declare_decimals(record, rel, table, spec)
-        declare_codes(record, rel, table, spec)
         records.append(standard_name(record))
         notes.extend(f"`{table}/{n[1:]}" if n.startswith("`") else n for n in report)
     if rspec["codebook_format"] == "nchs":
@@ -686,20 +691,18 @@ def declare_decimals(record, rel, table, spec):
             record["provenance"].setdefault("fields", {})["implied_decimals"] = origin
 
 
-def declare_codes(record, rel, table, spec):
-    """Codes the documentation doesn't list, from build/slice.yaml declared_codes, as missing codes with a
-    hand origin (issue #1: 1988's date variables use 0 for no such marriage)."""
-    for d in spec.get("declared_codes") or []:
-        if record["name"].upper() not in {n.upper() for n in d["names"]} or d.get("table", table) != table \
-                or rel not in d["releases"]:
-            continue
-        values = record.setdefault("values", [])
-        if any(v.get("code") == d["code"] for v in values):
-            continue
-        values.insert(0, {"code": d["code"], "label": d["label"], "kind": "missing",
-                          "missing_types": d["missing_types"],
-                          "origin": {"origin": "hand", "author": d["author"], "date": d["date"],
-                                     "note": " ".join(d["note"].split())}})
+def declared_for(name, rel, table, spec):
+    """Codes the documentation doesn't list, from build/slice.yaml declared_codes, that apply to one
+    variable (issue #1: 1988's date variables use 0 for no such marriage). build_variable adds them."""
+    return [d for d in spec.get("declared_codes") or []
+            if name.upper() in {n.upper() for n in d["names"]} and d.get("table", table) == table
+            and rel in d["releases"]]
+
+
+def declared_value(d):
+    """A declared code as a missing value with a hand origin."""
+    return {"code": d["code"], "label": d["label"], "kind": "missing", "missing_types": d["missing_types"],
+            "origin": {"origin": "hand", "author": d["author"], "date": d["date"], "note": " ".join(d["note"].split())}}
 
 
 DERIVED_AUTHOR, DERIVED_DATE = "Claude (PublicDataToolkit Task 83)", "2026-12-01"
